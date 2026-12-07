@@ -28,6 +28,12 @@ table(periods, "Contact windows and subscription rates", digits=2)
 
 ## Methods
 
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Choose pre-call inputs</strong><span>Keep information available before talking to the customer.</span></li>
+  <li><strong>Keep the order</strong><span>Fit on early contacts and evaluate on later contacts.</span></li>
+  <li><strong>Set the call budget</strong><span>Check how many subscribers appear near the top of each list.</span></li>
+</ol>
+
 For the pre-call models, I dropped duration, counted only prior contacts in the current campaign, and marked whether a previous campaign had reached the customer. I treated scheduling and economic variables as pre-call inputs for this comparison.
 
 I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. The intercept-only update adds a constant $b$ to the boosted log-odds until the mean probability matches the middle window's prevalence.
@@ -62,6 +68,28 @@ plt.show()
 #| fig-alt: "The duration ablation captures more subscribers than the pre-call models early in the ranking. Logistic regression leads the eligible boosting model."
 bank.plot_capture(y, predictions)
 plt.show()
+```
+
+## How many subscribers can a call budget reach?
+
+Precision answers what share of called customers subscribed. Capture answers what share of all eventual subscribers the call list reached. Changing the budget trades one for the other.
+
+```{python}
+#| output: asis
+import numpy as np
+import pandas as pd
+
+budgets = []
+for model in ("Pre-call logistic", "Pre-call boosting"):
+    ranking = np.argsort(-predictions[model], kind="stable")
+    for share in (0.05, 0.10, 0.20, 0.35):
+        selected = y[ranking[:int(np.ceil(len(y) * share))]]
+        budgets.append({
+            "Model": model, "Budget (%)": 100 * share, "Calls": len(selected),
+            "Precision (%)": 100 * selected.mean(),
+            "Subscribers captured (%)": 100 * selected.sum() / y.sum(),
+        })
+table(pd.DataFrame(budgets), "Held-out call budgets", digits=1)
 ```
 
 ## Ranking and calibration told different stories

@@ -28,6 +28,12 @@ comparison, segments, recency, rankings, profiles, k, retained, lines = retail.a
 
 ## Methods
 
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Build a snapshot</strong><span>Use purchases before September 1 to describe each known customer.</span></li>
+  <li><strong>Find the groups</strong><span>Compare cluster separation and stability on the snapshot.</span></li>
+  <li><strong>Look ahead 90 days</strong><span>Compare customer share and purchase share after the cutoff.</span></li>
+</ol>
+
 Profiles use recency in days, the number of distinct invoices, and gross spend. I apply $\log(1+x)$ and robust scaling, then compare K-means solutions from two to six clusters. The selected solution maximizes silhouette on a fixed random sample of historical profiles. Only pre-cutoff purchases enter that choice.
 
 To test stability, I rerun the full scaling and clustering pipeline on ten 75% subsamples. Each fitted pipeline labels all profiles, and I compare its assignment against the full-data fit using the adjusted Rand index. This measures sensitivity to fitting on a subset of the observed customers at this retailer.
@@ -64,6 +70,24 @@ table(rankings, "Follow-up ranking comparison")
 #| fig-alt: "The repeat rate is approximately 43 percent for segment one and 81 percent for segment two, with a portfolio-wide rate between them."
 retail.plot_repeat(segments, profiles["Repeat"].mean())
 plt.show()
+```
+
+## Where did follow-up spending come from?
+
+Repeat rate treats each customer as a yes or no. Gross spending share also reflects how much customers bought. Comparing both shares helps distinguish segment size from activity.
+
+```{python}
+#| output: asis
+activity = profiles.groupby("Segment", as_index=False).agg(
+    Customers=("Repeat", "size"), Repeaters=("Repeat", "sum"),
+    **{"Future gross": ("Future gross", "sum")},
+)
+for count, share in (("Customers", "Customer share (%)"),
+                     ("Repeaters", "Repeat buyer share (%)"),
+                     ("Future gross", "Future gross share (%)")):
+    activity[share] = 100 * activity[count] / activity[count].sum()
+table(activity[["Segment", "Customer share (%)", "Repeat buyer share (%)",
+                "Future gross share (%)"]], "Share of the historical customer cohort", digits=1)
 ```
 
 ## A simple count ranked customers better

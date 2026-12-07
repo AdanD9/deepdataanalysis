@@ -1,0 +1,47 @@
+---
+title: "Can a Red-Wine Model Rate White Wine?"
+subtitle: "Compare ratings under the same chemistry measurements and two different training populations."
+jupyter: python3
+---
+
+Red and white Vinho Verde share the same set of laboratory measurements. I tested whether they also share a useful prediction rule for the sensory score.
+
+[Math & interactive plots](../math/wine-quality-transfer.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Train twice</strong><span>Fit one set of models on reds and another on whites.</span></li>
+  <li><strong>Lock the holdouts</strong><span>Use the same red and white test sets for both.</span></li>
+  <li><strong>Compare within a test color</strong><span>Look at absolute error and whether estimates lean high or low.</span></li>
+</ol>
+
+I made a separate 75/25 split of unique feature profiles for each color, keeping all repeats of a chemical profile on the same side. Ridge, boosting, and the training median are evaluated on the identical red and white holdouts for both training colors. Error is measured in rating points.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.predictive_labs import wine
+from studies.lab_output import display_plot, display_tables
+
+study = wine()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-wine-quality-transfer
+#| fig-cap: "Mean absolute error by training color and test color."
+#| fig-alt: "Mean absolute error by training color and test color. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["error"])
+```
+
+## Reading the results
+
+Within-color and cross-color scores are most useful when you compare models on the same test color. Signed error adds direction, which an absolute error cannot show.
+
+## Sources and code
+
+- [Wine Quality · UCI](https://archive.ics.uci.edu/dataset/186/wine+quality)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

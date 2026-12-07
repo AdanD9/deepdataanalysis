@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare slopes, then look at the differences in species means behind the pooled result.">
+  <title>What changes once you compare like with like? | Adan D9</title>
+  <link rel="stylesheet" href="math.css">
+  <script defer src="data.js"></script>
+  <script defer src="plots.js"></script>
+</head>
+<body data-study="penguins">
+  <nav aria-label="Project navigation">
+    <a href="../research/penguin-size-by-species.html">← Flipper Length and Penguin Body Mass</a>
+    <a href="../index.html#projects">All projects</a>
+  </nav>
+  <main>
+    <header>
+      <h1>What changes once you compare like with like?</h1>
+      <p>Compare slopes, then look at the differences in species means behind the pooled result.</p>
+    </header>
+    <section class="plot-panel" aria-labelledby="plot-heading">
+      <h2 id="plot-heading">Explore the plot</h2>
+      <div class="plot-controls">
+        <label for="view">Measure<select id="view"><option value="slopes">Flipper-to-mass slopes</option>
+<option value="mass">Mean body mass</option>
+<option value="flippers">Mean flipper length</option></select></label>
+      </div>
+      <figure>
+        <canvas id="plot" role="img" aria-label="Interactive project plot" aria-describedby="plot-caption plot-result"></canvas>
+        <ul class="legend" id="plot-legend" aria-label="Plot legend"></ul>
+        <figcaption id="plot-caption">Pooled, within-species, and separate species slopes.</figcaption>
+      </figure>
+      <p id="plot-result" class="result" aria-live="polite"></p>
+      <details id="plot-table">
+        <summary>View plot values</summary>
+        <div class="table-scroll" role="region" aria-label="Plot values table" tabindex="0"><table></table></div>
+      </details>
+    </section>
+    <section class="methods" aria-labelledby="methods-heading">
+      <h2 id="methods-heading">The math behind it</h2>
+      <section class="method"><h3>Subtract the right average</h3>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup><mo>&#x0003D;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x0002C;</mo><mspace width="2em" /><msubsup><mi>y</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msub></mrow><annotation encoding="application/x-tex">x_i^*=x_i-\bar x_{g(i)},\qquad y_i^*=y_i-\bar y_{g(i)}</annotation></semantics></math>
+        </div>
+        <p>The group <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">g(i)</annotation></semantics></math> is the penguin&#x27;s species. Deviations compare each bird with its own species means.</p></section>
+      <section class="method"><h3>Fit the within-species slope</h3>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>x</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup><msubsup><mi>y</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat\beta=\frac{\sum_i x_i^*y_i^*}{\sum_i(x_i^*)^2}</annotation></semantics></math>
+        </div>
+        <p>The ratio describes the mass change linked to a one-millimeter change in relative flipper length. The chart multiplies it by ten.</p></section>
+    </section>
+  </main>
+</body>
+</html>

@@ -7,6 +7,8 @@ const headings = document.querySelector("#headers");
 const body = document.querySelector("#rows");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
+const profileColumn = document.querySelector("#profile-column");
+const numericProfile = document.querySelector("#numeric-profile");
 const pageSize = 10;
 const numberFormat = new Intl.NumberFormat();
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
@@ -50,6 +52,28 @@ function updateSort() {
     const result = numeric ? Number(first) - Number(second) : collator.compare(first, second);
     return direction * result;
   });
+}
+
+function renderProfile() {
+  const column = Number(profileColumn.value);
+  const values = data.rows.map((row) => row[column]?.trim()).filter(Boolean);
+  const blank = data.rows.length - values.length;
+  document.querySelector("#profile-completeness").textContent =
+    `${numberFormat.format(values.length)} filled · ${numberFormat.format(blank)} blank`;
+  const meter = document.querySelector("#profile-meter");
+  meter.hidden = data.rows.length === 0;
+  meter.value = data.rows.length ? values.length / data.rows.length : 0;
+  numericProfile.hidden = !data.numeric[column] || !values.length;
+  document.querySelector("#profile-distinct").textContent = !values.length || !numericProfile.hidden
+    ? "" : `${numberFormat.format(new Set(values).size)} distinct nonblank values`;
+  if (numericProfile.hidden) return;
+
+  const numbers = values.map(Number).sort((a, b) => a - b);
+  const middle = Math.floor(numbers.length / 2);
+  const median = numbers.length % 2 ? numbers[middle] : numbers[middle - 1] / 2 + numbers[middle] / 2;
+  for (const [id, value] of [["min", numbers[0]], ["median", median], ["max", numbers.at(-1)]]) {
+    document.querySelector(`#profile-${id}`).textContent = numberFormat.format(value);
+  }
 }
 
 function renderTable() {
@@ -122,6 +146,10 @@ function load(text, name) {
   document.querySelector("#column-count").textContent = numberFormat.format(data.headers.length);
   document.querySelector("#missing-count").textContent = numberFormat.format(data.missing);
   error.textContent = "";
+  const profileOptions = document.createDocumentFragment();
+  data.headers.forEach((label, column) => profileOptions.append(new Option(label, column)));
+  profileColumn.replaceChildren(profileOptions);
+  renderProfile();
   updateSort();
   renderTable();
 }
@@ -148,6 +176,7 @@ query.addEventListener("input", () => {
   page = 0;
   renderTable();
 });
+profileColumn.addEventListener("change", renderProfile);
 previous.addEventListener("click", () => {
   page -= 1;
   renderTable();

@@ -8,6 +8,7 @@ import sys
 
 from latex2mathml.converter import convert
 
+from additional_projects import companion_pages
 from studies.companion_data import build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,7 +156,7 @@ PAGES = [
              r"A value is flagged only when it sits strictly outside a fence. Increasing \(k\) moves both fences away from the center and generally flags fewer observations."),
         ],
     },
-]
+] + companion_pages()
 
 
 def controls(page):
@@ -164,12 +165,14 @@ def controls(page):
         label, options = page["select"]
         choices = "\n".join(f'<option value="{escape(key)}">{escape(text)}</option>' for key, text in options)
         fields.append(f'<label for="view">{escape(label)}<select id="view">{choices}</select></label>')
-    if "slider" in page:
-        label, minimum, maximum, step, value = page["slider"]
+    for key, field_id in (("slider", "setting"), ("extra_slider", "extra-setting")):
+        if key not in page:
+            continue
+        label, minimum, maximum, step, value = page[key]
         fields.append(
-            f'<div class="range-field"><label for="setting">{escape(label)}</label>'
-            f'<output id="setting-value" for="setting"></output>'
-            f'<input id="setting" type="range" min="{minimum}" max="{maximum}" step="{step}" value="{value}"></div>'
+            f'<div class="range-field"><label for="{field_id}">{escape(label)}</label>'
+            f'<output id="{field_id}-value" for="{field_id}"></output>'
+            f'<input id="{field_id}" type="range" min="{minimum}" max="{maximum}" step="{step}" value="{value}"></div>'
         )
     return "\n        ".join(fields)
 
@@ -192,6 +195,13 @@ def prose_html(prose):
 def render(page):
     slug = page["slug"]
     back = page.get("back", f"../mini-projects/{slug}/index.html" if page.get("demo") else f"../research/{slug}.html")
+    primary = page.get("primary", False)
+    title = escape(page["project"] if primary else page["title"])
+    nav = ['<a href="../index.html#projects">All projects</a>']
+    if not primary:
+        nav.insert(0, f'<a href="{back}">← {escape(page["project"])}</a>')
+    nav_links = "\n    ".join(nav)
+    plot_heading = escape(page["title"]) if primary else "Explore the plot"
     loader = f'  <script defer src="../mini-projects/{slug}/{page["script"]}"></script>' if "script" in page else '  <script defer src="data.js"></script>'
     notes = []
     for heading, formulas, detail in page["notes"]:
@@ -208,23 +218,22 @@ def render(page):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(page['intro'])}">
-  <title>{escape(page['title'])} | Adan D9</title>
+  <title>{title} | Adan D9</title>
   <link rel="stylesheet" href="math.css">
 {loader}
   <script defer src="plots.js"></script>
 </head>
 <body data-study="{page['key']}">
   <nav aria-label="Project navigation">
-    <a href="{back}">← {escape(page['project'])}</a>
-    <a href="../index.html#projects">All projects</a>
+    {nav_links}
   </nav>
   <main>
     <header>
-      <h1>{escape(page['title'])}</h1>
+      <h1>{title}</h1>
       <p>{escape(page['intro'])}</p>
     </header>
     <section class="plot-panel" aria-labelledby="plot-heading">
-      <h2 id="plot-heading">Explore the plot</h2>
+      <h2 id="plot-heading">{plot_heading}</h2>
       <div class="plot-controls">
         {controls(page)}
       </div>

@@ -8,6 +8,15 @@ project:
     - retail-segments.qmd
     - email-network.qmd
     - job-training-effects.qmd
+    - building-energy-demand.qmd
+    - digit-recognition-under-shift.qmd
+    - wine-quality-transfer.qmd
+    - dry-bean-classification.qmd
+    - batting-average-shrinkage.qmd
+    - penguin-size-by-species.qmd
+    - life-expectancy-and-population.qmd
+    - fuel-economy-and-vehicle-weight.qmd
+    - mauna-loa-seasonal-co2.qmd
 
 format:
   html:

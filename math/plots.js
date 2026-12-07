@@ -5,6 +5,8 @@
   const view = document.querySelector("#view");
   const setting = document.querySelector("#setting");
   const settingValue = document.querySelector("#setting-value");
+  const extraSetting = document.querySelector("#extra-setting");
+  const extraSettingValue = document.querySelector("#extra-setting-value");
   const canvas = document.querySelector("#plot");
   const legend = document.querySelector("#plot-legend");
   const result = document.querySelector("#plot-result");
@@ -105,6 +107,80 @@
     };
   }
 
+  const probabilityGrid = Array.from({ length: 101 }, (_, index) => index / 100);
+  const probabilityLabels = probabilityGrid.map((_, index) => `${index}%`);
+
+  function combinations(n, k) {
+    let value = 1;
+    for (let i = 1; i <= k; i += 1) value *= (n - i + 1) / i;
+    return value;
+  }
+
+  function betaDensity(a, b) {
+    const scale = (a + b - 1) * combinations(a + b - 2, a - 1);
+    return probabilityGrid.map((p) => scale * p ** (a - 1) * (1 - p) ** (b - 1));
+  }
+
+  function betaQuantile(a, b, mass) {
+    const n = a + b - 1;
+    const terms = Array.from({ length: n - a + 1 }, (_, index) => combinations(n, index + a));
+    let low = 0;
+    let high = 1;
+    for (let iteration = 0; iteration < 40; iteration += 1) {
+      const p = (low + high) / 2;
+      const cdf = terms.reduce((total, coefficient, index) => {
+        const successes = a + index;
+        return total + coefficient * p ** successes * (1 - p) ** (n - successes);
+      }, 0);
+      if (cdf < mass) low = p;
+      else high = p;
+    }
+    return (low + high) / 2;
+  }
+
+  function bayesian(prior, trials) {
+    const priors = { uniform: [1, 1], high: [6, 2], low: [2, 6], centered: [10, 10] };
+    const successes = Math.min(Number(extraSetting.value), trials);
+    extraSetting.max = trials;
+    extraSetting.value = successes;
+    const [a, b] = priors[prior];
+    const posteriorA = a + successes;
+    const posteriorB = b + trials - successes;
+    const percent = (value) => `${(100 * value).toFixed(1)}%`;
+    const mean = percent(posteriorA / (posteriorA + posteriorB));
+    const low = percent(betaQuantile(posteriorA, posteriorB, 0.025));
+    const high = percent(betaQuantile(posteriorA, posteriorB, 0.975));
+    return {
+      x: probabilityLabels, xLabel: "Success probability", yLabel: "Probability density", kind: "line",
+      setting: trials, extraSetting: successes,
+      series: [{ name: "Prior", values: betaDensity(a, b), style: "reference" },
+        { name: "Posterior", values: betaDensity(posteriorA, posteriorB) }],
+      summary: `Posterior mean ${mean}. The middle 95% of posterior probability is between ${low} and ${high}.`,
+    };
+  }
+
+  function threshold(prevalence, cutoff) {
+    const recall = probabilityGrid.map((t) => 1 - t ** 3);
+    const falsePositive = probabilityGrid.map((t) => (1 - t) ** 3);
+    const precision = recall.map((rate, index) => {
+      const tp = prevalence * rate;
+      const fp = (1 - prevalence) * falsePositive[index];
+      return tp + fp > 0 ? 100 * tp / (tp + fp) : null;
+    });
+    const trueAlerts = 1000 * prevalence * recall[cutoff];
+    const falseAlerts = 1000 * (1 - prevalence) * falsePositive[cutoff];
+    return {
+      x: probabilityLabels, xLabel: "Score cutoff", yLabel: "Rate (%)", kind: "line",
+      unit: "%", bounds: [0, 100], focus: cutoff, setting: probabilityLabels[cutoff],
+      series: [
+        { name: "Recall", values: recall.map((rate) => 100 * rate) },
+        { name: "Specificity", values: falsePositive.map((rate) => 100 * (1 - rate)) },
+        { name: "Precision", values: precision },
+      ],
+      summary: `Per 1,000 cases, about ${Math.round(trueAlerts)} true alerts and ${Math.round(falseAlerts)} false alerts. Precision ${precision[cutoff].toFixed(1)}%.`,
+    };
+  }
+
   function model() {
     const choice = view?.value;
     const value = Number(setting?.value);
@@ -114,6 +190,8 @@
       case "csv": return histogram(Number(choice), value);
       case "dice": return dice(Number(choice), value);
       case "outlier": return outliers(choice, value);
+      case "bayes-update": return bayesian(choice, value);
+      case "threshold-lab": return threshold(Number(choice) / 100, value);
       default: return researchPlotData[page][choice];
     }
   }
@@ -171,7 +249,7 @@
     }
     context.textAlign = "center";
     const tickSpacing = chart.kind === "bars" ? (width < 420 ? 58 : 65) : 47;
-    const stride = chart.focus !== undefined
+    const stride = points === 101
       ? (width < 500 ? 25 : 20)
       : Math.max(1, Math.ceil(points * tickSpacing / graphWidth));
     for (let index = 0; index < points; index += stride) {
@@ -195,16 +273,25 @@
       context.strokeStyle = colors[index % colors.length];
       if (chart.kind === "bars" && series.style !== "reference") {
         const offset = (bars.indexOf(series) - bars.length / 2) * barWidth;
-        series.values.forEach((value, point) => context.fillRect(x(point) + offset, y(value), barWidth * .9, bottom - y(value)));
+        const zero = y(Math.max(low, Math.min(0, high)));
+        series.values.forEach((value, point) => {
+          if (value !== null) context.fillRect(x(point) + offset, y(value), barWidth * .9, zero - y(value));
+        });
         return;
       }
       if (chart.kind !== "dots" || series.style === "reference") {
         context.lineWidth = 2.2;
         if (series.style === "reference") context.setLineDash([5, 4]);
         context.beginPath();
+        let penDown = false;
         series.values.forEach((value, point) => {
-          if (point === 0) context.moveTo(x(point), y(value));
-          else context.lineTo(x(point), y(value));
+          if (value === null) {
+            penDown = false;
+            return;
+          }
+          if (penDown) context.lineTo(x(point), y(value));
+          else context.moveTo(x(point), y(value));
+          penDown = true;
         });
         context.stroke();
         context.setLineDash([]);
@@ -248,6 +335,10 @@
       settingValue.value = chart.setting;
       setting.setAttribute("aria-valuetext", chart.setting);
     }
+    if (extraSetting) {
+      extraSettingValue.value = chart.extraSetting;
+      extraSetting.setAttribute("aria-valuetext", chart.extraSetting);
+    }
     result.textContent = chart.summary;
     canvas.setAttribute("aria-label", `${chart.yLabel} by ${chart.xLabel}`);
     legend.replaceChildren(...chart.series.map((series, index) => {
@@ -263,7 +354,7 @@
     draw(chart);
   }
 
-  for (const control of [view, setting].filter(Boolean)) control.addEventListener("input", update);
+  for (const control of [view, setting, extraSetting].filter(Boolean)) control.addEventListener("input", update);
   update();
   new ResizeObserver(() => draw(current)).observe(canvas);
 })();

@@ -6,12 +6,16 @@
   const rollAll = document.querySelector("#roll-dice");
   const facesReadout = document.querySelector("#table-faces");
   const totalReadout = document.querySelector("#table-total");
+  const trayNote = document.querySelector("#tray-rolls-note");
+  const trayDistribution = document.querySelector("#tray-distribution");
+  const clearRolls = document.querySelector("#clear-tray-rolls");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pipPositions = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
   // Each pair turns the corresponding physical face toward the viewer.
   const angles = [[0, 0], [0, -90], [-90, 0], [90, 0], [0, 90], [0, 180]];
   const randomByte = new Uint8Array(1);
   const dice = [];
+  const trayRolls = new Map();
   let rolling = false;
 
   function rollFace() {
@@ -71,6 +75,27 @@
     totalReadout.textContent = values.reduce((total, value) => total + value, 0);
   }
 
+  function renderTrayRolls() {
+    const count = dice.length;
+    const record = trayRolls.get(count);
+    const expected = exactCounts(count).map((ways) => ways / (6 ** count));
+    const observed = record ? record.sums.map((hits) => hits / record.rolls) : null;
+    trayNote.textContent = record
+      ? `${record.rolls} full ${record.rolls === 1 ? "roll" : "rolls"} with ${count} ${count === 1 ? "die" : "dice"}. Individual rerolls stay off this tally.`
+      : "Use the tray’s roll button to start the tally.";
+    clearRolls.disabled = !record;
+    renderDistribution(trayDistribution, count, observed, expected);
+  }
+
+  function recordTrayRoll() {
+    const count = dice.length;
+    const sum = dice.reduce((total, die) => total + die.face, 0);
+    const record = trayRolls.get(count) ?? { rolls: 0, sums: Array(6 * count + 1).fill(0) };
+    record.rolls += 1;
+    record.sums[sum] += 1;
+    trayRolls.set(count, record);
+  }
+
   function setRolling(active) {
     rolling = active;
     size.disabled = active;
@@ -99,14 +124,16 @@
     showFace(die, face);
   }
 
-  async function roll(targets) {
+  async function roll(targets, record = false) {
     if (rolling) return;
     setRolling(true);
     try {
       await Promise.allSettled(targets.map((die, index) => spin(die, rollFace(), index)));
       updateReadout();
+      if (record) recordTrayRoll();
     } finally {
       setRolling(false);
+      if (record) renderTrayRolls();
     }
   }
 
@@ -120,9 +147,14 @@
     while (dice.length > count) dice.pop().button.remove();
     rollAll.textContent = count === 1 ? "Roll die" : "Roll all dice";
     updateReadout();
+    renderTrayRolls();
   }
 
   size.addEventListener("change", setDiceCount);
-  rollAll.addEventListener("click", () => roll(dice));
+  rollAll.addEventListener("click", () => roll(dice, true));
+  clearRolls.addEventListener("click", () => {
+    trayRolls.delete(dice.length);
+    renderTrayRolls();
+  });
   setDiceCount();
 })();

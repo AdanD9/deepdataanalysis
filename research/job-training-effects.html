@@ -150,8 +150,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<ol class="reading-guide" aria-label="How the comparison works">
+<li>
+<strong>Start with the trial</strong><span>Use the randomized controls to anchor the comparison.</span>
+</li>
+<li>
+<strong>Change the control group</strong><span>Keep the treated participants and use survey controls.</span>
+</li>
+<li>
+<strong>Check the extra weight</strong><span>Compare balance, effective sample size and the share of weight at the top.</span>
+</li>
+</ol>
 <p>The experimental benchmark is the difference in mean earnings between the two randomized arms in this subset. For the observational comparison I start with the raw difference, then fit a model for untreated earnings, and finally use augmented weighting. Five stratified folds provide out-of-fold estimates from logistic regression for sample membership and ridge regression among survey controls for earnings. Both models use age, education, demographic fields, and pre-program earnings. Earnings inputs use a log-one-plus transform and indicators for zero earnings.</p>
-<p>Augmented weighting compares the mean untreated-model residual in the treated group with a weighted mean residual in the controls. Control weights use the odds of treated-sample membership, normalized to sum to one. I cap control propensities in a sensitivity analysis and report the effective control sample size.</p>
+<p>Augmented weighting compares the mean untreated-model residual in the treated group with a weighted mean residual in the controls. Control weights use the odds of treated-sample membership, normalized to sum to one. I cap control propensities in a sensitivity analysis and report both the effective control sample size and the share of total weight assigned to the ten most heavily weighted controls.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>w</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 n_{\mathrm{eff}}=\frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}.
 </annotation></semantics></math></p>
@@ -297,6 +308,7 @@ Figure&nbsp;1: Out-of-fold propensity distributions for the observational compar
 <th data-quarto-table-cell-role="th">Adjusted contrast ($)</th>
 <th data-quarto-table-cell-role="th">Controls affected</th>
 <th data-quarto-table-cell-role="th">Effective control n</th>
+<th data-quarto-table-cell-role="th">Weight on top 10 (%)</th>
 <th data-quarto-table-cell-role="th">Largest absolute SMD</th>
 </tr>
 </thead>
@@ -306,6 +318,7 @@ Figure&nbsp;1: Out-of-fold propensity distributions for the observational compar
 <td>1,302.430</td>
 <td>50</td>
 <td>145.500</td>
+<td>9.633</td>
 <td>0.337</td>
 </tr>
 <tr class="even">
@@ -313,6 +326,7 @@ Figure&nbsp;1: Out-of-fold propensity distributions for the observational compar
 <td>1,192.073</td>
 <td>34</td>
 <td>111.952</td>
+<td>13.436</td>
 <td>0.152</td>
 </tr>
 <tr class="odd">
@@ -320,6 +334,7 @@ Figure&nbsp;1: Out-of-fold propensity distributions for the observational compar
 <td>1,033.042</td>
 <td>12</td>
 <td>78.112</td>
+<td>20.763</td>
 <td>0.100</td>
 </tr>
 <tr class="even">
@@ -327,6 +342,7 @@ Figure&nbsp;1: Out-of-fold propensity distributions for the observational compar
 <td>1,100.483</td>
 <td>0</td>
 <td>69.938</td>
+<td>25.963</td>
 <td>0.105</td>
 </tr>
 </tbody>

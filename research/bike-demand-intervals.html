@@ -95,6 +95,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#data-and-evaluation" id="toc-data-and-evaluation" class="nav-link" data-scroll-target="#data-and-evaluation">Data and evaluation</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#which-side-did-the-bands-miss-on" id="toc-which-side-did-the-bands-miss-on" class="nav-link" data-scroll-target="#which-side-did-the-bands-miss-on">Which side did the bands miss on?</a></li>
   <li><a href="#where-each-band-worked-best" id="toc-where-each-band-worked-best" class="nav-link" data-scroll-target="#where-each-band-worked-best">Where each band worked best</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
@@ -193,6 +194,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<ol class="reading-guide" aria-label="How the comparison works">
+<li>
+<strong>Fit the forecasts</strong><span>Learn rush and weather patterns from the earliest hours.</span>
+</li>
+<li>
+<strong>Calibrate the bands</strong><span>Use the next block to choose how far to widen them.</span>
+</li>
+<li>
+<strong>Check the misses</strong><span>Separate low and high misses in the final block.</span>
+</li>
+</ol>
 <p>The baseline predicts the historical median for each weekday and hour. Histogram gradient boosting estimates the median, fifth percentile, and 95th percentile using only the fit period. For the fixed-radius interval I sort the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> absolute median errors in the calibration period and take the error at rank <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">k=\lceil 0.90(n+1)\rceil</annotation></semantics></math>. For calibrated quantiles I expand the raw bands using the same rank on their quantile residuals, with a minimum expansion of zero. Predictions and interval endpoints respect the nonnegative outcome.</p>
 <p>I checked how often each band covered the actual count and how wide it had to be to get there. The interval score charges for width and for the distance from the count when the band misses.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>U</mi><mo>−</mo><mi>L</mi><mo>+</mo><mn>20</mn><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>−</mo><mi>y</mi><msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>U</mi><msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -407,6 +419,78 @@ Figure&nbsp;2: Coverage varies across weather and commute conditions. Weekday ru
 </figure>
 </div>
 </div>
+</div>
+</section>
+<section id="which-side-did-the-bands-miss-on" class="level2">
+<h2 class="anchored" data-anchor-id="which-side-did-the-bands-miss-on">Which side did the bands miss on?</h2>
+<p>Counts above the upper endpoint matter when you are planning for a shortage. Counts below the lower endpoint point to the opposite planning error. The two miss rates use all hours in their respective subset as the denominator.</p>
+<details class="code-fold">
+<summary>Show Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>misses <span class="op">=</span> []</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> subset, rows <span class="kw">in</span> [(<span class="st">"All hours"</span>, test), (<span class="st">"Weekday rush"</span>, test[test[<span class="st">"rush"</span>]])]:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    positions <span class="op">=</span> test.index.get_indexer(rows.index)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    actual <span class="op">=</span> rows[<span class="st">"rentals"</span>].to_numpy()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, (low, high) <span class="kw">in</span> intervals.items():</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        misses.append({</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Subset"</span>: subset, <span class="st">"Band"</span>: name,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Below lower bound (%)"</span>: <span class="dv">100</span> <span class="op">*</span> (actual <span class="op">&lt;</span> low[positions]).mean(),</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Above upper bound (%)"</span>: <span class="dv">100</span> <span class="op">*</span> (actual <span class="op">&gt;</span> high[positions]).mean(),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>table(pd.DataFrame(misses), <span class="st">"Directional misses on the evaluation hours"</span>, digits<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Directional misses on the evaluation hours">
+
+<table class="dataframe research-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Subset</th>
+<th data-quarto-table-cell-role="th">Band</th>
+<th data-quarto-table-cell-role="th">Below lower bound (%)</th>
+<th data-quarto-table-cell-role="th">Above upper bound (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All hours</td>
+<td>Raw quantiles</td>
+<td>5.5</td>
+<td>39.2</td>
+</tr>
+<tr class="even">
+<td>All hours</td>
+<td>Fixed-width split</td>
+<td>1.3</td>
+<td>6.5</td>
+</tr>
+<tr class="odd">
+<td>All hours</td>
+<td>Calibrated quantiles</td>
+<td>0.4</td>
+<td>12.2</td>
+</tr>
+<tr class="even">
+<td>Weekday rush</td>
+<td>Raw quantiles</td>
+<td>3.5</td>
+<td>63.2</td>
+</tr>
+<tr class="odd">
+<td>Weekday rush</td>
+<td>Fixed-width split</td>
+<td>2.5</td>
+<td>28.1</td>
+</tr>
+<tr class="even">
+<td>Weekday rush</td>
+<td>Calibrated quantiles</td>
+<td>0.3</td>
+<td>43.9</td>
+</tr>
+</tbody>
+</table>
+
 </div>
 </section>
 <section id="where-each-band-worked-best" class="level2">

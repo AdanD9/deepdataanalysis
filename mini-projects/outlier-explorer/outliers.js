@@ -62,6 +62,13 @@ function analyze() {
   outlierValues.textContent = outliers.map(show).join(", ");
   document.querySelector("#fences").textContent =
     `Fences run from ${show(lowerFence)} to ${show(upperFence)}. Quartiles use linear interpolation.`;
+  const inside = values.filter((value) => value >= lowerFence && value <= upperFence);
+  for (const [subset, numbers] of [["all", values], ["inside", inside]]) {
+    document.querySelector(`#${subset}-count`).textContent = numbers.length;
+    document.querySelector(`#${subset}-mean`).textContent =
+      show(numbers.reduce((sum, value) => sum + value / numbers.length, 0));
+    document.querySelector(`#${subset}-median`).textContent = show(quantile(numbers, 0.5));
+  }
   results.hidden = false;
 }
 

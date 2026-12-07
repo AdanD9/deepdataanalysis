@@ -32,6 +32,22 @@
         <div><dt>Columns</dt><dd id="column-count"></dd></div>
         <div><dt>Missing cells</dt><dd id="missing-count"></dd></div>
       </dl>
+      <details class="lab-details" open>
+        <summary>Profile a column</summary>
+        <div class="stack">
+          <label class="field">Column <select id="profile-column"></select></label>
+          <div>
+            <p id="profile-completeness" role="status"></p>
+            <meter id="profile-meter" min="0" max="1" value="0" aria-label="Share of cells filled"></meter>
+          </div>
+          <dl class="stats" id="numeric-profile" hidden>
+            <div><dt>Minimum</dt><dd id="profile-min"></dd></div>
+            <div><dt>Median</dt><dd id="profile-median"></dd></div>
+            <div><dt>Maximum</dt><dd id="profile-max"></dd></div>
+          </dl>
+          <p class="result-note" id="profile-distinct"></p>
+        </div>
+      </details>
       <label class="field">Search all columns
         <input id="query" type="search">
       </label>

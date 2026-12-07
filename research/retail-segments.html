@@ -96,6 +96,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#segmentation-results" id="toc-segmentation-results" class="nav-link" data-scroll-target="#segmentation-results">Segmentation results</a></li>
   <li><a href="#follow-up-behavior" id="toc-follow-up-behavior" class="nav-link" data-scroll-target="#follow-up-behavior">Follow-up behavior</a></li>
+  <li><a href="#where-did-follow-up-spending-come-from" id="toc-where-did-follow-up-spending-come-from" class="nav-link" data-scroll-target="#where-did-follow-up-spending-come-from">Where did follow-up spending come from?</a></li>
   <li><a href="#a-simple-count-ranked-customers-better" id="toc-a-simple-count-ranked-customers-better" class="nav-link" data-scroll-target="#a-simple-count-ranked-customers-better">A simple count ranked customers better</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
@@ -149,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="data-and-evaluation">Data and evaluation</h2>
 <p>I kept 397,884 of the retailer’s 541,909 invoice lines. Each retained line had a customer ID, a date, a positive price and quantity, and no cancellation. Spending below is the gross amount on those lines.</p>
 <p>The profile date is September 1, 2011. Each known customer is summarized using purchases strictly before that date. I then record whether each customer bought again in the next 90 days. Customers first seen in the evaluation period do not enter this comparison.</p>
-<div id="1c13f997" class="cell" data-execution_count="1">
+<div id="9b98f7c8" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show Python</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -162,6 +163,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<ol class="reading-guide" aria-label="How the comparison works">
+<li>
+<strong>Build a snapshot</strong><span>Use purchases before September 1 to describe each known customer.</span>
+</li>
+<li>
+<strong>Find the groups</strong><span>Compare cluster separation and stability on the snapshot.</span>
+</li>
+<li>
+<strong>Look ahead 90 days</strong><span>Compare customer share and purchase share after the cutoff.</span>
+</li>
+</ol>
 <p>Profiles use recency in days, the number of distinct invoices, and gross spend. I apply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1+x)</annotation></semantics></math> and robust scaling, then compare K-means solutions from two to six clusters. The selected solution maximizes silhouette on a fixed random sample of historical profiles. Only pre-cutoff purchases enter that choice.</p>
 <p>To test stability, I rerun the full scaling and clustering pipeline on ten 75% subsamples. Each fitted pipeline labels all profiles, and I compare its assignment against the full-data fit using the adjusted Rand index. This measures sensitivity to fitting on a subset of the observed customers at this retailer.</p>
 </section>
@@ -377,6 +389,51 @@ Figure&nbsp;2: Observed 90-day repeat rates. Wilson intervals treat customers wi
 </figure>
 </div>
 </div>
+</div>
+</section>
+<section id="where-did-follow-up-spending-come-from" class="level2">
+<h2 class="anchored" data-anchor-id="where-did-follow-up-spending-come-from">Where did follow-up spending come from?</h2>
+<p>Repeat rate treats each customer as a yes or no. Gross spending share also reflects how much customers bought. Comparing both shares helps distinguish segment size from activity.</p>
+<details class="code-fold">
+<summary>Show Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>activity <span class="op">=</span> profiles.groupby(<span class="st">"Segment"</span>, as_index<span class="op">=</span><span class="va">False</span>).agg(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    Customers<span class="op">=</span>(<span class="st">"Repeat"</span>, <span class="st">"size"</span>), Repeaters<span class="op">=</span>(<span class="st">"Repeat"</span>, <span class="st">"sum"</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>{<span class="st">"Future gross"</span>: (<span class="st">"Future gross"</span>, <span class="st">"sum"</span>)},</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> count, share <span class="kw">in</span> ((<span class="st">"Customers"</span>, <span class="st">"Customer share (%)"</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                     (<span class="st">"Repeaters"</span>, <span class="st">"Repeat buyer share (%)"</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                     (<span class="st">"Future gross"</span>, <span class="st">"Future gross share (%)"</span>)):</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    activity[share] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> activity[count] <span class="op">/</span> activity[count].<span class="bu">sum</span>()</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>table(activity[[<span class="st">"Segment"</span>, <span class="st">"Customer share (%)"</span>, <span class="st">"Repeat buyer share (%)"</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Future gross share (%)"</span>]], <span class="st">"Share of the historical customer cohort"</span>, digits<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Share of the historical customer cohort">
+
+<table class="dataframe research-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Segment</th>
+<th data-quarto-table-cell-role="th">Customer share (%)</th>
+<th data-quarto-table-cell-role="th">Repeat buyer share (%)</th>
+<th data-quarto-table-cell-role="th">Future gross share (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>64.9</td>
+<td>49.5</td>
+<td>22.5</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>35.1</td>
+<td>50.5</td>
+<td>77.5</td>
+</tr>
+</tbody>
+</table>
+
 </div>
 </section>
 <section id="a-simple-count-ranked-customers-better" class="level2">

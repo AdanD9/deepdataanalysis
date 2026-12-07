@@ -1,0 +1,56 @@
+---
+title: "Digit Recognition Under a One-Pixel Shift"
+subtitle: "A small change to handwriting images reveals a large difference in model behavior."
+jupyter: python3
+---
+
+I trained both classifiers on clean digits, then moved each test image one pixel to the right without changing its label. It is a small edit you can see and a much larger change in accuracy.
+
+[Math & interactive plots](../math/digit-recognition-under-shift.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Train on clean images</strong><span>Fit logistic regression and an RBF support vector machine.</span></li>
+  <li><strong>Change one thing</strong><span>Move the pixels or add seeded noise.</span></li>
+  <li><strong>Reuse the test labels</strong><span>Compare accuracy and recall for each digit.</span></li>
+</ol>
+
+I used a stratified 75/25 split of the 1,797 handwritten 8×8 digit images. Logistic regression and an RBF support vector machine were fit on the same 1,347 clean training images. I fit a second SVM with the same settings after adding right-shifted copies of the training images. All three fits were evaluated on the same 450 test images in three conditions: clean, shifted right with zero padding, and with seeded Gaussian noise clipped to the valid intensity range.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.predictive_labs import digits
+from studies.lab_output import display_plot, display_tables
+
+study = digits()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-digit-recognition-under-shift-example
+#| fig-cap: "The first held-out digit in all three test conditions. Its label is the same in every panel."
+#| fig-alt: "Three small grayscale grids showing a clean handwritten digit, a one-column shift to the right, and pixels perturbed with noise."
+from studies.predictive_labs import display_digit_example
+
+display_digit_example(study['example'])
+```
+
+```{python}
+#| label: fig-digit-recognition-under-shift
+#| fig-cap: "Accuracy for the same 450 test images, before and after two image changes."
+#| fig-alt: "Accuracy for the same 450 test images, before and after two image changes. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["stress"])
+```
+
+## Reading the results
+
+Adding shifted training examples tests a specific remedy for the same transformation the clean model struggled with. The noisy test shows how that remedy behaves under a different kind of change. The per-digit view shows which labels contribute to the overall shift in accuracy.
+
+## Sources and code
+
+- [Handwritten digits · scikit-learn dataset documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

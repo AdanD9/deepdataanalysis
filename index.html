@@ -446,7 +446,6 @@
         .project-filters {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
             gap: .5rem;
             margin-bottom: 1.5rem;
         }
@@ -483,15 +482,44 @@
         }
 
         .project-filters[hidden],
-        .project-link[hidden] {
+        .project-category[hidden] {
             display: none;
+        }
+
+        #mini-projects { scroll-margin-top: 6rem; }
+
+        #mini-projects .project-category { padding: 0; }
+
+        .project-category + .project-category {
+            margin-top: 2.5rem;
+        }
+
+        .category-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: .3rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: .85rem;
+            padding-bottom: .5rem;
+        }
+
+        .category-heading h3 {
+            color: var(--primary);
+            font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+            margin: 0;
+        }
+
+        .category-heading span {
+            color: var(--text-secondary);
+            font-size: .9rem;
         }
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
             gap: 1rem;
-            scroll-margin-top: 6rem;
         }
 
         .project-link {
@@ -515,7 +543,7 @@
             outline-offset: 3px;
         }
 
-        .project-link h3 {
+        .project-link h4 {
             display: flex;
             justify-content: space-between;
             gap: .75rem;
@@ -527,6 +555,28 @@
         .project-link p {
             margin: 0;
         }
+
+        .case-table-scroll { overflow: auto; }
+        .case-table { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; }
+        .case-table th, .case-table td { padding: .55rem; text-align: left; border-bottom: 1px solid var(--border-light); }
+        .case-table thead { background: var(--bg-secondary); }
+        .reading-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+            gap: .55rem;
+            list-style: none;
+            padding-left: 0;
+            margin: .85rem 0 1rem;
+        }
+        .reading-guide li {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-top: 3px solid var(--accent);
+            border-radius: var(--radius-lg);
+            padding: .7rem;
+        }
+        .reading-guide strong, .reading-guide span { display: block; }
+        .reading-guide span { font-size: .85rem; margin-top: .25rem; }
 
         /* Enhanced Modal Styles */
         .modal {
@@ -997,46 +1047,116 @@
             <div class="project-filters" role="group" aria-label="Filter projects" hidden>
                 <button class="project-filter" type="button" data-project-filter="all" aria-controls="mini-projects" aria-pressed="true">All</button>
                 <button class="project-filter" type="button" data-project-filter="research" aria-controls="mini-projects" aria-pressed="false">Research projects</button>
-                <button class="project-filter" type="button" data-project-filter="demo" aria-controls="mini-projects" aria-pressed="false">Interactive demos</button>
+                <button class="project-filter" type="button" data-project-filter="predictive" aria-controls="mini-projects" aria-pressed="false">Predictive Modeling</button>
+                <button class="project-filter" type="button" data-project-filter="statistical" aria-controls="mini-projects" aria-pressed="false">Statistical Studies</button>
+                <button class="project-filter" type="button" data-project-filter="demo" aria-controls="mini-projects" aria-pressed="false">Interactive Demos</button>
             </div>
             <p class="sr-only" id="project-filter-status" role="status"></p>
-            <div class="projects-grid" id="mini-projects">
-                <a class="project-link" data-project-type="research" href="#breastCancerModal" aria-haspopup="dialog">
-                    <h3>Breast Cancer Classification <span aria-hidden="true">→</span></h3>
-                    <p>A neural network benchmark on the Wisconsin Diagnostic Breast Cancer dataset, with analysis of classification errors.</p>
-                </a>
-                <a class="project-link" data-project-type="research" href="research/bike-demand-intervals.html">
-                    <h3>Bike Demand Under Seasonal Shift <span aria-hidden="true">→</span></h3>
-                    <p>Evaluate hourly demand prediction and interval coverage across weather and commute conditions.</p>
-                </a>
-                <a class="project-link" data-project-type="research" href="research/bank-marketing-drift.html">
-                    <h3>Bank Marketing Under Distribution Shift <span aria-hidden="true">→</span></h3>
-                    <p>Measure probability drift and how post-call data affects model scores.</p>
-                </a>
-                <a class="project-link" data-project-type="research" href="research/retail-segments.html">
-                    <h3>Do Retail Segments Predict Repeat Purchasing? <span aria-hidden="true">→</span></h3>
-                    <p>Test customer cluster stability and compare ways to rank 90-day repeat purchases.</p>
-                </a>
-                <a class="project-link" data-project-type="research" href="research/email-network.html">
-                    <h3>What Can an Email Network Reveal? <span aria-hidden="true">→</span></h3>
-                    <p>Compare graph communities with departments and test link recovery with harder examples.</p>
-                </a>
-                <a class="project-link" data-project-type="research" href="research/job-training-effects.html">
-                    <h3>Can Survey Controls Recover a Training Effect? <span aria-hidden="true">→</span></h3>
-                    <p>Compare observational adjustment with a randomized benchmark for earnings.</p>
-                </a>
-                <a class="project-link" data-project-type="demo" href="mini-projects/csv-quicklook/index.html">
-                    <h3>CSV Quicklook <span aria-hidden="true">→</span></h3>
-                    <p>Inspect a CSV for missing cells and search or sort its rows.</p>
-                </a>
-                <a class="project-link" data-project-type="demo" href="mini-projects/dice-roll-lab/index.html">
-                    <h3>Dice Roll Lab <span aria-hidden="true">→</span></h3>
-                    <p>Roll dice by hand and compare simulations with exact probabilities.</p>
-                </a>
-                <a class="project-link" data-project-type="demo" href="mini-projects/outlier-explorer/index.html">
-                    <h3>Outlier Explorer <span aria-hidden="true">→</span></h3>
-                    <p>Build a box plot and flag potential outliers using the IQR rule.</p>
-                </a>
+            <div id="mini-projects">
+                <section class="project-category" data-project-category="predictive" aria-labelledby="predictive-title">
+                    <div class="category-heading">
+                        <h3 id="predictive-title">Predictive Modeling</h3>
+                        <span>7 projects</span>
+                    </div>
+                    <div class="projects-grid">
+                    <a class="project-link" data-project-type="research" href="#breastCancerModal" aria-haspopup="dialog">
+                        <h4>Breast Cancer Classification <span aria-hidden="true">→</span></h4>
+                        <p>A neural network benchmark on the Wisconsin Diagnostic Breast Cancer dataset, with analysis of classification errors.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/bike-demand-intervals.html">
+                        <h4>Bike Demand Under Seasonal Shift <span aria-hidden="true">→</span></h4>
+                        <p>Evaluate hourly demand prediction and interval coverage across weather and commute conditions.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/bank-marketing-drift.html">
+                        <h4>Bank Marketing Under Distribution Shift <span aria-hidden="true">→</span></h4>
+                        <p>Measure probability drift and how post-call data affects model scores.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/building-energy-demand.html">
+                        <h4>Heating and Cooling in Unseen Buildings <span aria-hidden="true">→</span></h4>
+                        <p>Predict heating and cooling demand when an entire building form is held out.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/digit-recognition-under-shift.html">
+                        <h4>Digit Recognition Under a One-Pixel Shift <span aria-hidden="true">→</span></h4>
+                        <p>Shift the same handwritten digits one pixel and see which models recover with augmentation.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/wine-quality-transfer.html">
+                        <h4>Can a Red-Wine Model Rate White Wine? <span aria-hidden="true">→</span></h4>
+                        <p>Train on one wine color and measure the transfer penalty on the other.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/dry-bean-classification.html">
+                        <h4>Recognizing Dry Bean Varieties <span aria-hidden="true">→</span></h4>
+                        <p>Compare classifiers and see how many grains the model can label at a high score cutoff.</p>
+                    </a>
+                    </div>
+                </section>
+                <section class="project-category" data-project-category="statistical" aria-labelledby="statistical-title">
+                    <div class="category-heading">
+                        <h3 id="statistical-title">Statistical Studies</h3>
+                        <span>8 projects</span>
+                    </div>
+                    <div class="projects-grid">
+                    <a class="project-link" data-project-type="research" href="research/retail-segments.html">
+                        <h4>Do Retail Segments Predict Repeat Purchasing? <span aria-hidden="true">→</span></h4>
+                        <p>Test customer cluster stability and compare ways to rank 90-day repeat purchases.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/email-network.html">
+                        <h4>What Can an Email Network Reveal? <span aria-hidden="true">→</span></h4>
+                        <p>Compare graph communities with departments and test link recovery with harder examples.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/job-training-effects.html">
+                        <h4>Can Survey Controls Recover a Training Effect? <span aria-hidden="true">→</span></h4>
+                        <p>Compare observational adjustment with a randomized benchmark for earnings.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/batting-average-shrinkage.html">
+                        <h4>When Is a Batting Average Ready to Trust? <span aria-hidden="true">→</span></h4>
+                        <p>Use earlier seasons to test how shrinking small-sample averages improves next-season forecasts.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/penguin-size-by-species.html">
+                        <h4>Flipper Length and Penguin Body Mass <span aria-hidden="true">→</span></h4>
+                        <p>Separate the pooled flipper-length trend from relationships within each species.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/life-expectancy-and-population.html">
+                        <h4>Life Expectancy and the Weight of Population <span aria-hidden="true">→</span></h4>
+                        <p>Decompose decades of change into gains within countries and shifts in population share.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/fuel-economy-and-vehicle-weight.html">
+                        <h4>Fuel Economy and the Changing Car Fleet <span aria-hidden="true">→</span></h4>
+                        <p>Separate changes in vehicle mix from the trend in fuel economy over model years.</p>
+                    </a>
+                    <a class="project-link" data-project-type="research" href="research/mauna-loa-seasonal-co2.html">
+                        <h4>The Seasonal Pulse in Mauna Loa CO₂ <span aria-hidden="true">→</span></h4>
+                        <p>Separate long-run CO₂ growth from the repeating ups and downs within a year.</p>
+                    </a>
+                    </div>
+                </section>
+                <section class="project-category" data-project-category="demo" aria-labelledby="demo-title">
+                    <div class="category-heading">
+                        <h3 id="demo-title">Interactive Demos</h3>
+                        <span>5 projects</span>
+                    </div>
+                    <div class="projects-grid">
+                    <a class="project-link" data-project-type="demo" href="mini-projects/csv-quicklook/index.html">
+                        <h4>CSV Quicklook <span aria-hidden="true">→</span></h4>
+                        <p>Inspect a CSV for missing cells and search or sort its rows.</p>
+                    </a>
+                    <a class="project-link" data-project-type="demo" href="mini-projects/dice-roll-lab/index.html">
+                        <h4>Dice Roll Lab <span aria-hidden="true">→</span></h4>
+                        <p>Roll dice by hand and compare simulations with exact probabilities.</p>
+                    </a>
+                    <a class="project-link" data-project-type="demo" href="mini-projects/outlier-explorer/index.html">
+                        <h4>Outlier Explorer <span aria-hidden="true">→</span></h4>
+                        <p>Build a box plot and flag potential outliers using the IQR rule.</p>
+                    </a>
+                    <a class="project-link" data-project-type="demo" href="math/bayesian-update.html">
+                        <h4>Bayesian Update Lab <span aria-hidden="true">→</span></h4>
+                        <p>Change a prior and add observations to see how a probability estimate updates.</p>
+                    </a>
+                    <a class="project-link" data-project-type="demo" href="math/threshold-and-prevalence.html">
+                        <h4>Threshold and Prevalence Lab <span aria-hidden="true">→</span></h4>
+                        <p>Adjust the cutoff and base rate to see how precision and alert counts change.</p>
+                    </a>
+                    </div>
+                </section>
             </div>
         </div>
     </section>
@@ -1054,6 +1174,11 @@
                 <a class="math-shortcut" href="math/breast-cancer-classification.html">Math &amp; interactive plots</a>
 
                 <h3>How I ran the benchmark</h3>
+                <ol class="reading-guide" aria-label="How the comparison works">
+                  <li><strong>Hold out cases</strong><span>Save a stratified group of 114 cases for the final check.</span></li>
+                  <li><strong>Fit two models</strong><span>Scale features on the training set before fitting each model.</span></li>
+                  <li><strong>Compare errors</strong><span>Use one cutoff for both models, then explore how threshold changes affect the neural net.</span></li>
+                </ol>
                 <p>I used a stratified 80/20 split and standardized the 30 input measurements inside a pipeline. The network had two hidden layers with 100 and 50 units. I ran five-fold stratified cross-validation on the training set, fitting the scaler again inside each fold.</p>
 
                 <div class="metrics-grid">
@@ -1061,6 +1186,18 @@
                     <div class="metric-card"><div class="metric-value">98.0%</div><div class="metric-label">Mean CV accuracy</div></div>
                     <div class="metric-card"><div class="metric-value">40 / 42</div><div class="metric-label">Malignant cases detected</div></div>
                     <div class="metric-card"><div class="metric-value">72 / 72</div><div class="metric-label">Benign cases classified correctly</div></div>
+                </div>
+
+                <h3>How much did the neural network add?</h3>
+                <p>I tested a regularized logistic regression on the same cases. It ranked cases almost identically by ROC AUC. At the 0.50 cutoff, the neural network missed one fewer malignant case and produced one fewer false alert.</p>
+                <div class="case-table-scroll" role="region" aria-label="Models on the same test cases" tabindex="0">
+                    <table class="case-table">
+                        <thead><tr><th scope="col">Model</th><th scope="col">ROC AUC</th><th scope="col">Missed malignant</th><th scope="col">False alerts</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Logistic regression</th><td>0.996</td><td>3 of 42</td><td>1 of 72</td></tr>
+                            <tr><th scope="row">Neural network</th><td>0.995</td><td>2 of 42</td><td>0 of 72</td></tr>
+                        </tbody>
+                    </table>
                 </div>
 
                 <h3>What the cutoff changed</h3>
@@ -1124,7 +1261,7 @@
 
         const filters = document.querySelector('.project-filters');
         const filterButtons = filters.querySelectorAll('[data-project-filter]');
-        const projectCards = document.querySelectorAll('[data-project-type]');
+        const projectGroups = document.querySelectorAll('[data-project-category]');
         const filterStatus = document.querySelector('#project-filter-status');
 
         filterButtons.forEach(button => {
@@ -1133,10 +1270,12 @@
                 filterButtons.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
 
                 let shown = 0;
-                for (const card of projectCards) {
-                    const matches = category === 'all' || card.dataset.projectType === category;
-                    card.hidden = !matches;
-                    if (matches) shown += 1;
+                for (const group of projectGroups) {
+                    const groupCategory = group.dataset.projectCategory;
+                    const matches = category === 'all' || groupCategory === category ||
+                        (category === 'research' && groupCategory !== 'demo');
+                    group.hidden = !matches;
+                    if (matches) shown += group.querySelectorAll('.project-link').length;
                 }
                 filterStatus.textContent = `${shown} projects shown.`;
             });

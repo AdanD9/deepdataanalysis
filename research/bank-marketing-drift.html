@@ -95,6 +95,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#data-and-evaluation" id="toc-data-and-evaluation" class="nav-link" data-scroll-target="#data-and-evaluation">Data and evaluation</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#how-many-subscribers-can-a-call-budget-reach" id="toc-how-many-subscribers-can-a-call-budget-reach" class="nav-link" data-scroll-target="#how-many-subscribers-can-a-call-budget-reach">How many subscribers can a call budget reach?</a></li>
   <li><a href="#ranking-and-calibration-told-different-stories" id="toc-ranking-and-calibration-told-different-stories" class="nav-link" data-scroll-target="#ranking-and-calibration-told-different-stories">Ranking and calibration told different stories</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
@@ -189,6 +190,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<ol class="reading-guide" aria-label="How the comparison works">
+<li>
+<strong>Choose pre-call inputs</strong><span>Keep information available before talking to the customer.</span>
+</li>
+<li>
+<strong>Keep the order</strong><span>Fit on early contacts and evaluate on later contacts.</span>
+</li>
+<li>
+<strong>Set the call budget</strong><span>Check how many subscribers appear near the top of each list.</span>
+</li>
+</ol>
 <p>For the pre-call models, I dropped duration, counted only prior contacts in the current campaign, and marked whether a previous campaign had reached the customer. I treated scheduling and economic variables as pre-call inputs for this comparison.</p>
 <p>I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. The intercept-only update adds a constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> to the boosted log-odds until the mean probability matches the middle window’s prevalence.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -306,6 +318,100 @@ Figure&nbsp;2: The dashed diagonal represents random ranking. The vertical marke
 </figure>
 </div>
 </div>
+</div>
+</section>
+<section id="how-many-subscribers-can-a-call-budget-reach" class="level2">
+<h2 class="anchored" data-anchor-id="how-many-subscribers-can-a-call-budget-reach">How many subscribers can a call budget reach?</h2>
+<p>Precision answers what share of called customers subscribed. Capture answers what share of all eventual subscribers the call list reached. Changing the budget trades one for the other.</p>
+<details class="code-fold">
+<summary>Show Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>budgets <span class="op">=</span> []</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> model <span class="kw">in</span> (<span class="st">"Pre-call logistic"</span>, <span class="st">"Pre-call boosting"</span>):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ranking <span class="op">=</span> np.argsort(<span class="op">-</span>predictions[model], kind<span class="op">=</span><span class="st">"stable"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> share <span class="kw">in</span> (<span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.35</span>):</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        selected <span class="op">=</span> y[ranking[:<span class="bu">int</span>(np.ceil(<span class="bu">len</span>(y) <span class="op">*</span> share))]]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        budgets.append({</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Model"</span>: model, <span class="st">"Budget (%)"</span>: <span class="dv">100</span> <span class="op">*</span> share, <span class="st">"Calls"</span>: <span class="bu">len</span>(selected),</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Precision (%)"</span>: <span class="dv">100</span> <span class="op">*</span> selected.mean(),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Subscribers captured (%)"</span>: <span class="dv">100</span> <span class="op">*</span> selected.<span class="bu">sum</span>() <span class="op">/</span> y.<span class="bu">sum</span>(),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>table(pd.DataFrame(budgets), <span class="st">"Held-out call budgets"</span>, digits<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Held-out call budgets">
+
+<table class="dataframe research-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">Budget (%)</th>
+<th data-quarto-table-cell-role="th">Calls</th>
+<th data-quarto-table-cell-role="th">Precision (%)</th>
+<th data-quarto-table-cell-role="th">Subscribers captured (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pre-call logistic</td>
+<td>5.0</td>
+<td>515</td>
+<td>55.7</td>
+<td>10.8</td>
+</tr>
+<tr class="even">
+<td>Pre-call logistic</td>
+<td>10.0</td>
+<td>1030</td>
+<td>49.9</td>
+<td>19.3</td>
+</tr>
+<tr class="odd">
+<td>Pre-call logistic</td>
+<td>20.0</td>
+<td>2060</td>
+<td>38.0</td>
+<td>29.5</td>
+</tr>
+<tr class="even">
+<td>Pre-call logistic</td>
+<td>35.0</td>
+<td>3604</td>
+<td>34.4</td>
+<td>46.6</td>
+</tr>
+<tr class="odd">
+<td>Pre-call boosting</td>
+<td>5.0</td>
+<td>515</td>
+<td>25.0</td>
+<td>4.9</td>
+</tr>
+<tr class="even">
+<td>Pre-call boosting</td>
+<td>10.0</td>
+<td>1030</td>
+<td>26.6</td>
+<td>10.3</td>
+</tr>
+<tr class="odd">
+<td>Pre-call boosting</td>
+<td>20.0</td>
+<td>2060</td>
+<td>27.5</td>
+<td>21.3</td>
+</tr>
+<tr class="even">
+<td>Pre-call boosting</td>
+<td>35.0</td>
+<td>3604</td>
+<td>26.9</td>
+<td>36.5</td>
+</tr>
+</tbody>
+</table>
+
 </div>
 </section>
 <section id="ranking-and-calibration-told-different-stories" class="level2">

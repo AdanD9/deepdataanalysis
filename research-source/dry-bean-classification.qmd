@@ -1,0 +1,47 @@
+---
+title: "Recognizing Dry Bean Varieties"
+subtitle: "Use grain measurements to classify seven varieties and decide when to review a prediction."
+jupyter: python3
+---
+
+An error on a common variety and a missed rare variety tell different stories. I compared seven per-class recall values and tested what happens when the lowest-scoring predictions are put aside.
+
+[Math & interactive plots](../math/dry-bean-classification.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Measure a grain</strong><span>Use 16 shape and size features.</span></li>
+  <li><strong>Score seven varieties</strong><span>Take the label with the largest model score.</span></li>
+  <li><strong>Keep or review</strong><span>Raise the cutoff to see how much work moves to review.</span></li>
+</ol>
+
+I grouped the 13,611 grains by exact feature profile before making a seeded 75/25 train/test split. A standardized logistic model and a random forest each predict seven classes from sixteen measurements. Review experiments use thresholds on the largest predicted class score without refitting either model.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.predictive_labs import beans
+from studies.lab_output import display_plot, display_tables
+
+study = beans()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-dry-bean-classification
+#| fig-cap: "Held-out recall for each of the seven bean varieties."
+#| fig-alt: "Held-out recall for each of the seven bean varieties. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["classes"])
+```
+
+## Reading the results
+
+Use the cutoff table as a pair of numbers: the fraction of grains kept and the accuracy among those kept. A larger second number matters alongside the work diverted to review.
+
+## Sources and code
+
+- [Dry Bean · UCI](https://archive.ics.uci.edu/dataset/602/dry+bean+dataset)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

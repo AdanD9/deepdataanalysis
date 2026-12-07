@@ -1,0 +1,47 @@
+---
+title: "The Seasonal Pulse in Mauna Loa CO₂"
+subtitle: "Separate the recurring annual cycle from the long-run trend in historical readings."
+jupyter: python3
+---
+
+CO₂ at Mauna Loa rises and falls within each year while its annual baseline shifts upward. I measured those two patterns on separate scales.
+
+[Math & interactive plots](../math/mauna-loa-seasonal-co2.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Weekly readings</strong><span>Make one mean per calendar month.</span></li>
+  <li><strong>Annual baseline</strong><span>Average the twelve monthly means for each year.</span></li>
+  <li><strong>Seasonal departure</strong><span>Compare months after subtracting their own year&#x27;s baseline.</span></li>
+</ol>
+
+I averaged available weekly readings within each month and used the complete calendar years from 1965 to 2001. Annual values give the twelve month means equal weight. To estimate the seasonal cycle, I subtracted each year's annual mean from its twelve months and averaged the departures by month.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.observational_labs import co2
+from studies.lab_output import display_plot, display_tables
+
+study = co2()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-mauna-loa-seasonal-co2
+#| fig-cap: "Annual mean CO₂ at Mauna Loa from 1965 through 2001."
+#| fig-alt: "Annual mean CO₂ at Mauna Loa from 1965 through 2001. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["annual"])
+```
+
+## Reading the results
+
+The annual series and the seasonal departures use the same measurements with a different reference level. The short-window slopes show how trend estimates change with the chosen window.
+
+## Sources and code
+
+- [Mauna Loa historical readings · statsmodels dataset documentation](https://www.statsmodels.org/stable/datasets/generated/co2.html)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

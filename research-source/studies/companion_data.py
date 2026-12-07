@@ -3,18 +3,7 @@
 import numpy as np
 
 from . import bank, bikes, breast, causal, network, retail
-
-
-def values(sequence):
-    return [round(float(value), 5) for value in sequence]
-
-
-def chart(x, label, y_label, series, unit="", kind="bars", bounds=None):
-    return {
-        "x": list(x), "xLabel": label, "yLabel": y_label,
-        "series": [{"name": name, "values": values(points)} for name, points in series],
-        "unit": unit, "kind": kind, "bounds": bounds,
-    }
+from .lab_output import chart
 
 
 def breast_data():
@@ -119,7 +108,10 @@ def causal_data():
 
 
 def build():
+    from additional_projects import plot_data
+
     return {
         "breast": breast_data(), "bike": bike_data(), "bank": bank_data(),
         "retail": retail_data(), "network": network_data(), "causal": causal_data(),
+        **plot_data(),
     }

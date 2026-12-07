@@ -1,0 +1,47 @@
+---
+title: "Life Expectancy and the Weight of Population"
+subtitle: "Unpack the rise in life expectancy across the same 142 countries."
+jupyter: python3
+---
+
+An average country and an average resident are different units. I calculated both and split the population-weighted change into longer lives within countries and shifts in where people lived.
+
+[Math & interactive plots](../math/life-expectancy-and-population.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Hold the countries fixed</strong><span>Compare the same 142 countries at both endpoints.</span></li>
+  <li><strong>Change the weights</strong><span>Contrast one vote per country with one vote per resident.</span></li>
+  <li><strong>Split the change</strong><span>Separate gains inside countries from shifts in population share.</span></li>
+</ol>
+
+I used the Gapminder teaching extract with 142 countries observed every five years from 1952 to 2007. I weighted each country's life expectancy by either its share of the included population or an equal country weight. For the endpoint decomposition I used the average of the two endpoint weights and the average of the two endpoint life expectancies.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.observational_labs import gapminder
+from studies.lab_output import display_plot, display_tables
+
+study = gapminder()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-life-expectancy-and-population
+#| fig-cap: "Country-weighted and population-weighted life expectancy in the teaching extract."
+#| fig-alt: "Country-weighted and population-weighted life expectancy in the teaching extract. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["trend"])
+```
+
+## Reading the results
+
+The within-country and population-mix terms add exactly to the total. A negative mix component means changing population shares offset part of the measured gain.
+
+## Sources and code
+
+- [Gapminder data](https://www.gapminder.org/data/)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

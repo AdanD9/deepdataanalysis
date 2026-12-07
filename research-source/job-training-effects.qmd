@@ -18,9 +18,15 @@ I use the Dehejia–Wahba subset with pre-program earnings measured in 1974 and 
 
 ## Methods
 
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Start with the trial</strong><span>Use the randomized controls to anchor the comparison.</span></li>
+  <li><strong>Change the control group</strong><span>Keep the treated participants and use survey controls.</span></li>
+  <li><strong>Check the extra weight</strong><span>Compare balance, effective sample size and the share of weight at the top.</span></li>
+</ol>
+
 The experimental benchmark is the difference in mean earnings between the two randomized arms in this subset. For the observational comparison I start with the raw difference, then fit a model for untreated earnings, and finally use augmented weighting. Five stratified folds provide out-of-fold estimates from logistic regression for sample membership and ridge regression among survey controls for earnings. Both models use age, education, demographic fields, and pre-program earnings. Earnings inputs use a log-one-plus transform and indicators for zero earnings.
 
-Augmented weighting compares the mean untreated-model residual in the treated group with a weighted mean residual in the controls. Control weights use the odds of treated-sample membership, normalized to sum to one. I cap control propensities in a sensitivity analysis and report the effective control sample size.
+Augmented weighting compares the mean untreated-model residual in the treated group with a weighted mean residual in the controls. Control weights use the odds of treated-sample membership, normalized to sum to one. I cap control propensities in a sensitivity analysis and report both the effective control sample size and the share of total weight assigned to the ten most heavily weighted controls.
 
 $$
 n_{\mathrm{eff}}=\frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}.

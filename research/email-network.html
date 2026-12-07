@@ -94,6 +94,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#can-you-see-the-departments-in-the-graph" id="toc-can-you-see-the-departments-in-the-graph" class="nav-link active" data-scroll-target="#can-you-see-the-departments-in-the-graph">Can you see the departments in the graph?</a></li>
   <li><a href="#data-and-graph-construction" id="toc-data-and-graph-construction" class="nav-link" data-scroll-target="#data-and-graph-construction">Data and graph construction</a></li>
   <li><a href="#do-graph-communities-match-departments" id="toc-do-graph-communities-match-departments" class="nav-link" data-scroll-target="#do-graph-communities-match-departments">Do graph communities match departments?</a></li>
+  <li><a href="#how-often-did-connected-people-share-a-department" id="toc-how-often-did-connected-people-share-a-department" class="nav-link" data-scroll-target="#how-often-did-connected-people-share-a-department">How often did connected people share a department?</a></li>
   <li><a href="#recovering-withheld-edges" id="toc-recovering-withheld-edges" class="nav-link" data-scroll-target="#recovering-withheld-edges">Recovering withheld edges</a></li>
   <li><a href="#the-harder-comparison" id="toc-the-harder-comparison" class="nav-link" data-scroll-target="#the-harder-comparison">The harder comparison</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
@@ -147,7 +148,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-and-graph-construction" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-graph-construction">Data and graph construction</h2>
 <p>The Stanford Network Analysis Project dataset contains 1,005 people, 25,571 directed links, and 42 department labels. A directed link indicates that one individual sent another at least one email. I combine both directions into an undirected edge, remove self-links, and retain all labeled nodes. The result has 16,064 unique edges. This projection discards direction, communication volume, and time.</p>
-<div id="07ff579f" class="cell" data-execution_count="1">
+<div id="cdb1b658" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show Python</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -160,6 +161,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="do-graph-communities-match-departments" class="level2">
 <h2 class="anchored" data-anchor-id="do-graph-communities-match-departments">Do graph communities match departments?</h2>
+<ol class="reading-guide" aria-label="How the comparison works">
+<li>
+<strong>Make the network</strong><span>Put one undirected edge between each pair that exchanged mail.</span>
+</li>
+<li>
+<strong>Find communities</strong><span>Group people by edge structure before looking at department names.</span>
+</li>
+<li>
+<strong>Compare two kinds of overlap</strong><span>Check department mixing on edges and agreement across groups.</span>
+</li>
+</ol>
 <p>I run Louvain at resolutions 0.5, 1, 1.5, and 2 with eight seeds per setting. Whole-graph modularity is recalculated at resolution 1 for every partition, providing a common scale. Adjusted mutual information (AMI) measures the agreement between the inferred clusters and the recorded departments with a chance adjustment. Permuting department labels preserves the department size distribution and gives a reference for chance alignment.</p>
 <details class="code-fold">
 <summary>Show Python</summary>
@@ -231,12 +243,55 @@ Figure&nbsp;1: Department alignment by Louvain resolution. Ranges span the eight
 </div>
 <p>Resolution 1 had the highest median common-scale modularity among the settings tested. Resolution 2 aligned more closely with the departments and yielded a median of 43 communities. A partition can explain the edges well while combining departments that exchange many emails.</p>
 </section>
+<section id="how-often-did-connected-people-share-a-department" class="level2">
+<h2 class="anchored" data-anchor-id="how-often-did-connected-people-share-a-department">How often did connected people share a department?</h2>
+<p>A busy department gets more chances to appear on an edge. For comparison, draw two endpoints independently from the observed pool of edge endpoints. This reference preserves each department’s share of endpoint activity.</p>
+<details class="code-fold">
+<summary>Show Python</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>email_graph, departments, _ <span class="op">=</span> network.load()</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>endpoint_counts <span class="op">=</span> Counter()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> person, degree <span class="kw">in</span> email_graph.degree():</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    endpoint_counts[departments[person]] <span class="op">+=</span> degree</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>edge_count <span class="op">=</span> email_graph.number_of_edges()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>observed <span class="op">=</span> <span class="bu">sum</span>(departments[a] <span class="op">==</span> departments[b] <span class="cf">for</span> a, b <span class="kw">in</span> email_graph.edges) <span class="op">/</span> edge_count</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>expected <span class="op">=</span> <span class="bu">sum</span>((count <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> edge_count)) <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> count <span class="kw">in</span> endpoint_counts.values())</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>table(pd.DataFrame({</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Comparison"</span>: [<span class="st">"Observed email edges"</span>, <span class="st">"Independent draws of two edge endpoints"</span>],</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Same department (%)"</span>: [<span class="dv">100</span> <span class="op">*</span> observed, <span class="dv">100</span> <span class="op">*</span> expected],</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>}), <span class="st">"Department mixing"</span>, digits<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Department mixing">
+
+<table class="dataframe research-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Comparison</th>
+<th data-quarto-table-cell-role="th">Same department (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Observed email edges</td>
+<td>33.6</td>
+</tr>
+<tr class="even">
+<td>Independent draws of two edge endpoints</td>
+<td>4.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</section>
 <section id="recovering-withheld-edges" class="level2">
 <h2 class="anchored" data-anchor-id="recovering-withheld-edges">Recovering withheld edges</h2>
 <p>Six seeded experiments hide 20% of the undirected edges, or 3,212 links per run. The remaining edges supply every feature. Scores use common neighbors, Jaccard overlap, Adamic–Adar, or the degree product <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">deg</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">deg</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\deg(u)\deg(v)</annotation></semantics></math> for nodes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Each experiment pairs the same withheld edges with two alternative negative sets of equal size. One set samples uniformly from pairs with no observed edge. The other samples from nonedges that share a neighbor in the training graph, excluding all positives in the original graph.</p>
 <details class="code-fold">
 <summary>Show Python</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>table(links, <span class="st">"Link prediction by negative sampling design"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>table(links, <span class="st">"Link prediction by negative sampling design"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Link prediction by negative sampling design">
 
@@ -311,11 +366,11 @@ Figure&nbsp;1: Department alignment by Louvain resolution. Ranges span the eight
 </table>
 
 </div>
-<div id="cell-fig-email-links" class="cell" data-execution_count="5">
+<div id="cell-fig-email-links" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show Python</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>network.plot_links(links)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>network.plot_links(links)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-email-links" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Average precision decreases for all four methods with two-hop nonedges. Adamic–Adar leads both conditions.">

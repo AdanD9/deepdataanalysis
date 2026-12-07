@@ -28,6 +28,12 @@ table(periods, "Chronological splits")
 
 ## Methods
 
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Fit the forecasts</strong><span>Learn rush and weather patterns from the earliest hours.</span></li>
+  <li><strong>Calibrate the bands</strong><span>Use the next block to choose how far to widen them.</span></li>
+  <li><strong>Check the misses</strong><span>Separate low and high misses in the final block.</span></li>
+</ol>
+
 The baseline predicts the historical median for each weekday and hour. Histogram gradient boosting estimates the median, fifth percentile, and 95th percentile using only the fit period. For the fixed-radius interval I sort the $n$ absolute median errors in the calibration period and take the error at rank $k=\lceil 0.90(n+1)\rceil$. For calibrated quantiles I expand the raw bands using the same rank on their quantile residuals, with a minimum expansion of zero. Predictions and interval endpoints respect the nonnegative outcome.
 
 I checked how often each band covered the actual count and how wide it had to be to get there. The interval score charges for width and for the distance from the count when the band misses.
@@ -60,6 +66,27 @@ plt.show()
 #| fig-alt: "Across all interval methods coverage is lowest at weekday rush hours. The fixed-radius interval reaches 92 percent overall and 69 percent at rush hours."
 bikes.plot_coverage(diagnostics)
 plt.show()
+```
+
+## Which side did the bands miss on?
+
+Counts above the upper endpoint matter when you are planning for a shortage. Counts below the lower endpoint point to the opposite planning error. The two miss rates use all hours in their respective subset as the denominator.
+
+```{python}
+#| output: asis
+import pandas as pd
+
+misses = []
+for subset, rows in [("All hours", test), ("Weekday rush", test[test["rush"]])]:
+    positions = test.index.get_indexer(rows.index)
+    actual = rows["rentals"].to_numpy()
+    for name, (low, high) in intervals.items():
+        misses.append({
+            "Subset": subset, "Band": name,
+            "Below lower bound (%)": 100 * (actual < low[positions]).mean(),
+            "Above upper bound (%)": 100 * (actual > high[positions]).mean(),
+        })
+table(pd.DataFrame(misses), "Directional misses on the evaluation hours", digits=1)
 ```
 
 ## Where each band worked best

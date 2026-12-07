@@ -48,6 +48,16 @@
         <h2 id="outlier-count"></h2>
         <p class="outlier-values" id="outlier-values"></p>
         <p class="result-note" id="fences"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Mean and median comparison">
+          <table>
+            <caption>How flagged values affect the center</caption>
+            <thead><tr><th scope="col">Values</th><th scope="col">Count</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">All</th><td id="all-count"></td><td id="all-mean"></td><td id="all-median"></td></tr>
+              <tr><th scope="row">Inside the fences</th><td id="inside-count"></td><td id="inside-mean"></td><td id="inside-median"></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>

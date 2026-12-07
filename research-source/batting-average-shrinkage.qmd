@@ -1,0 +1,47 @@
+---
+title: "When Is a Batting Average Ready to Trust?"
+subtitle: "Use past MLB seasons to check whether early evidence improves with a league prior."
+jupyter: python3
+---
+
+I compared a player's raw seasonal batting average with an estimate pulled toward the historical league average. A player with fewer at-bats gives the prior more room to matter.
+
+[Math & interactive plots](../math/batting-average-shrinkage.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Count hits and at-bats</strong><span>Aggregate every qualifying stint in a season.</span></li>
+  <li><strong>Add prior evidence</strong><span>Treat the old league average as a set of prior at-bats.</span></li>
+  <li><strong>Check the next season</strong><span>Compare raw and shrunk averages on later returning hitters.</span></li>
+</ol>
+
+I totaled AL and NL stints by player and season, then paired consecutive seasons with at least 20 first-year at-bats and 100 the following year. I estimated the league mean from 1990–2004 and chose the prior strength using first seasons through 2003. First seasons from 2005–2019 supplied the final test.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.observational_labs import batting
+from studies.lab_output import display_plot, display_tables
+
+study = batting()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-batting-average-shrinkage
+#| fig-cap: "Next-season prediction error for different amounts of first-season evidence."
+#| fig-alt: "Next-season prediction error for different amounts of first-season evidence. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["groups"])
+```
+
+## Reading the results
+
+The table measures absolute prediction error in batting-average points, so a change of one point is a change of 0.001 in average. Read the volume groups separately before drawing a conclusion from the overall score.
+
+## Sources and code
+
+- [Lahman Baseball Database · SABR](https://sabr.org/lahman-database/)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

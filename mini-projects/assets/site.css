@@ -75,6 +75,18 @@ textarea { resize: vertical; width: 100%; }
 .stats dd { margin: 0; font: 500 1.65rem/1.25 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .result-note { color: var(--muted); font-size: .93rem; }
 .result-note a { text-underline-offset: .18em; }
+.lab-details {
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--wash);
+  padding: .7rem .9rem;
+}
+.lab-details > summary { cursor: pointer; font-weight: 650; }
+.lab-details[open] > summary { margin-bottom: .75rem; }
+.lab-details meter { width: min(100%, 18rem); }
+.lab-details .stats > div { background: var(--paper, white); }
+#numeric-profile[hidden] { display: none; }
+.table-wrap caption { text-align: left; padding: .7rem .8rem; font-weight: 650; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .table-wrap { overflow: auto; max-height: 35rem; border: 1px solid var(--line); border-radius: .5rem; }

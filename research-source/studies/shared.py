@@ -14,6 +14,14 @@ UCI = "https://archive.ics.uci.edu/static/public"
 SNAP = "https://snap.stanford.edu/data"
 NSW = "https://users.nber.org/~rdehejia/data"
 SOURCES = {
+    "energy-efficiency.zip": (f"{UCI}/242/energy+efficiency.zip", "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351"),
+    "wine-quality.zip": (f"{UCI}/186/wine+quality.zip", "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"),
+    "dry-bean.zip": (f"{UCI}/602/dry+bean+dataset.zip", "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f"),
+    "auto-mpg.zip": (f"{UCI}/9/auto+mpg.zip", "5fc1507522b73b8050d3aa45df51eefe1b666ae5f428a5f1347b6483339f1003"),
+    "penguins.csv": ("https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv", "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93"),
+    "gapminder.tsv": ("https://raw.githubusercontent.com/jennybc/gapminder/391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c/inst/extdata/gapminder.tsv", "f74275b4a2f4a7c8e3a09a752f9d6e43d1759d78d5cbfdebaaa3e1a6efc68f78"),
+    "lahman-batting.csv": ("https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Batting.csv", "a4083e2d4bacf411c352686fd7c0696eaa4bc8719b718db5e9c45ac90fd95b35"),
+    "mauna-loa.csv": ("https://raw.githubusercontent.com/statsmodels/statsmodels/6aa79f6eea597b547b5aa57cb642aaf188186a05/statsmodels/datasets/co2/co2.csv", "16695fa2786e53414e5a6b54767a3fdf5de99cfbc68617f69d1362d92776a92f"),
     "seoul-bike.zip": (f"{UCI}/560/seoul+bike+sharing+demand.zip", "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4"),
     "bank.zip": (f"{UCI}/222/bank+marketing.zip", "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4"),
     "online-retail.zip": (f"{UCI}/352/online+retail.zip", "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"),

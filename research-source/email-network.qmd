@@ -26,6 +26,12 @@ communities, links, runs, graph = network.analyze()
 
 ## Do graph communities match departments?
 
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Make the network</strong><span>Put one undirected edge between each pair that exchanged mail.</span></li>
+  <li><strong>Find communities</strong><span>Group people by edge structure before looking at department names.</span></li>
+  <li><strong>Compare two kinds of overlap</strong><span>Check department mixing on edges and agreement across groups.</span></li>
+</ol>
+
 I run Louvain at resolutions 0.5, 1, 1.5, and 2 with eight seeds per setting. Whole-graph modularity is recalculated at resolution 1 for every partition, providing a common scale. Adjusted mutual information (AMI) measures the agreement between the inferred clusters and the recorded departments with a chance adjustment. Permuting department labels preserves the department size distribution and gives a reference for chance alignment.
 
 ```{python}
@@ -42,6 +48,28 @@ plt.show()
 ```
 
 Resolution 1 had the highest median common-scale modularity among the settings tested. Resolution 2 aligned more closely with the departments and yielded a median of 43 communities. A partition can explain the edges well while combining departments that exchange many emails.
+
+## How often did connected people share a department?
+
+A busy department gets more chances to appear on an edge. For comparison, draw two endpoints independently from the observed pool of edge endpoints. This reference preserves each department’s share of endpoint activity.
+
+```{python}
+#| output: asis
+from collections import Counter
+import pandas as pd
+
+email_graph, departments, _ = network.load()
+endpoint_counts = Counter()
+for person, degree in email_graph.degree():
+    endpoint_counts[departments[person]] += degree
+edge_count = email_graph.number_of_edges()
+observed = sum(departments[a] == departments[b] for a, b in email_graph.edges) / edge_count
+expected = sum((count / (2 * edge_count)) ** 2 for count in endpoint_counts.values())
+table(pd.DataFrame({
+    "Comparison": ["Observed email edges", "Independent draws of two edge endpoints"],
+    "Same department (%)": [100 * observed, 100 * expected],
+}), "Department mixing", digits=1)
+```
 
 ## Recovering withheld edges
 

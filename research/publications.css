@@ -55,6 +55,23 @@ h1.title {
 }
 
 main h2 { border-bottom-color: var(--publication-border); }
+.reading-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: .65rem;
+  margin: 1rem 0 1.25rem;
+  padding-left: 0;
+  list-style: none;
+}
+.reading-guide li {
+  border: 1px solid var(--publication-border);
+  border-top: 3px solid #59938b;
+  border-radius: .45rem;
+  background: #f0f4ef;
+  padding: .65rem .8rem;
+}
+.reading-guide strong, .reading-guide span { display: block; }
+.reading-guide span { color: var(--publication-quiet); font-size: .88rem; margin-top: .2rem; }
 main figure { margin-block: 1.1rem; }
 main figure img { border: 1px solid var(--publication-border); border-radius: .55rem; }
 main figure figcaption { color: var(--publication-quiet); font-size: .9rem; }

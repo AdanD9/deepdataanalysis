@@ -1,0 +1,47 @@
+---
+title: "Fuel Economy and the Changing Car Fleet"
+subtitle: "Compare the rise in MPG before and after accounting for vehicle weight and type."
+jupyter: python3
+---
+
+MPG rose in this sample of 1970s and early 1980s vehicles. I checked how much of the year trend still appears when models are compared at similar recorded specs.
+
+[Math & interactive plots](../math/fuel-economy-and-vehicle-weight.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Start with the yearly average</strong><span>Give each vehicle model a single vote.</span></li>
+  <li><strong>Hold specs fixed</strong><span>Fit weight, cylinder count, and origin with year.</span></li>
+  <li><strong>Compare slopes</strong><span>Read both estimates in MPG per model year.</span></li>
+</ol>
+
+I used all 398 model rows in the UCI Auto MPG data. The first least-squares model uses year only. The second adds weight, cylinder-count indicators, and origin indicators. To estimate variability without changing the year mix, I resampled vehicle rows within each year 600 times.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.observational_labs import cars
+from studies.lab_output import display_plot, display_tables
+
+study = cars()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-fuel-economy-and-vehicle-weight
+#| fig-cap: "Mean city-cycle MPG for the sampled vehicle models in each model year."
+#| fig-alt: "Mean city-cycle MPG for the sampled vehicle models in each model year. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["trend"])
+```
+
+## Reading the results
+
+Both slopes summarize associations in these vehicle models. The adjusted slope compares model years holding the recorded characteristics in the regression fixed.
+
+## Sources and code
+
+- [Auto MPG · UCI](https://archive.ics.uci.edu/dataset/9/auto+mpg)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

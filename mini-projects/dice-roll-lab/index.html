@@ -39,6 +39,20 @@
         </div>
       </div>
       <p class="result-note">Select an individual die to reroll it.</p>
+      <details class="lab-details">
+        <summary>Compare my rolls with the odds</summary>
+        <div class="stack">
+          <p class="result-note" id="tray-rolls-note"></p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tray roll distribution">
+            <table>
+              <caption class="sr-only">Your full tray rolls and the exact probability for each sum</caption>
+              <thead><tr><th scope="col">Sum</th><th scope="col">Your rolls</th><th scope="col">Exact odds</th></tr></thead>
+              <tbody id="tray-distribution"></tbody>
+            </table>
+          </div>
+          <div><button class="button" id="clear-tray-rolls" type="button">Clear these rolls</button></div>
+        </div>
+      </details>
     </section>
     <section class="panel stack" aria-labelledby="simulation-heading">
       <h2 id="simulation-heading">Probability simulation</h2>

@@ -85,6 +85,7 @@ def analyze():
         sensitivity.append({"Propensity cap": cap, "Adjusted contrast ($)": weighted[0],
                             "Controls affected": int((propensity[~treatment] > cap).sum()),
                             "Effective control n": weights.sum() ** 2 / np.sum(weights ** 2),
+                            "Weight on top 10 (%)": 100 * np.sort(weights)[-10:].sum() / weights.sum(),
                             "Largest absolute SMD": balance["Weighted SMD"].abs().max()})
         if cap == 0.99:
             estimates.append(("CPS3 augmented weighting", *weighted))

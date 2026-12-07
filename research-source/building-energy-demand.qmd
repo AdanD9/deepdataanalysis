@@ -1,0 +1,47 @@
+---
+title: "Heating and Cooling in Unseen Buildings"
+subtitle: "Predict simulated energy loads when the building form itself is new."
+jupyter: python3
+---
+
+A model can look good by learning how glazing changes one familiar building. I wanted to know what happens when every version of that building is held out together.
+
+[Math & interactive plots](../math/building-energy-demand.html){.math-shortcut}
+
+## How I set up the comparison
+
+<ol class="reading-guide" aria-label="How the comparison works">
+  <li><strong>Choose a form</strong><span>Keep all glazing and orientation variants together.</span></li>
+  <li><strong>Hold it out</strong><span>Fit on the other eleven forms.</span></li>
+  <li><strong>Measure error</strong><span>Repeat until every form has been tested.</span></li>
+</ol>
+
+The dataset contains 768 Ecotect simulations across 12 building forms. I left out all rows with one relative-compactness value at a time. For each fold I fit a fixed training-median baseline, a standardized ridge regression, and boosted trees on the other forms. Each row was tested once.
+
+## Results
+
+```{python}
+#| output: asis
+from studies.predictive_labs import energy
+from studies.lab_output import display_plot, display_tables
+
+study = energy()
+print(study["takeaway"])
+display_tables(study)
+```
+
+```{python}
+#| label: fig-building-energy-demand
+#| fig-cap: "Mean absolute error averaged across the twelve held-out building forms."
+#| fig-alt: "Mean absolute error averaged across the twelve held-out building forms. Numeric values appear in the results and companion plot."
+display_plot(study["plots"]["overall"])
+```
+
+## Reading the results
+
+Ridge beat boosted trees in this grouped evaluation. The per-form view shows why a small average error is only part of the story: some new forms were harder than others.
+
+## Sources and code
+
+- [Energy Efficiency · UCI](https://archive.ics.uci.edu/dataset/242/energy+efficiency)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)
