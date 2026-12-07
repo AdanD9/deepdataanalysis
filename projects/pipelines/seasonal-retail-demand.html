@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../retail-marketing/">Retail &amp; Marketing</a></li></ol>
@@ -20,22 +20,53 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>UCI Online Retail</p></li>
-        <li><h3>Prepare</h3><p>Sum positive quantities by completed business week. Drop the partial endpoints and build only forecasts based on earlier completed weeks.</p></li>
-        <li><h3>Evaluate</h3><p>Walk forward on the last quarter of forecastable weeks. Compare last week, a four-week median, and an eight-week mean.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load positive order quantities and their timestamps from the Online Retail workbook. Remove cancellations and group into weeks ending Sunday. Drop the partial first and last weeks.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One completed week of retail orders</dd></div><div><dt>Outcome or estimate</dt><dd>Units ordered in the next week</dd></div></dl>
+      <p class="key-note"><a href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Sum positive quantities by completed business week. Drop the partial endpoints and build only forecasts based on earlier completed weeks.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A forecast for the current week can use the previous four complete weeks. The current week’s total becomes available for calculating the error only after it ends.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Hold the final quarter of forecastable weeks for walk-forward evaluation. At each test week, make all three predictions before using its observed total for later weeks.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Compare last week’s total, a four-week median, and an eight-week mean. The median is less affected by a one-off spike. The longer average reacts more slowly to a sustained shift. Use signed error to see each rule’s tendency to over- or under-forecast.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def seasonal_retail_demand():
+    lines = purchases()
+    weekly = lines.resample(&quot;W-SUN&quot;, on=&quot;InvoiceDate&quot;)[&quot;Quantity&quot;].sum().iloc[1:-1]
+    history = weekly.shift()
+    horizon = pd.DataFrame({&quot;Units&quot;: weekly, &quot;Previous week&quot;: history, &quot;4-week median&quot;: history.rolling(4).median(),
+        &quot;8-week mean&quot;: history.rolling(8).mean()}).dropna()
+    test = horizon.iloc[-int(np.ceil(len(horizon) * .25)):].copy()
+    columns = [&quot;Previous week&quot;, &quot;4-week median&quot;, &quot;8-week mean&quot;]
+    table = pd.DataFrame([(name, (test[&quot;Units&quot;] - test[name]).abs().mean(), (test[name] - test[&quot;Units&quot;]).mean())
+                          for name in columns], columns=[&quot;Forecast&quot;, &quot;MAE (units)&quot;, &quot;Bias (units)&quot;])
+    best = table.loc[table[&quot;MAE (units)&quot;].idxmin()]
+    takeaway = f&quot;Over {len(test)} late-period weeks, {best[&#x27;Forecast&#x27;]} had the lowest average error, {best[&#x27;MAE (units)&#x27;]:,.0f} units.&quot;
+    views = {&quot;Late-period forecasts&quot;: chart(test.index.strftime(&quot;%b %d&quot;), &quot;Week ending&quot;, &quot;Recorded items&quot;,
+        [(&quot;Observed&quot;, test[&quot;Units&quot;]), *[(name, test[name]) for name in columns]], kind=&quot;line&quot;, summary=takeaway)}
+    return Outcome(takeaway, {&quot;Walk-forward error&quot;: table, &quot;Held-out weekly unit forecasts&quot;: test.reset_index()}, views,
+                   {&quot;earlier_weeks&quot;: len(horizon) - len(test), &quot;test_weeks&quot;: len(test)})</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Walk forward on the last quarter of forecastable weeks. Compare last week, a four-week median, and an eight-week mean.</p>
       <p class="finding">Over 11 late-period weeks, 4-week median had the lowest average error, 24,585 units.</p><ul class="results-list"><li>Earlier weeks <strong>33</strong></li><li>Test weeks <strong>11</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -85,30 +116,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
       <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run seasonal-retail-demand --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/seasonal-retail-demand/release.zip" download>Download release bundle</a><a href="../releases/seasonal-retail-demand/summary.json">Evidence JSON</a><a href="../releases/seasonal-retail-demand/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/seasonal-retail-demand/manifest.json">Release manifest</a> <code>907b4a6dd924cbd1</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py#L59">Analysis code</a></li>
+        <li><a href="../releases/seasonal-retail-demand/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://archive.ics.uci.edu/static/public/352/online+retail.zip">online-retail.zip</a></td><td>23,715,478 bytes</td><td><code>f5385cbb54bbebf7…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

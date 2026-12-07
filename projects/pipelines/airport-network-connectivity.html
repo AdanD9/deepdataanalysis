@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../transportation/">Transportation</a></li></ol>
@@ -20,22 +20,55 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Vega U.S. flight counts by route</p></li>
-        <li><h3>Prepare</h3><p>Aggregate directional route counts, discard self-routes and nonpositive totals, and normalize flight counts within each origin.</p></li>
-        <li><h3>Evaluate</h3><p>Compare distinct destinations with effective destinations and export one record per origin. Audit total captured flights and routes by origin.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read U.S. route counts from the Vega historical sample. Aggregate repeated origin–destination pairs, preserve direction, and discard self-routes and nonpositive totals.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One observed route from an origin to a destination</dd></div><div><dt>Outcome or estimate</dt><dd>Distinct and effective destination count per airport</dd></div></dl>
+      <p class="key-note"><a href="https://vega.github.io/vega-datasets/datasets/flights_airport/">Vega U.S. flight counts by route</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Aggregate directional route counts, discard self-routes and nonpositive totals, and normalize flight counts within each origin.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>Five routes with equal traffic give five effective destinations. A hub with five routes and almost all flights on just one has an effective destination count much closer to one.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Normalize route volume within each origin before ranking or comparing airports. Show both the number of destinations and how concentrated flights are across those destinations.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Calculate a concentration index by summing squared flight shares. Its reciprocal gives the number of equally busy destinations that would produce the same concentration.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def airport_network_connectivity():
+    frame = csv(&quot;airport-routes.csv&quot;, (&quot;origin&quot;, &quot;destination&quot;, &quot;count&quot;)).dropna()
+    routes = frame.groupby([&quot;origin&quot;, &quot;destination&quot;], as_index=False)[&quot;count&quot;].sum()
+    routes = routes.loc[routes[&quot;count&quot;].gt(0) &amp; routes[&quot;origin&quot;].ne(routes[&quot;destination&quot;])].copy()
+    routes[&quot;share&quot;] = routes[&quot;count&quot;] / routes.groupby(&quot;origin&quot;)[&quot;count&quot;].transform(&quot;sum&quot;)
+    routes[&quot;share_squared&quot;] = routes[&quot;share&quot;].pow(2)
+    destinations = routes.groupby(&quot;origin&quot;, as_index=False).agg(
+        Routes=(&quot;destination&quot;, &quot;size&quot;), Flights=(&quot;count&quot;, &quot;sum&quot;), HHI=(&quot;share_squared&quot;, &quot;sum&quot;))
+    destinations[&quot;Effective destinations&quot;] = 1 / destinations[&quot;HHI&quot;]
+    busiest = destinations.nlargest(12, &quot;Flights&quot;)
+    first = busiest.iloc[0]
+    takeaway = (f&quot;{first[&#x27;origin&#x27;]} led this snapshot by flight count. Its {int(first[&#x27;Routes&#x27;])} nonstop destinations &quot;
+                f&quot;had the same concentration as {first[&#x27;Effective destinations&#x27;]:.1f} equal-sized routes.&quot;)
+    plot = chart(busiest[&quot;origin&quot;], &quot;Airports with the most recorded flights&quot;, &quot;Destination count&quot;,
+        [(name, busiest[name]) for name in (&quot;Routes&quot;, &quot;Effective destinations&quot;)], summary=takeaway)
+    return Outcome(takeaway, {&quot;Busiest origins and destination concentration&quot;: busiest,
+                              &quot;Outbound coverage by airport&quot;: destinations}, {&quot;Route reach and concentration&quot;: plot},
+                   {&quot;origins&quot;: len(destinations), &quot;routes&quot;: len(routes)})</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare distinct destinations with effective destinations and export one record per origin. Audit total captured flights and routes by origin.</p>
       <p class="finding">ATL led this snapshot by flight count. Its 173 nonstop destinations had the same concentration as 95.9 equal-sized routes.</p><ul class="results-list"><li>Origins <strong>303</strong></li><li>Routes <strong>5,366</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -98,30 +131,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">N_{\mathrm{eff}}=\frac{1}{\sum_j s_j^2}</annotation></semantics></math></div>
       <p>Even route shares give the highest effective count. One dominant route lowers the effective count.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run airport-network-connectivity --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/airport-network-connectivity/release.zip" download>Download release bundle</a><a href="../releases/airport-network-connectivity/summary.json">Evidence JSON</a><a href="../releases/airport-network-connectivity/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/flights_airport/">Vega U.S. flight counts by route</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/airport-network-connectivity/manifest.json">Release manifest</a> <code>5cfc3a1c455ba3dd</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py#L149">Analysis code</a></li>
+        <li><a href="../releases/airport-network-connectivity/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/flights-airport.csv">airport-routes.csv</a></td><td>65,572 bytes</td><td><code>f9f66bc27adebf45…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

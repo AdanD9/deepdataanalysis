@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../computing/">Computing &amp; Data Tools</a></li></ol>
@@ -20,22 +20,81 @@
       <div class="case-actions"><a class="primary-action" href="../../research/digit-recognition-under-shift.html">Read the original study</a><a href="../../math/digit-recognition-under-shift.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Scikit-learn handwritten digits</p></li>
-        <li><h3>Prepare</h3><p>Use a shared stratified split of handwritten 8×8 digits. Shift or perturb only copies of the test images and keep the original labels.</p></li>
-        <li><h3>Evaluate</h3><p>Compare clean-trained logistic and RBF SVM fits with a second RBF model that sees shifted training copies. Read per-digit recall on the same holdout.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load the scikit-learn Digits sample of 1,797 labeled images. Convert each image to a vector of 64 pixel intensities and divide by 16 to put the intensities on a zero-to-one scale.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One handwritten 8×8 digit image</dd></div><div><dt>Outcome or estimate</dt><dd>One of ten digit labels</dd></div></dl>
+      <p class="key-note"><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">Scikit-learn handwritten digits</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Use a shared stratified split of handwritten 8×8 digits. Shift or perturb only copies of the test images and keep the original labels.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>Shift every pixel one position right and fill the first column with zeros. That creates a second version of the same example with the same digit label.</p></div>
+      <figure class="example-visual">
+        <img src="../../research/digit-recognition-under-shift_files/figure-html/fig-digit-recognition-under-shift-example-output-1.png"
+             alt="The same handwritten digit shown clean, shifted right one pixel, and with random pixel noise">
+        <figcaption>The same test digit in each of the three conditions.</figcaption>
+      </figure>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Use one stratified split of 1,347 training and 450 test images. Make clean, shifted, and noisy views of the same test cases. Create augmentation from training images only so shifted test images stay unseen during fitting.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Fit logistic regression and an RBF support vector machine on clean training data. Fit a second SVM with the same settings and add right-shifted training copies. Evaluate all three models on the same three test conditions.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def digits():
+    images, target = load_digits(return_X_y=True)
+    train, test = train_test_split(np.arange(len(target)), test_size=.25, stratify=target, random_state=42)
+    clean = images[test] / 16
+    noise = np.random.default_rng(42).normal(0, .18, size=clean.shape)
+    sets = {&quot;Clean&quot;: clean, &quot;Shifted right&quot;: shift_right(clean), &quot;Pixel noise&quot;: np.clip(clean + noise, 0, 1)}
+    original = images[train] / 16
+    augmented = np.vstack([original, shift_right(original)])
+    models = {
+        &quot;Logistic&quot;: (LogisticRegression(C=3, max_iter=1200), original, target[train]),
+        &quot;RBF SVM&quot;: (SVC(C=5), original, target[train]),
+        &quot;RBF SVM + shifts&quot;: (SVC(C=5), augmented, np.tile(target[train], 2)),
+    }
+    results, recall = [], {}
+    with threadpool_limits(limits=2):
+        for name, (model, features, labels) in models.items():
+            model.fit(features, labels)
+            for variant, values in sets.items():
+                predicted = model.predict(values)
+                results.append((name, variant, accuracy_score(target[test], predicted),
+                                f1_score(target[test], predicted, average=&quot;macro&quot;)))
+                matrix = confusion_matrix(target[test], predicted, labels=np.arange(10), normalize=&quot;true&quot;)
+                recall[name, variant] = matrix.diagonal() * 100
+    report = pd.DataFrame(results, columns=[&quot;Model&quot;, &quot;Test images&quot;, &quot;Accuracy&quot;, &quot;Macro F1&quot;])
+    pivot = report.pivot(index=&quot;Test images&quot;, columns=&quot;Model&quot;, values=&quot;Accuracy&quot;).loc[list(sets)]
+    drop = 100 * (pivot.loc[&quot;Clean&quot;, &quot;RBF SVM&quot;] - pivot.loc[&quot;Shifted right&quot;, &quot;RBF SVM&quot;])
+    recovered = 100 * pivot.loc[&quot;Shifted right&quot;, &quot;RBF SVM + shifts&quot;]
+    takeaway = (f&quot;A one-pixel shift lowered RBF SVM accuracy by {drop:.1f} percentage points. &quot;
+                f&quot;Adding shifted copies to training raised accuracy on those shifted test images to {recovered:.1f}%.&quot;)
+    per_digit = pd.DataFrame({f&quot;{name} · shifted recall (%)&quot;: recall[name, &quot;Shifted right&quot;] for name in models})
+    per_digit.insert(0, &quot;Digit&quot;, np.arange(10))
+    plots = {&quot;stress&quot;: chart(pivot.index, &quot;Test image variant&quot;, &quot;Accuracy (%)&quot;,
+        [(name, pivot[name] * 100) for name in models], &quot;%&quot;, bounds=[0, 100], summary=takeaway)}
+    for key, variant in ((&quot;clean&quot;, &quot;Clean&quot;), (&quot;shift&quot;, &quot;Shifted right&quot;)):
+        plots[key] = chart([str(n) for n in range(10)], &quot;True digit&quot;, &quot;Recall (%)&quot;,
+            [(name, recall[name, variant]) for name in models], &quot;%&quot;, bounds=[0, 100],
+            summary=f&quot;{variant} test images are grouped by their actual digit.&quot;)
+    return {&quot;tables&quot;: [(&quot;Same 450 test images under three conditions&quot;, report), (&quot;Recall after the shift&quot;, per_digit)],
+            &quot;plots&quot;: plots, &quot;takeaway&quot;: takeaway, &quot;example&quot;: [values[0] for values in sets.values()]}</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare clean-trained logistic and RBF SVM fits with a second RBF model that sees shifted training copies. Read per-digit recall on the same holdout.</p>
       <p class="finding">A one-pixel shift lowered RBF SVM accuracy by 46.0 percentage points. Adding shifted copies to training raised accuracy on those shifted test images to 99.6%.</p>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Accuracy by test condition</option><option value="1">Clean recall by digit</option><option value="2">Shifted recall by digit</option></select></label></div>
@@ -90,30 +149,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Recall</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}</annotation></semantics></math></div>
       <p>Recall answers what fraction of the actual class the model found.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run digit-recognition-under-shift --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/digit-recognition-under-shift/release.zip" download>Download release bundle</a><a href="../releases/digit-recognition-under-shift/summary.json">Evidence JSON</a><a href="../releases/digit-recognition-under-shift/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">Scikit-learn handwritten digits</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/digit-recognition-under-shift/manifest.json">Release manifest</a> <code>6acc1a4a8def3e3f</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/predictive_labs.py#L70">Analysis code</a></li>
+        <li><a href="../releases/digit-recognition-under-shift/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">sklearn:digits</a></td><td>1,797 records</td><td><code>0bc3dfcb24db67a8…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

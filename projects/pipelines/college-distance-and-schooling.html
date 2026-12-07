@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
@@ -20,25 +20,68 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>AER CollegeDistance</p></li>
-        <li><h3>Prepare</h3><p>Preserve distance in its original units of tens of miles. Use test scores, tuition, labor-market variables, and family background as features.</p></li>
-        <li><h3>Evaluate</h3><p>Hold a quarter of student records out and compare baseline, ridge, and boosting. Report observed attainment and released-model error by distance band.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted ridge pipeline and its feature schema for batch scoring.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load CollegeDistance records with individual preparation, family background, distance to college, tuition, and local labor-market measures. Keep the reported years of education separate as the outcome.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One student in the historical education survey</dd></div><div><dt>Outcome or estimate</dt><dd>Years of schooling attained</dd></div></dl>
+      <p class="key-note"><a href="https://vincentarelbundock.github.io/Rdatasets/doc/AER/CollegeDistance.html">AER CollegeDistance</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Preserve distance in its original units of tens of miles. Use test scores, tuition, labor-market variables, and family background as features.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A recorded distance of 2.5 is 25 miles. That input stays numeric for prediction and falls in the 20–50 mile group for the audit.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Use a seeded holdout of a quarter of the students. Calculate observed attainment by distance and score the same test predictions within those distance bands.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Compare a training median with ridge regression and gradient boosting. Both models use distance alongside measured exam scores and background characteristics. The group table lets readers distinguish differences in prediction error from differences in the observed outcomes.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def college_distance_and_schooling():
+    numeric = (&quot;score&quot;, &quot;distance&quot;, &quot;tuition&quot;, &quot;unemp&quot;, &quot;wage&quot;)
+    categories = (&quot;fcollege&quot;, &quot;mcollege&quot;, &quot;income&quot;, &quot;urban&quot;, &quot;region&quot;)
+    frame = csv(&quot;college-access.csv&quot;, (*numeric, *categories, &quot;education&quot;))
+    bands = pd.cut(frame[&quot;distance&quot;], [-np.inf, 1, 2, 5, np.inf],
+                   labels=[&quot;≤10 miles&quot;, &quot;10–20 miles&quot;, &quot;20–50 miles&quot;, &quot;&gt;50 miles&quot;])
+    outcome = evaluate(frame, &quot;education&quot;, numeric=numeric, categorical=categories, audit=bands, unit=&quot; years&quot;)
+    groups = frame.assign(Distance=bands).groupby(&quot;Distance&quot;, observed=True)[&quot;education&quot;].agg([&quot;size&quot;, &quot;mean&quot;]).reset_index()
+    groups.columns = [&quot;Distance&quot;, &quot;Students&quot;, &quot;Average education (years)&quot;]
+    outcome.tables[&quot;Observed educational attainment by distance&quot;] = groups
+    return outcome</code></pre>
+        <h3>Fit and test each candidate</h3>
+        <pre tabindex="0" role="region" aria-label="Model fitting code"><code>with threadpool_limits(limits=2):
+    for name, algorithm in algorithms.items():
+        model = make_pipeline(preprocessing(list(numeric), list(categorical)), algorithm)
+        model.fit(features.iloc[train], y[train])
+        if name == release_name:
+            estimator = model
+        if binary:
+            probability = model.predict_proba(features.iloc[test])[:, 1]
+            predictions[name] = probability
+            rows.append((name, roc_auc_score(observed, probability), average_precision_score(observed, probability),
+                         brier_score_loss(observed, probability), log_loss(observed, probability)))
+        else:
+            prediction = model.predict(features.iloc[test])
+            predictions[name] = prediction
+            rows.append((name, mean_absolute_error(observed, prediction), root_mean_squared_error(observed, prediction),
+                         np.mean(prediction - observed)))</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Hold a quarter of student records out and compare baseline, ridge, and boosting. Report observed attainment and released-model error by distance band.</p>
       <p class="finding">Seeded row holdout (42) used 1,185 held-out rows. Ridge gave the lowest MAE (1.268 years). The baseline scored 1.601 years.</p><ul class="results-list"><li>Fit rows <strong>3,554</strong></li><li>Held-out rows <strong>1,185</strong></li></ul>
       <div class="plot-panel" hidden>
-        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Released model errors by test outcome band</option></select></label></div>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Regularized model errors by test outcome band</option></select></label></div>
         <figure>
           <canvas id="plot" role="img" aria-label="College Distance and Years of Education chart" aria-describedby="plot-result"></canvas>
           <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
@@ -61,8 +104,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model errors by test outcome band</summary>
-<div class="evidence-table" role="region" aria-label="Released model errors by test outcome band" tabindex="0">
+      <details><summary>Regularized model errors by test outcome band</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model errors by test outcome band" tabindex="0">
         <table><thead><tr><th scope="col">Observed band</th><th scope="col">Rows</th><th scope="col">Mean observed</th><th scope="col">Mean prediction</th><th scope="col">MAE</th></tr></thead>
         <tbody>
           <tr><td>Group 1</td><td>619</td><td>12.234</td><td>13.378</td><td>1.181</td></tr>
@@ -71,8 +114,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model performance by audit group</summary>
-<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+      <details><summary>Regularized model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model performance by audit group" tabindex="0">
         <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">MAE</th></tr></thead>
         <tbody>
           <tr><td>10–20 miles</td><td>213</td><td>1.385</td></tr>
@@ -99,48 +142,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
       <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run college-distance-and-schooling --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/college-distance-and-schooling/release.zip" download>Download release bundle</a><a href="../releases/college-distance-and-schooling/summary.json">Evidence JSON</a><a href="../releases/college-distance-and-schooling/results.csv" download>Results CSV</a></div>
-      <details><summary>Score a new CSV with the released model</summary>
-        <p>The bundle includes a sample input, the fitted ridge model, and its schema. Scoring writes one prediction per input row, a numeric estimate in the outcome’s units.</p>
-        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
-        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
-        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
-        <tbody>
-          <tr><td>score</td><td>number</td></tr>
-          <tr><td>distance</td><td>number</td></tr>
-          <tr><td>tuition</td><td>number</td></tr>
-          <tr><td>unemp</td><td>number</td></tr>
-          <tr><td>wage</td><td>number</td></tr>
-          <tr><td>fcollege</td><td>text</td></tr>
-          <tr><td>mcollege</td><td>text</td></tr>
-          <tr><td>income</td><td>text</td></tr>
-          <tr><td>urban</td><td>text</td></tr>
-          <tr><td>region</td><td>text</td></tr>
-        </tbody></table>
-      </div>
-      </details>
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/AER/CollegeDistance.html">AER CollegeDistance</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/college-distance-and-schooling/manifest.json">Release manifest</a> <code>2ed1742569554958</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py#L113">Analysis code</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/evaluation.py">Shared fitting and evaluation code</a></li><li><a href="../releases/college-distance-and-schooling/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CollegeDistance.csv">college-access.csv</a></td><td>589,996 bytes</td><td><code>7e41d11d682572b3…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

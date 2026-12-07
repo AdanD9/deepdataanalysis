@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
 
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../computing/">Computing &amp; Data Tools</a></li></ol>
@@ -20,63 +20,49 @@
       <div class="case-actions"><a class="primary-action" href="../../mini-projects/outlier-explorer/index.html">Open interactive demo</a><a href="../../math/outlier-explorer.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
-      <li><a href="#evidence">Preview</a></li>
+      <li><a href="#data">Input</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Test input</a></li>
+      <li><a href="#model">Calculation</a></li>
+      <li><a href="#evidence">Output</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Built-in example and visitor inputs</p></li>
-        <li><h3>Prepare</h3><p>Accept 4–200 finite numbers, sort them, and estimate quartiles with linear interpolation.</p></li>
-        <li><h3>Evaluate</h3><p>Use the interquartile fences to identify observations outside either bound. Compare mean and median with and without flagged values.</p></li>
-        <li><h3>Release</h3><p>Build a browser ZIP with its own start page, dependency files, and verified archive listing.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the input</h2>
+      <p>Start with the built-in delivery-time example or paste values separated by spaces, commas, or newlines. Every value represents one observation.</p>
+      <dl class="case-data"><div><dt>Input</dt><dd>One value in the entered list</dd></div><div><dt>Output</dt><dd>Box plot, flagged observations, and change in the mean and median</dd></div></dl>
+
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Preview</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Accept 4–200 finite numbers, sort them, and estimate quartiles with linear interpolation.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>If the first and third quartiles are 13 and 19, the interquartile range is 6. The upper fence is 28, so a value of 45 sits above it.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Choose a test input</h2>
+      <p>Load the sample and compare its center with and without the largest flagged point. Try a small change to an interior observation and see which summaries move.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Calculate the output</h2>
+      <p>Use linear interpolation to estimate quartiles, then draw the fences 1.5 interquartile ranges outside them. Mark observations beyond those fences and recalculate the mean and median inside the fences.</p>
 
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Read the output</h2>
+      <p>Flagged points are a prompt to inspect the input. The mean and median table shows how strongly the center depends on them.</p>
       <figure class="demo-preview"><img src="../assets/thumbnails/outlier-explorer.webp" alt="Preview of Outlier Explorer" width="720" height="416"></figure>
-      <p class="key-note">Flagged points are a prompt to inspect the input. The mean and median table shows how strongly the center depends on them.</p>
-
     </section>
     <section class="case-block" id="math">
       <h2>Interquartile fences</h2>
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>&#x0003D;</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>&#x02212;</mo><mn>1.5</mn><mo stretchy="false">&#x00028;</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>Q</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>U</mi><mo>&#x0003D;</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>&#x0002B;</mo><mn>1.5</mn><mo stretchy="false">&#x00028;</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>&#x02212;</mo><msub><mi>Q</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">L=Q_1-1.5(Q_3-Q_1),\qquad U=Q_3+1.5(Q_3-Q_1)</annotation></semantics></math></div>
       <p>The fence width grows with the middle half of the observed values.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run outlier-explorer --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Extract the browser package into a web root. Its start page links to the demo. You can test the extracted files locally before publishing.</p>
-      <pre tabindex="0" role="region" aria-label="Static web deployment commands"><code>python -m zipfile -e browser.zip ./site
-python -m http.server 8000 --directory ./site</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/outlier-explorer/browser.zip" download>Download browser package</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
+      <h2>Demo source</h2>
       <ul class="asset-links">
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/mini-projects/outlier-explorer">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/outlier-explorer/manifest.json">Release manifest</a> <code>35291a816531165d</code></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/mini-projects/outlier-explorer">Demo implementation</a></li>
+
       </ul>
-      <details><summary>Verified browser assets</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td>mini-projects/outlier-explorer/index.html</td><td>Web asset</td><td><code>24caa2c216dab475…</code></td></tr>
-          <tr><td>math/math.css</td><td>Web asset</td><td><code>b27f91ef9937bd7c…</code></td></tr>
-          <tr><td>math/plots.js</td><td>Web asset</td><td><code>522b233cc0e3c5f3…</code></td></tr>
-          <tr><td>mini-projects/outlier-explorer/outlier-math.js</td><td>Web asset</td><td><code>283c82f93791da24…</code></td></tr>
-          <tr><td>mini-projects/outlier-explorer/outliers.js</td><td>Web asset</td><td><code>103795f112328782…</code></td></tr>
-          <tr><td>math/outlier-explorer.html</td><td>Web asset</td><td><code>068640f135333615…</code></td></tr>
-          <tr><td>mini-projects/assets/site.css</td><td>Web asset</td><td><code>9cf07ffaaba38cac…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

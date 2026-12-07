@@ -1,4 +1,14 @@
-# Run and deploy the portfolio projects
+# Portfolio case studies
+
+Edit project subjects and source links in `portfolio_pipeline/catalog.py` and edit the five-step explanations in `project_walkthroughs.py`. Each project card uses the WebP named for its project ID in `../projects/assets/project-photos/`.
+
+Rebuild the galleries and case studies from the checked-in analysis results.
+
+```sh
+python build_topic_site.py
+```
+
+## Recompute the analysis results
 
 From this directory, install the pinned dependencies with Python 3.15.2.
 
@@ -27,11 +37,11 @@ The batch service exposes these read-only routes on localhost.
 
 The release ID is derived from the manifest. A rerun with the same inputs and byte-identical outputs resolves to the same verified release directory. Each run stages its files and checks the manifest before publishing the directory. Build different projects independently or run them together. To refresh a dataset deliberately, update its snapshot and SHA-256 in `studies/shared.py` and rerun the affected project.
 
-The public case-study pages provide downloadable analysis bundles. Extract one with `python -m zipfile -e release.zip ./downloaded-run`, then use `./downloaded-run` as the release directory. Any static host can publish the manifest, JSON, and CSV as files. Use the local service to inspect the same verified release during development.
+The generated evidence includes the tables and chart data shown in the case studies. Use the local service to inspect the same verified analysis while editing.
 
 ## Score a CSV with a released model
 
-Supervised projects marked **Score a new CSV** include a fitted estimator, `model.json` listing the input types, and `sample-input.csv` built from training-column medians and modes.
+The 12 analyses that use the shared supervised fitting code also produce a fitted estimator, `model.json` listing the input types, and `sample-input.csv` built from training-column medians and modes.
 
 ```sh
 python -m portfolio_pipeline run pitcher-strikeout-forecast --output ./runs
@@ -51,14 +61,14 @@ python -m http.server 8000 --directory ./site
 
 Open `http://localhost:8000/` to check the package. Upload the contents of `./site` to a static web host and use its `index.html` as the entry point. The ZIP includes the demo page, its scripts and styles, and any math page it links to.
 
-## Rebuild the galleries
+## Refresh the published results
 
 ```sh
 python -m portfolio_pipeline run all --output ./runs
 python build_topic_site.py ./runs
 ```
 
-The site builder verifies each release, regenerates topic and project pages, and stages the public downloads and chart thumbnails in `../projects/`. It reuses the saved browser thumbnails. Pass `--previews DIRECTORY` with PNGs named by demo ID to refresh them. The homepage and topic galleries remain browsable on a static host.
+The site builder verifies each result bundle, updates the saved evidence, and regenerates the case studies. It reuses the saved demo previews. Pass `--previews DIRECTORY` with PNGs named by demo ID to refresh those previews.
 
 ## Reproduce the original reports
 

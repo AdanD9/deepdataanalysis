@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
@@ -20,22 +20,65 @@
       <div class="case-actions"><a class="primary-action" href="../../research/job-training-effects.html">Read the original study</a><a href="../../math/job-training-effects.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>National Supported Work and CPS3 data</p></li>
-        <li><h3>Prepare</h3><p>Keep the 185 treated participants fixed and build separate comparisons with randomized controls and a CPS3 survey sample.</p></li>
-        <li><h3>Evaluate</h3><p>Cross-fit outcome and propensity models before weighting. Compare estimates, balance, effective sample size, and sensitivity to extreme weights.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load the experimental records for 185 treated participants and the randomized controls, then load CPS3 survey controls. Align pre-program earnings, education, age, and the later 1978 earnings outcome.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One participant or comparison-cohort member</dd></div><div><dt>Outcome or estimate</dt><dd>Estimated 1978 earnings contrast in dollars</dd></div></dl>
+      <p class="key-note"><a href="https://users.nber.org/~rdehejia/nswdata2.html">National Supported Work and CPS3 data</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Keep the 185 treated participants fixed and build separate comparisons with randomized controls and a CPS3 survey sample.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A survey participant who looked unusually likely to resemble the treated group gets more weight. The effective sample size measures how much information remains when a few controls carry substantial weight.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Keep the treated group fixed and construct two comparisons. The randomized controls provide a benchmark. The CPS3 comparison uses recorded covariates to align people whose assignment came from different sources.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Cross-fit a model of untreated earnings and a model of treatment-sample membership. Weight the survey-control residuals using propensity odds. Compare the raw gap, outcome adjustment, and augmented result while varying the maximum weight.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def analyze():
+    treated = read(&quot;nswre74_treated.txt&quot;, 185)
+    randomized = read(&quot;nswre74_control.txt&quot;, 260)
+    survey = read(&quot;cps3_controls.txt&quot;, 429)
+    observational = pd.concat([treated, survey], ignore_index=True)
+    treatment, outcome, propensity, prediction = crossfit(observational)
+    resid = outcome - prediction
+    benchmark = effect(treated[&quot;1978 earnings&quot;].to_numpy(), randomized[&quot;1978 earnings&quot;].to_numpy())
+    crude = effect(outcome[treatment], outcome[~treatment])
+    adjustment = (resid[treatment].mean(), np.nan, np.nan)
+    estimates = [(&quot;Randomized benchmark&quot;, *benchmark), (&quot;CPS3 unadjusted&quot;, *crude),
+                 (&quot;CPS3 outcome regression&quot;, *adjustment)]
+    sensitivity = []
+    for cap in (0.50, 0.65, 0.80, 0.99):
+        limited = np.minimum(propensity[~treatment], cap)
+        weights = limited / (1 - limited)
+        weighted = effect(resid[treatment], resid[~treatment], weights)
+        balance = balance_table(observational, treatment, weights)
+        sensitivity.append({&quot;Propensity cap&quot;: cap, &quot;Adjusted contrast ($)&quot;: weighted[0],
+                            &quot;Controls affected&quot;: int((propensity[~treatment] &gt; cap).sum()),
+                            &quot;Effective control n&quot;: weights.sum() ** 2 / np.sum(weights ** 2),
+                            &quot;Weight on top 10 (%)&quot;: 100 * np.sort(weights)[-10:].sum() / weights.sum(),
+                            &quot;Largest absolute SMD&quot;: balance[&quot;Weighted SMD&quot;].abs().max()})
+        if cap == 0.99:
+            estimates.append((&quot;CPS3 augmented weighting&quot;, *weighted))
+            main_balance = balance
+    result = pd.DataFrame(estimates, columns=[&quot;Estimator&quot;, &quot;Contrast ($)&quot;, &quot;95% low ($)&quot;, &quot;95% high ($)&quot;])
+    return result, pd.DataFrame(sensitivity), main_balance, propensity, treatment</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Cross-fit outcome and propensity models before weighting. Compare estimates, balance, effective sample size, and sensitivity to extreme weights.</p>
       <p class="finding">The randomized comparison was 1,794 dollars, and the unadjusted survey comparison was -635 dollars.</p><ul class="results-list"><li>Randomized controls <strong>260</strong></li><li>Survey controls <strong>429</strong></li><li>Treated <strong>185</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -94,32 +137,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>n</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>w</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff}}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}</annotation></semantics></math></div>
       <p>When a few records carry a lot of weight, the effective sample is much smaller than the headcount.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run job-training-effects --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/job-training-effects/release.zip" download>Download release bundle</a><a href="../releases/job-training-effects/summary.json">Evidence JSON</a><a href="../releases/job-training-effects/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://users.nber.org/~rdehejia/nswdata2.html">National Supported Work and CPS3 data</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/job-training-effects/manifest.json">Release manifest</a> <code>f31d3296801152e5</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/causal.py#L67">Analysis code</a></li>
+        <li><a href="../releases/job-training-effects/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://users.nber.org/~rdehejia/data/nswre74_treated.txt">nswre74_treated.txt</a></td><td>29,785 bytes</td><td><code>e7b742fe0ff07a0f…</code></td></tr>
-          <tr><td><a href="https://users.nber.org/~rdehejia/data/nswre74_control.txt">nswre74_control.txt</a></td><td>41,860 bytes</td><td><code>a1364cea459d953d…</code></td></tr>
-          <tr><td><a href="https://users.nber.org/~rdehejia/data/cps3_controls.txt">cps3_controls.txt</a></td><td>69,069 bytes</td><td><code>d4a5568cab4a3e64…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../food-ecology/">Food &amp; Ecology</a></li></ol>
@@ -20,22 +20,53 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>R ChickWeight experiment</p></li>
-        <li><h3>Prepare</h3><p>Pivot weights by chick and study day. Define each chick’s change as day 21 minus day zero and record how many lack an endpoint by diet.</p></li>
-        <li><h3>Evaluate</h3><p>Compare mean gains across feeds and bootstrap whole chicks within their diet group.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load chick ID, diet, time, and measured weight. Build one record per chick with columns for each measurement date. Count enrollment and available endpoint pairs by diet.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One chick measured on a study day</dd></div><div><dt>Outcome or estimate</dt><dd>Paired day-zero to day-21 weight gain in grams</dd></div></dl>
+      <p class="key-note"><a href="https://vincentarelbundock.github.io/Rdatasets/doc/datasets/ChickWeight.html">R ChickWeight experiment</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Pivot weights by chick and study day. Define each chick’s change as day 21 minus day zero and record how many lack an endpoint by diet.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A chick weighing 42 g at day zero and 202 g at day 21 contributes +160 g. Calculate the difference before averaging any diet group.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Use the chicks with both endpoints for the paired comparison. Keep enrollment counts visible so the reader can see how many drop out of each paired estimate.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Average the endpoint gains by diet. Bootstrap the chicks within each diet 1,400 times and use the resulting interval to describe the uncertainty around its mean gain.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def feed_and_chick_growth():
+    data = csv(&quot;chick-growth.csv&quot;, (&quot;Chick&quot;, &quot;Diet&quot;, &quot;Time&quot;, &quot;weight&quot;))
+    panel = data.pivot(index=[&quot;Chick&quot;, &quot;Diet&quot;], columns=&quot;Time&quot;, values=&quot;weight&quot;)
+    complete = panel.dropna(subset=[0, 21])
+    gains = complete[21] - complete[0]
+    rng = np.random.default_rng(42)
+    rows = []
+    for diet, values in gains.groupby(&quot;Diet&quot;):
+        array = values.to_numpy()
+        low, high = np.quantile(rng.choice(array, (1400, len(array)), replace=True).mean(axis=1), [.025, .975])
+        rows.append((f&quot;Diet {diet}&quot;, len(panel.xs(diet, level=&quot;Diet&quot;)), len(array), array.mean(), low, high))
+    top = max(rows, key=lambda row: row[3])
+    takeaway = f&quot;{top[0]} had the highest observed 21-day mean gain, {top[3]:.1f} g among chicks with both weights.&quot;
+    return comparison(rows, [&quot;Feed&quot;, &quot;Enrolled&quot;, &quot;Paired endpoints&quot;, &quot;Mean gain (g)&quot;, &quot;95% low&quot;, &quot;95% high&quot;],
+        x=&quot;Feed&quot;, y=&quot;Mean day-21 weight gain (g)&quot;, series=((&quot;Paired mean gain&quot;, &quot;Mean gain (g)&quot;),), takeaway=takeaway,
+        name=&quot;Day-zero to day-21 weight change&quot;, counts={&quot;chicks&quot;: len(panel), &quot;complete_pairs&quot;: len(complete)})</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare mean gains across feeds and bootstrap whole chicks within their diet group.</p>
       <p class="finding">Diet 3 had the highest observed 21-day mean gain, 229.5 g among chicks with both weights.</p><ul class="results-list"><li>Chicks <strong>50</strong></li><li>Complete pairs <strong>45</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -68,30 +99,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mrow><mi>&#x00394;</mi></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\overline{\Delta}=\frac{1}{n}\sum_i(y_{i,\mathrm{later}}-y_{i,\mathrm{earlier}})</annotation></semantics></math></div>
       <p>Subtract within each person, animal, or player first. Then summarize those changes across the group.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run feed-and-chick-growth --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/feed-and-chick-growth/release.zip" download>Download release bundle</a><a href="../releases/feed-and-chick-growth/summary.json">Evidence JSON</a><a href="../releases/feed-and-chick-growth/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/datasets/ChickWeight.html">R ChickWeight experiment</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/feed-and-chick-growth/manifest.json">Release manifest</a> <code>27162847eb0ad8f8</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py#L169">Analysis code</a></li>
+        <li><a href="../releases/feed-and-chick-growth/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/ChickWeight.csv">chick-growth.csv</a></td><td>8,544 bytes</td><td><code>db0256706f761747…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

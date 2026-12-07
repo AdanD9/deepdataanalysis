@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../sports/">Sports</a></li></ol>
@@ -20,22 +20,63 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>SABR Lahman Baseball Database</p></li>
-        <li><h3>Prepare</h3><p>Aggregate player-seasons and keep consecutive years with at least 100 at-bats each. Approximate age as season year minus birth year.</p></li>
-        <li><h3>Evaluate</h3><p>Compare each player to their own previous season and resample player pairs within each age to estimate uncertainty.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Join Lahman’s batting totals with the player’s birth year from the people table. Aggregate stints into a season and retain consecutive seasons in which the hitter reached 100 at-bats each year.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One same-player season-to-season comparison</dd></div><div><dt>Outcome or estimate</dt><dd>Change in batting average by starting age</dd></div></dl>
+      <p class="key-note"><a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Aggregate player-seasons and keep consecutive years with at least 100 at-bats each. Approximate age as season year minus birth year.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A hitter who moved from .280 at age 26 to .272 the next season contributes −8 batting-average points to the age-26 group.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Calculate within-player change first. Group the changes by approximate age in the first season, using season year minus birth year. The observation counts reflect players with enough at-bats in both seasons.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Average paired changes for ages 22–38. Resample the paired differences within each age 700 times and use the 2.5th and 97.5th percentiles to show uncertainty for each age.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def baseball_aging_curves():
+    raw = csv(&quot;lahman-batting.csv&quot;, (&quot;playerID&quot;, &quot;yearID&quot;, &quot;AB&quot;, &quot;H&quot;), usecols=[&quot;playerID&quot;, &quot;yearID&quot;, &quot;AB&quot;, &quot;H&quot;, &quot;lgID&quot;])
+    major = raw.loc[raw[&quot;yearID&quot;].between(1970, 2022) &amp; raw[&quot;lgID&quot;].isin([&quot;AL&quot;, &quot;NL&quot;])]
+    seasons = major.groupby([&quot;playerID&quot;, &quot;yearID&quot;], as_index=False)[[&quot;AB&quot;, &quot;H&quot;]].sum()
+    seasons = seasons.loc[seasons[&quot;AB&quot;].ge(100)].copy()
+    seasons[&quot;average&quot;] = seasons[&quot;H&quot;] / seasons[&quot;AB&quot;]
+    later = seasons[[&quot;playerID&quot;, &quot;yearID&quot;, &quot;average&quot;]].rename(columns={&quot;average&quot;: &quot;next&quot;})
+    later[&quot;yearID&quot;] -= 1
+    paired = seasons.merge(later, on=[&quot;playerID&quot;, &quot;yearID&quot;], validate=&quot;one_to_one&quot;)
+    people = csv(&quot;lahman-people.csv&quot;, (&quot;playerID&quot;, &quot;birthYear&quot;), usecols=[&quot;playerID&quot;, &quot;birthYear&quot;])
+    data = paired.merge(people, on=&quot;playerID&quot;, validate=&quot;many_to_one&quot;)
+    data[&quot;Age&quot;] = data[&quot;yearID&quot;] - data[&quot;birthYear&quot;]
+    data[&quot;Delta&quot;] = 1000 * (data[&quot;next&quot;] - data[&quot;average&quot;])
+    rng = np.random.default_rng(42)
+    out = []
+    for age, part in data.loc[data[&quot;Age&quot;].between(22, 38)].groupby(&quot;Age&quot;):
+        values = part[&quot;Delta&quot;].to_numpy()
+        means = rng.choice(values, (700, len(values)), replace=True).mean(axis=1)
+        low, high = np.quantile(means, [.025, .975])
+        out.append((int(age), len(values), values.mean(), low, high))
+    early = next(row for row in out if row[0] == 24)[2]
+    late = next(row for row in out if row[0] == 35)[2]
+    takeaway = f&quot;The average next-season change was {early:+.1f} batting points at age 24 and {late:+.1f} at 35.&quot;
+    return comparison(out, [&quot;Age&quot;, &quot;Season pairs&quot;, &quot;Change&quot;, &quot;95% low&quot;, &quot;95% high&quot;], x=&quot;Age&quot;, y=&quot;Batting-average points&quot;,
+        series=((&quot;Mean change&quot;, &quot;Change&quot;), (&quot;95% low&quot;, &quot;95% low&quot;), (&quot;95% high&quot;, &quot;95% high&quot;)),
+        takeaway=takeaway, name=&quot;Paired-season age curve&quot;, counts={&quot;season_pairs&quot;: sum(row[1] for row in out)}, kind=&quot;line&quot;)</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare each player to their own previous season and resample player pairs within each age to estimate uncertainty.</p>
       <p class="finding">The average next-season change was -0.1 batting points at age 24 and -8.6 at 35.</p><ul class="results-list"><li>Season pairs <strong>15,695</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -79,31 +120,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mrow><mi>&#x00394;</mi></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\overline{\Delta}=\frac{1}{n}\sum_i(y_{i,\mathrm{later}}-y_{i,\mathrm{earlier}})</annotation></semantics></math></div>
       <p>Subtract within each person, animal, or player first. Then summarize those changes across the group.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run baseball-aging-curves --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/baseball-aging-curves/release.zip" download>Download release bundle</a><a href="../releases/baseball-aging-curves/summary.json">Evidence JSON</a><a href="../releases/baseball-aging-curves/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/baseball-aging-curves/manifest.json">Release manifest</a> <code>83cdbf9d8f26ba2a</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py#L141">Analysis code</a></li>
+        <li><a href="../releases/baseball-aging-curves/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Batting.csv">lahman-batting.csv</a></td><td>8,659,566 bytes</td><td><code>a4083e2d4bacf411…</code></td></tr>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/People.csv">lahman-people.csv</a></td><td>3,594,200 bytes</td><td><code>33aacfdea45b8e19…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

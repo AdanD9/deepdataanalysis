@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../sports/">Sports</a></li></ol>
@@ -20,22 +20,52 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>OpenFootball results via Vega</p></li>
-        <li><h3>Prepare</h3><p>Parse kickoff dates, remove duplicate scores, and derive win, draw, and goal margin for the home team.</p></li>
-        <li><h3>Evaluate</h3><p>Aggregate by league and bootstrap recorded matches within each league. Report the draws and goals alongside the home win share.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load the historical OpenFootball match records. Keep date, league, team names, and final goals. Remove identical duplicate records and check that scores are nonnegative.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One football match</dd></div><div><dt>Outcome or estimate</dt><dd>Home win, draw, and goal difference by league</dd></div></dl>
+      <p class="key-note"><a href="https://github.com/openfootball/football.json">OpenFootball results via Vega</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Parse kickoff dates, remove duplicate scores, and derive win, draw, and goal margin for the home team.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A 2–2 score counts as a draw with a zero goal margin. It stays in the denominator when calculating the home win share.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Use the same definition of a home win in all five recorded leagues. Keep the leagues separate when comparing their proportions and goal margins.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Calculate the share of positive home goal margins. Resample matches within each league 700 times to compare interval widths, and use draw share and mean goal margin to characterize what sits behind the win rate.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def football_home_advantage():
+    frame = football_matches()
+    rng = np.random.default_rng(42)
+    out = []
+    for name, part in frame.groupby(&quot;division&quot;):
+        margins = part[&quot;goal_gap&quot;].to_numpy()
+        win = 100 * (margins &gt; 0).mean()
+        draws = rng.choice(margins, (700, len(margins)), replace=True)
+        low, high = np.quantile((draws &gt; 0).mean(axis=1) * 100, [.025, .975])
+        out.append((name, len(part), win, 100 * (margins == 0).mean(), margins.mean(), low, high))
+    best = max(out, key=lambda row: row[2])
+    takeaway = f&quot;Home win share ranged from {min(row[2] for row in out):.1f}% to {best[2]:.1f}% across the recorded leagues.&quot;
+    return comparison(out, [&quot;League&quot;, &quot;Matches&quot;, &quot;Home wins (%)&quot;, &quot;Draws (%)&quot;, &quot;Home goals minus away&quot;, &quot;95% low&quot;, &quot;95% high&quot;],
+        x=&quot;League&quot;, y=&quot;Home wins (%)&quot;, series=((&quot;Home wins&quot;, &quot;Home wins (%)&quot;),), counts={&quot;matches&quot;: len(frame)},
+        takeaway=takeaway, name=&quot;Home advantage by league&quot;, bounds=[0, 70])</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Aggregate by league and bootstrap recorded matches within each league. Report the draws and goals alongside the home win share.</p>
       <p class="finding">Home win share ranged from 45.4% to 47.1% across the recorded leagues.</p><ul class="results-list"><li>Matches <strong>6,504</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -69,30 +99,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mtext>count&#x000A0;meeting&#x000A0;the&#x000A0;condition</mtext></mrow><mrow><mtext>eligible&#x000A0;observations</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat p=\frac{\text{count meeting the condition}}{\text{eligible observations}}</annotation></semantics></math></div>
       <p>The denominator defines the comparison. The report displays it alongside the measured proportion.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run football-home-advantage --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/football-home-advantage/release.zip" download>Download release bundle</a><a href="../releases/football-home-advantage/summary.json">Evidence JSON</a><a href="../releases/football-home-advantage/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://github.com/openfootball/football.json">OpenFootball results via Vega</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/football-home-advantage/manifest.json">Release manifest</a> <code>f51c4ec569441b51</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py#L182">Analysis code</a></li>
+        <li><a href="../releases/football-home-advantage/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/football.json">football-results.json</a></td><td>1,207,180 bytes</td><td><code>89db986ec1fe0c2e…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

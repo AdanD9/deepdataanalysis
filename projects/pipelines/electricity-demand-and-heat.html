@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../climate-energy/">Climate &amp; Energy</a></li></ol>
@@ -20,25 +20,64 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>FPP2 Australian daily electricity demand</p></li>
-        <li><h3>Prepare</h3><p>Use the recorded daily temperature and workday flag. Convert temperatures to departures above and below an 18 °C reference.</p></li>
-        <li><h3>Evaluate</h3><p>Fit on early rows and hold the last 92 days out together. Compare a constant baseline, ridge, and boosted trees and audit workday error.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted ridge pipeline and its feature schema for batch scoring.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read a year of demand observations with daily temperature and a workday flag. The source supplies the sequence directly, so row order defines the time split.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One day in the Australian electricity series</dd></div><div><dt>Outcome or estimate</dt><dd>Observed daily electricity demand</dd></div></dl>
+      <p class="key-note"><a href="https://pkg.robjhyndman.com/fpp2/reference/elecdaily.html">FPP2 Australian daily electricity demand</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Use the recorded daily temperature and workday flag. Convert temperatures to departures above and below an 18 °C reference.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>At 25 °C, the cooling feature is 7 °C above the 18 °C reference and the heating feature is zero. At 13 °C the heating feature is five and the cooling feature is zero.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Use the early portion for fitting and preserve the final 92 days as one holdout. Report errors separately for workdays and non-workdays to check how performance changes by schedule.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Compare a training median, ridge regression, and boosted trees. The separate heating and cooling inputs let either side of the temperature range affect demand differently. The workday flag captures another repeatable source of variation.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def electricity_demand_and_heat():
+    frame = csv(&quot;electricity-daily.csv&quot;, (&quot;Demand&quot;, &quot;Temperature&quot;, &quot;WorkDay&quot;))
+    frame[&quot;heating_degrees&quot;] = (18 - frame[&quot;Temperature&quot;]).clip(lower=0)
+    frame[&quot;cooling_degrees&quot;] = (frame[&quot;Temperature&quot;] - 18).clip(lower=0)
+    return evaluate(frame, &quot;Demand&quot;, numeric=(&quot;heating_degrees&quot;, &quot;cooling_degrees&quot;, &quot;WorkDay&quot;),
+                    order=pd.Series(np.arange(1, len(frame) + 1)),
+                    audit=frame[&quot;WorkDay&quot;].map({0: &quot;Non-workday&quot;, 1: &quot;Workday&quot;}))</code></pre>
+        <h3>Fit and test each candidate</h3>
+        <pre tabindex="0" role="region" aria-label="Model fitting code"><code>with threadpool_limits(limits=2):
+    for name, algorithm in algorithms.items():
+        model = make_pipeline(preprocessing(list(numeric), list(categorical)), algorithm)
+        model.fit(features.iloc[train], y[train])
+        if name == release_name:
+            estimator = model
+        if binary:
+            probability = model.predict_proba(features.iloc[test])[:, 1]
+            predictions[name] = probability
+            rows.append((name, roc_auc_score(observed, probability), average_precision_score(observed, probability),
+                         brier_score_loss(observed, probability), log_loss(observed, probability)))
+        else:
+            prediction = model.predict(features.iloc[test])
+            predictions[name] = prediction
+            rows.append((name, mean_absolute_error(observed, prediction), root_mean_squared_error(observed, prediction),
+                         np.mean(prediction - observed)))</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Fit on early rows and hold the last 92 days out together. Compare a constant baseline, ridge, and boosted trees and audit workday error.</p>
       <p class="finding">Time holdout from 274 used 92 held-out rows. Boosted trees gave the lowest MAE (11.131). The baseline scored 17.409.</p><ul class="results-list"><li>Fit rows <strong>273</strong></li><li>Held-out rows <strong>92</strong></li></ul>
       <div class="plot-panel" hidden>
-        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Released model errors by test outcome band</option></select></label></div>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Regularized model errors by test outcome band</option></select></label></div>
         <figure>
           <canvas id="plot" role="img" aria-label="Electricity Demand When Temperatures Move chart" aria-describedby="plot-result"></canvas>
           <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
@@ -61,8 +100,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model errors by test outcome band</summary>
-<div class="evidence-table" role="region" aria-label="Released model errors by test outcome band" tabindex="0">
+      <details><summary>Regularized model errors by test outcome band</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model errors by test outcome band" tabindex="0">
         <table><thead><tr><th scope="col">Observed band</th><th scope="col">Rows</th><th scope="col">Mean observed</th><th scope="col">Mean prediction</th><th scope="col">MAE</th></tr></thead>
         <tbody>
           <tr><td>Group 1</td><td>23</td><td>183.225</td><td>200.04</td><td>18.276</td></tr>
@@ -72,8 +111,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model performance by audit group</summary>
-<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+      <details><summary>Regularized model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model performance by audit group" tabindex="0">
         <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">MAE</th></tr></thead>
         <tbody>
           <tr><td>Non-workday</td><td>29</td><td>13.059</td></tr>
@@ -87,41 +126,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
       <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run electricity-demand-and-heat --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/electricity-demand-and-heat/release.zip" download>Download release bundle</a><a href="../releases/electricity-demand-and-heat/summary.json">Evidence JSON</a><a href="../releases/electricity-demand-and-heat/results.csv" download>Results CSV</a></div>
-      <details><summary>Score a new CSV with the released model</summary>
-        <p>The bundle includes a sample input, the fitted ridge model, and its schema. Scoring writes one prediction per input row, a numeric estimate in the outcome’s units.</p>
-        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
-        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
-        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
-        <tbody>
-          <tr><td>heating_degrees</td><td>number</td></tr>
-          <tr><td>cooling_degrees</td><td>number</td></tr>
-          <tr><td>WorkDay</td><td>number</td></tr>
-        </tbody></table>
-      </div>
-      </details>
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://pkg.robjhyndman.com/fpp2/reference/elecdaily.html">FPP2 Australian daily electricity demand</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/electricity-demand-and-heat/manifest.json">Release manifest</a> <code>874e68fc4e8a22c5</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py#L90">Analysis code</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/evaluation.py">Shared fitting and evaluation code</a></li><li><a href="../releases/electricity-demand-and-heat/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/fpp2/elecdaily.csv">electricity-daily.csv</a></td><td>8,998 bytes</td><td><code>55cdd6cf1debd5fa…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

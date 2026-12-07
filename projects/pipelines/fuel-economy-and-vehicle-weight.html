@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../transportation/">Transportation</a></li></ol>
@@ -20,22 +20,78 @@
       <div class="case-actions"><a class="primary-action" href="../../research/fuel-economy-and-vehicle-weight.html">Read the original study</a><a href="../../math/fuel-economy-and-vehicle-weight.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>UCI Auto MPG</p></li>
-        <li><h3>Prepare</h3><p>Parse model year, miles per gallon, weight, cylinder count, and origin. Keep the original year groups intact.</p></li>
-        <li><h3>Evaluate</h3><p>Compare a raw year slope and a slope adjusted for weight, cylinders, and origin. Bootstrap within model year.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read each vehicle’s fuel economy, model year, origin, cylinder count, and weight from the historical Auto MPG table. Convert two-digit model years to full years and express weight in pounds.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One vehicle in the historical Auto MPG table</dd></div><div><dt>Outcome or estimate</dt><dd>Miles-per-gallon trend per model year</dd></div></dl>
+      <p class="key-note"><a href="https://archive.ics.uci.edu/dataset/9/auto+mpg">UCI Auto MPG</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Parse model year, miles per gallon, weight, cylinder count, and origin. Keep the original year groups intact.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A later model year can contain more small vehicles. The raw slope includes that change in the mix. The adjusted slope compares model years at common recorded weight, cylinder count, and origin.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Use the same vehicles for both specifications. Group bootstrap resamples within model year to preserve the year composition when comparing the two slopes.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Fit a linear regression of MPG on year. Then add weight and categorical indicators for cylinders and origin. Compare the two year coefficients and their bootstrap intervals, both expressed in MPG per additional model year.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def cars():
+    columns = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;, &quot;acceleration&quot;, &quot;year&quot;, &quot;origin&quot;, &quot;name&quot;]
+    with ZipFile(dataset(&quot;auto-mpg.zip&quot;)) as source:
+        data = pd.read_csv(source.open(&quot;auto-mpg.data&quot;), sep=r&quot;\s+&quot;, header=None, names=columns, na_values=[&quot;?&quot;])
+    data[&quot;year&quot;] += 1900
+    region = data[&quot;origin&quot;].map({1: &quot;USA&quot;, 2: &quot;Europe&quot;, 3: &quot;Japan&quot;})
+    data[&quot;region&quot;] = region
+    year = data[&quot;year&quot;].to_numpy()
+    target = data[&quot;mpg&quot;].to_numpy()
+    covariates = pd.get_dummies(data[[&quot;cylinders&quot;, &quot;region&quot;]], columns=[&quot;cylinders&quot;, &quot;region&quot;], drop_first=True, dtype=float)
+    base = np.column_stack([np.ones(len(data)), year - 1970])
+    adjusted = np.column_stack([base, data[&quot;weight&quot;].to_numpy() / 1000, covariates.to_numpy()])
+    assert len(data) == 398 and region.notna().all()
+
+    def estimates(rows):
+        return np.array([np.linalg.lstsq(design[rows], target[rows], rcond=None)[0][1] for design in (base, adjusted)])
+
+    fit = estimates(np.arange(len(data)))
+    blocks = [np.flatnonzero(year == value) for value in sorted(set(year))]
+    rng = np.random.default_rng(12)
+    boot = np.stack([estimates(np.concatenate([rng.choice(block, len(block), replace=True) for block in blocks])) for _ in range(600)])
+    low, high = np.quantile(boot, [.025, .975], axis=0)
+    result = pd.DataFrame({&quot;Regression&quot;: [&quot;Year only&quot;, &quot;Weight, cylinders, origin&quot;],
+        &quot;MPG per model year&quot;: fit, &quot;Bootstrap low&quot;: low, &quot;Bootstrap high&quot;: high})
+    series = data.groupby(&quot;year&quot;, as_index=False)[&quot;mpg&quot;].mean()
+    summaries = []
+    for label, part in [(&quot;1970–74&quot;, data.loc[data[&quot;year&quot;].le(1974)]), (&quot;1978–82&quot;, data.loc[data[&quot;year&quot;].ge(1978)])]:
+        for name, rows in part.groupby(&quot;region&quot;):
+            summaries.append((label, name, len(rows), rows[&quot;mpg&quot;].mean(), rows[&quot;weight&quot;].mean()))
+    group = pd.DataFrame(summaries, columns=[&quot;Period&quot;, &quot;Origin&quot;, &quot;Models&quot;, &quot;Mean MPG&quot;, &quot;Mean weight (lb)&quot;])
+    takeaway = f&quot;The year-only slope was {fit[0]:.2f} MPG per model year; adjusting for weight, cylinders, and origin gave {fit[1]:.2f}.&quot;
+    pivot = group.pivot(index=&quot;Origin&quot;, columns=&quot;Period&quot;, values=&quot;Mean MPG&quot;)
+    plots = {
+        &quot;trend&quot;: chart([str(value) for value in series[&quot;year&quot;]], &quot;Model year&quot;, &quot;Mean MPG&quot;, [(&quot;Sample average&quot;, series[&quot;mpg&quot;])],
+            kind=&quot;line&quot;, summary=&quot;These are unweighted means among vehicle models in the data.&quot;),
+        &quot;slope&quot;: chart([&quot;Year only&quot;, &quot;Adjusted&quot;], &quot;Regression&quot;, &quot;MPG per model year&quot;, [(&quot;Year slope&quot;, fit)], summary=takeaway),
+        &quot;origin&quot;: chart(pivot.index, &quot;Origin&quot;, &quot;Mean MPG&quot;, [(name, pivot[name]) for name in pivot.columns],
+            summary=&quot;Both periods include vehicles from all three origins.&quot;),
+    }
+    return {&quot;tables&quot;: [(&quot;Year slopes and within-year bootstrap intervals&quot;, result), (&quot;Fleet composition by period&quot;, group)],
+            &quot;plots&quot;: plots, &quot;takeaway&quot;: takeaway}</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare a raw year slope and a slope adjusted for weight, cylinders, and origin. Bootstrap within model year.</p>
       <p class="finding">The year-only slope was 1.22 MPG per model year; adjusting for weight, cylinders, and origin gave 0.76.</p>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Observed yearly averages</option><option value="1">Raw and adjusted slopes</option><option value="2">Period by vehicle origin</option></select></label></div>
@@ -79,30 +135,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>min</mo><mrow><mi>&#x003B2;</mi></mrow></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><mi>&#x003B2;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\hat\beta=\arg\min_{\beta}\sum_i(y_i-x_i^\top\beta)^2</annotation></semantics></math></div>
       <p>Coefficients describe how fitted outcomes vary with the inputs included in the specific comparison.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run fuel-economy-and-vehicle-weight --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/fuel-economy-and-vehicle-weight/release.zip" download>Download release bundle</a><a href="../releases/fuel-economy-and-vehicle-weight/summary.json">Evidence JSON</a><a href="../releases/fuel-economy-and-vehicle-weight/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/9/auto+mpg">UCI Auto MPG</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/fuel-economy-and-vehicle-weight/manifest.json">Release manifest</a> <code>6f98e4ee13fe93b8</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/observational_labs.py#L127">Analysis code</a></li>
+        <li><a href="../releases/fuel-economy-and-vehicle-weight/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://archive.ics.uci.edu/static/public/9/auto+mpg.zip">auto-mpg.zip</a></td><td>14,873 bytes</td><td><code>5fc1507522b73b80…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../health/">Health &amp; Medicine</a></li></ol>
@@ -20,25 +20,68 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>UCI Heart Failure Clinical Records</p></li>
-        <li><h3>Prepare</h3><p>Parse the cohort of 299 patients and keep age, lab values, and recorded baseline risk factors. Retain follow-up time only for a separate descriptive table.</p></li>
-        <li><h3>Evaluate</h3><p>Compare a prevalence baseline, logistic model, and boosted trees on a stratified holdout. Read the probability calibration and errors by age band.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted logistic pipeline and its feature schema for batch scoring.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read the UCI cohort table with 299 records. Keep the recorded event label, lab values, baseline clinical measurements, and follow-up duration so the latter can be summarized separately.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One patient’s baseline clinical record</dd></div><div><dt>Outcome or estimate</dt><dd>Recorded death event during the cohort’s follow-up</dd></div></dl>
+      <p class="key-note"><a href="https://archive.ics.uci.edu/dataset/519/heart%2Bfailure%2Bclinical%2Brecords">UCI Heart Failure Clinical Records</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Parse the cohort of 299 patients and keep age, lab values, and recorded baseline risk factors. Retain follow-up time only for a separate descriptive table.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>Ejection fraction and serum creatinine are model inputs. Median follow-up days are shown by event group as context for how the outcome was observed.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Preserve the share of recorded events with a stratified holdout of 75 patients. Report both overall probability error and separate results for the under-65 and 65-or-older groups.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Compare a prevalence baseline, logistic regression, and boosted trees with the baseline feature set. A calibration table groups held-out predictions by score range and compares the average implied probability with the recorded event frequency.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def heart_failure_outcomes():
+    with ZipFile(dataset(&quot;heart-failure.zip&quot;)) as archive:
+        with archive.open(&quot;heart_failure_clinical_records_dataset.csv&quot;) as stream:
+            data = pd.read_csv(stream)
+    outcome = evaluate(data, &quot;DEATH_EVENT&quot;,
+        numeric=(&quot;age&quot;, &quot;ejection_fraction&quot;, &quot;serum_creatinine&quot;, &quot;serum_sodium&quot;, &quot;platelets&quot;, &quot;creatinine_phosphokinase&quot;,
+                 &quot;anaemia&quot;, &quot;diabetes&quot;, &quot;high_blood_pressure&quot;, &quot;smoking&quot;), binary=True,
+        audit=data[&quot;age&quot;].ge(65).map({True: &quot;65 years or older&quot;, False: &quot;Younger than 65&quot;}))
+    outcome.tables[&quot;Observed follow-up by recorded event&quot;] = data.groupby(&quot;DEATH_EVENT&quot;, as_index=False).agg(
+        Records=(&quot;time&quot;, &quot;size&quot;), **{&quot;Median follow-up days&quot;: (&quot;time&quot;, &quot;median&quot;)})
+    return outcome</code></pre>
+        <h3>Fit and test each candidate</h3>
+        <pre tabindex="0" role="region" aria-label="Model fitting code"><code>with threadpool_limits(limits=2):
+    for name, algorithm in algorithms.items():
+        model = make_pipeline(preprocessing(list(numeric), list(categorical)), algorithm)
+        model.fit(features.iloc[train], y[train])
+        if name == release_name:
+            estimator = model
+        if binary:
+            probability = model.predict_proba(features.iloc[test])[:, 1]
+            predictions[name] = probability
+            rows.append((name, roc_auc_score(observed, probability), average_precision_score(observed, probability),
+                         brier_score_loss(observed, probability), log_loss(observed, probability)))
+        else:
+            prediction = model.predict(features.iloc[test])
+            predictions[name] = prediction
+            rows.append((name, mean_absolute_error(observed, prediction), root_mean_squared_error(observed, prediction),
+                         np.mean(prediction - observed)))</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare a prevalence baseline, logistic model, and boosted trees on a stratified holdout. Read the probability calibration and errors by age band.</p>
       <p class="finding">Seeded row holdout (42) used 75 held-out rows. Logistic gave the lowest Brier (0.197). The baseline scored 0.218.</p><ul class="results-list"><li>Fit rows <strong>224</strong></li><li>Held-out rows <strong>75</strong></li></ul>
       <div class="plot-panel" hidden>
-        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Calibration of released logistic model</option></select></label></div>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Calibration of regularized logistic model</option></select></label></div>
         <figure>
           <canvas id="plot" role="img" aria-label="Heart Failure Outcomes From Baseline Records chart" aria-describedby="plot-result"></canvas>
           <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
@@ -49,7 +92,7 @@
         </details>
       </div>
       <noscript><figure class="demo-preview"><img src="../assets/thumbnails/heart-failure-outcomes.webp" alt="Held-out comparison" width="720" height="416"></figure></noscript>
-      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Brier","values":[0.2176,0.19715,0.21159]}],"summary":"Seeded row holdout (42) used 75 held-out rows. Logistic gave the lowest Brier (0.197). The baseline scored 0.218.","unit":"","x":["Prevalence","Logistic","Boosted trees"],"xLabel":"Model","yLabel":"Brier"},{"bounds":[0,100],"kind":"bars","series":[{"name":"Predicted (%)","values":[10.94567,28.98488,50.52755,70.66299,90.79329]},{"name":"Observed (%)","values":[12.82051,53.84615,53.84615,42.85714,66.66667]}],"summary":"","unit":"%","x":["0–20%","20–40%","40–60%","60–80%","80–100%"],"xLabel":"Released model score band","yLabel":"Positive cases (%)"}]</script>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Brier","values":[0.2176,0.19715,0.21159]}],"summary":"Seeded row holdout (42) used 75 held-out rows. Logistic gave the lowest Brier (0.197). The baseline scored 0.218.","unit":"","x":["Prevalence","Logistic","Boosted trees"],"xLabel":"Model","yLabel":"Brier"},{"bounds":[0,100],"kind":"bars","series":[{"name":"Predicted (%)","values":[10.94567,28.98488,50.52755,70.66299,90.79329]},{"name":"Observed (%)","values":[12.82051,53.84615,53.84615,42.85714,66.66667]}],"summary":"","unit":"%","x":["0–20%","20–40%","40–60%","60–80%","80–100%"],"xLabel":"Regularized model score band","yLabel":"Positive cases (%)"}]</script>
       <p class="key-note">Follow-up lengths vary, so the recorded outcome is the event during this cohort’s observed follow-up. Calibration describes that endpoint.</p>
       <details open><summary>Holdout model comparison</summary>
 <div class="evidence-table" role="region" aria-label="Holdout model comparison" tabindex="0">
@@ -61,8 +104,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Calibration of released logistic model</summary>
-<div class="evidence-table" role="region" aria-label="Calibration of released logistic model" tabindex="0">
+      <details><summary>Calibration of regularized logistic model</summary>
+<div class="evidence-table" role="region" aria-label="Calibration of regularized logistic model" tabindex="0">
         <table><thead><tr><th scope="col">Score band</th><th scope="col">Rows</th><th scope="col">Observed (%)</th><th scope="col">Predicted (%)</th></tr></thead>
         <tbody>
           <tr><td>0–20%</td><td>39</td><td>12.821</td><td>10.946</td></tr>
@@ -73,8 +116,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model performance by audit group</summary>
-<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+      <details><summary>Regularized model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model performance by audit group" tabindex="0">
         <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">Brier</th></tr></thead>
         <tbody>
           <tr><td>65 years or older</td><td>29</td><td>0.253</td></tr>
@@ -97,48 +140,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Brier</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\operatorname{Brier}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2</annotation></semantics></math></div>
       <p>The binary label is zero or one. Confident predictions in the wrong direction incur larger errors.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run heart-failure-outcomes --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/heart-failure-outcomes/release.zip" download>Download release bundle</a><a href="../releases/heart-failure-outcomes/summary.json">Evidence JSON</a><a href="../releases/heart-failure-outcomes/results.csv" download>Results CSV</a></div>
-      <details><summary>Score a new CSV with the released model</summary>
-        <p>The bundle includes a sample input, the fitted logistic model, and its schema. Scoring writes one prediction per input row, a probability for the positive class.</p>
-        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
-        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
-        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
-        <tbody>
-          <tr><td>age</td><td>number</td></tr>
-          <tr><td>ejection_fraction</td><td>number</td></tr>
-          <tr><td>serum_creatinine</td><td>number</td></tr>
-          <tr><td>serum_sodium</td><td>number</td></tr>
-          <tr><td>platelets</td><td>number</td></tr>
-          <tr><td>creatinine_phosphokinase</td><td>number</td></tr>
-          <tr><td>anaemia</td><td>number</td></tr>
-          <tr><td>diabetes</td><td>number</td></tr>
-          <tr><td>high_blood_pressure</td><td>number</td></tr>
-          <tr><td>smoking</td><td>number</td></tr>
-        </tbody></table>
-      </div>
-      </details>
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/519/heart%2Bfailure%2Bclinical%2Brecords">UCI Heart Failure Clinical Records</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/heart-failure-outcomes/manifest.json">Release manifest</a> <code>68a5a245ddce2838</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py#L20">Analysis code</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/evaluation.py">Shared fitting and evaluation code</a></li><li><a href="../releases/heart-failure-outcomes/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip">heart-failure.zip</a></td><td>12,421 bytes</td><td><code>f0739603e2f9573f…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

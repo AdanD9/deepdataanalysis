@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../transportation/">Transportation</a></li></ol>
@@ -20,22 +20,61 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Vega driving and gas price historical series</p></li>
-        <li><h3>Prepare</h3><p>Sort the annual observations and difference each series once to compare changes on a common year.</p></li>
-        <li><h3>Evaluate</h3><p>Fit the first-difference association and resample consecutive five-year blocks to preserve nearby years’ relationships.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load the historical driving series and sort the annual records. Keep the gas-price and mileage columns together, then calculate consecutive-year changes in both.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One year of gasoline prices and miles driven</dd></div><div><dt>Outcome or estimate</dt><dd>Association between year-over-year price and mileage changes</dd></div></dl>
+      <p class="key-note"><a href="https://vega.github.io/vega-datasets/datasets/driving/">Vega driving and gas price historical series</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Sort the annual observations and difference each series once to compare changes on a common year.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>If gas rose from 2.50 to 3.00 in the series’ units, the price-change input for that year is +0.50. It is paired with the mileage change across the same two years.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Compare annual changes so two long-run trends in levels have less influence on the comparison. Keep nearby years together when estimating uncertainty.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Fit a linear relationship to the paired changes. Resample blocks of five consecutive changes and refit 900 times to estimate uncertainty while preserving some of the year-to-year dependence.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def gas_prices_and_driving():
+    data = json_rows(&quot;driving-and-gas.json&quot;, (&quot;year&quot;, &quot;miles&quot;, &quot;gas&quot;)).sort_values(&quot;year&quot;)
+    changes = data[[&quot;year&quot;, &quot;gas&quot;, &quot;miles&quot;]].assign(
+        gas_change=data[&quot;gas&quot;].diff(), mileage_change=data[&quot;miles&quot;].diff()).dropna()
+    x, y = changes[&quot;gas_change&quot;].to_numpy(), changes[&quot;mileage_change&quot;].to_numpy()
+    slope, intercept = np.polyfit(x, y, 1)
+    rng = np.random.default_rng(42)
+    diagnostics = []
+    # Resample consecutive five-year blocks to preserve local serial dependence.
+    for _ in range(900):
+        start = rng.integers(0, len(changes) - 4, size=int(np.ceil(len(changes) / 5)))
+        take = (start[:, None] + np.arange(5)).ravel()[:len(changes)]
+        diagnostics.append(np.polyfit(x[take], y[take], 1)[0])
+    low, high = np.quantile(diagnostics, [.025, .975])
+    takeaway = f&quot;The within-period change in gas price and change in miles had a correlation of {np.corrcoef(x, y)[0, 1]:.2f}.&quot;
+    stats = pd.DataFrame({&quot;Pairs&quot;: [len(x)], &quot;Slope&quot;: [slope], &quot;Intercept&quot;: [intercept], &quot;95% low&quot;: [low], &quot;95% high&quot;: [high]})
+    views = {
+        &quot;Annual mileage change&quot;: chart(changes[&quot;year&quot;], &quot;Year&quot;, &quot;Change in recorded miles&quot;,
+                                       [(&quot;Mileage change&quot;, y)], kind=&quot;line&quot;, summary=takeaway),
+        &quot;Annual gas price change&quot;: chart(changes[&quot;year&quot;], &quot;Year&quot;, &quot;Change in gas-price series&quot;,
+                                         [(&quot;Gas price change&quot;, x)], kind=&quot;line&quot;),
+    }
+    return Outcome(takeaway, {&quot;First-difference regression and block bootstrap&quot;: stats, &quot;Year-over-year changes&quot;: changes},
+                   views, {&quot;annual_changes&quot;: len(x)})</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Fit the first-difference association and resample consecutive five-year blocks to preserve nearby years’ relationships.</p>
       <p class="finding">The within-period change in gas price and change in miles had a correlation of -0.26.</p><ul class="results-list"><li>Annual changes <strong>54</strong></li></ul>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Annual mileage change</option><option value="1">Annual gas price change</option></select></label></div>
@@ -87,30 +126,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>min</mo><mrow><mi>&#x003B2;</mi></mrow></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><mi>&#x003B2;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\hat\beta=\arg\min_{\beta}\sum_i(y_i-x_i^\top\beta)^2</annotation></semantics></math></div>
       <p>Coefficients describe how fitted outcomes vary with the inputs included in the specific comparison.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run gas-prices-and-driving --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/gas-prices-and-driving/release.zip" download>Download release bundle</a><a href="../releases/gas-prices-and-driving/summary.json">Evidence JSON</a><a href="../releases/gas-prices-and-driving/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/driving/">Vega driving and gas price historical series</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/gas-prices-and-driving/manifest.json">Release manifest</a> <code>883a31f9348cca6d</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py#L169">Analysis code</a></li>
+        <li><a href="../releases/gas-prices-and-driving/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/driving.json">driving-and-gas.json</a></td><td>3,461 bytes</td><td><code>25a7e2d987372c77…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

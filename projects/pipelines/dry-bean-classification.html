@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../food-ecology/">Food &amp; Ecology</a></li></ol>
@@ -20,22 +20,80 @@
       <div class="case-actions"><a class="primary-action" href="../../research/dry-bean-classification.html">Read the original study</a><a href="../../math/dry-bean-classification.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>UCI Dry Bean Dataset</p></li>
-        <li><h3>Prepare</h3><p>Group identical feature profiles before splitting the 13,611 observations. Fit class probabilities from sixteen grain measurements.</p></li>
-        <li><h3>Evaluate</h3><p>Compare logistic and random-forest models. Report per-variety recall and the coverage-versus-accuracy trade-off at multiple thresholds.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load the UCI Dry Bean workbook with 13,611 grain records. Separate the seven variety labels from the 16 shape and size measurements and group identical input profiles before splitting.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One measured dry bean grain</dd></div><div><dt>Outcome or estimate</dt><dd>One of seven varieties, with a score for each class</dd></div></dl>
+      <p class="key-note"><a href="https://archive.ics.uci.edu/dataset/602/dry+bean+dataset">UCI Dry Bean Dataset</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Group identical feature profiles before splitting the 13,611 observations. Fit class probabilities from sixteen grain measurements.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A prediction accepted at a 0.75 score cutoff may be sent for review at 0.90. Track both the percentage accepted and how often the accepted predictions are correct.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Keep the grouped holdout fixed while comparing logistic regression and the random forest. Use class-level recall and a series of score cutoffs to test which cases each model handles.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Fit a standardized multinomial logistic model and a forest of 160 trees. The forest can use combinations of shape measurements, while the logistic model supplies a regularized reference. Choose the top-scored class and calculate coverage and accuracy among accepted predictions at each cutoff.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def beans():
+    with ZipFile(dataset(&quot;dry-bean.zip&quot;)) as source:
+        frame = pd.read_excel(BytesIO(source.read(&quot;DryBeanDataset/Dry_Bean_Dataset.xlsx&quot;)), engine=&quot;openpyxl&quot;)
+    features, train, test = _feature_split(frame, &quot;Class&quot;)
+    y = frame[&quot;Class&quot;].astype(str).to_numpy()
+    classes = sorted(set(y))
+    assert len(classes) == 7 and len(frame) == 13611
+    models = {
+        &quot;Logistic&quot;: make_pipeline(StandardScaler(), LogisticRegression(max_iter=1200)),
+        &quot;Random forest&quot;: RandomForestClassifier(n_estimators=160, min_samples_leaf=3, n_jobs=2, random_state=42),
+    }
+    rows, recalls, predicted_scores = [], {}, {}
+    with threadpool_limits(limits=2):
+        for name, model in models.items():
+            model.fit(features.iloc[train], y[train])
+            probability = model.predict_proba(features.iloc[test])
+            predicted = model.classes_[probability.argmax(axis=1)]
+            predicted_scores[name] = (probability.max(axis=1), predicted == y[test])
+            rows.append((name, accuracy_score(y[test], predicted), f1_score(y[test], predicted, average=&quot;macro&quot;)))
+            recalls[name] = confusion_matrix(y[test], predicted, labels=classes, normalize=&quot;true&quot;).diagonal() * 100
+    scores = pd.DataFrame(rows, columns=[&quot;Model&quot;, &quot;Accuracy&quot;, &quot;Macro F1&quot;])
+    class_table = pd.DataFrame({&quot;Class&quot;: classes, &quot;Test grains&quot;: [int((y[test] == name).sum()) for name in classes],
+                               **{f&quot;{name} recall (%)&quot;: series for name, series in recalls.items()}})
+    thresholds = (.5, .65, .75, .85, .90, .95)
+    summary_rows = []
+    for name, (confidence, correctness) in predicted_scores.items():
+        for threshold in thresholds:
+            accepted = confidence &gt;= threshold
+            assert accepted.any()
+            summary_rows.append((name, threshold, 100 * accepted.mean(), 100 * correctness[accepted].mean()))
+    threshold_table = pd.DataFrame(summary_rows, columns=[&quot;Model&quot;, &quot;Minimum score&quot;, &quot;Kept (%)&quot;, &quot;Accuracy among kept (%)&quot;])
+    plots = {&quot;classes&quot;: chart(classes, &quot;True bean variety&quot;, &quot;Recall (%)&quot;, list(recalls.items()), &quot;%&quot;,
+        bounds=[0, 100], summary=&quot;Per-variety recall distinguishes the hard cases from classes with near-perfect recognition.&quot;)}
+    for label, field in ((&quot;kept&quot;, &quot;Kept (%)&quot;), (&quot;accepted&quot;, &quot;Accuracy among kept (%)&quot;)):
+        pivot = threshold_table.pivot(index=&quot;Minimum score&quot;, columns=&quot;Model&quot;, values=field)
+        plots[label] = chart([f&quot;{value:.2f}&quot; for value in pivot.index], &quot;Minimum model score&quot;, field,
+            [(name, pivot[name]) for name in models], &quot;%&quot;, kind=&quot;line&quot;, bounds=[0, 100],
+            summary=&quot;A higher cutoff puts more grains aside for review.&quot;)
+    tail = threshold_table[(threshold_table[&quot;Model&quot;] == &quot;Random forest&quot;) &amp; (threshold_table[&quot;Minimum score&quot;] == .90)].iloc[0]
+    takeaway = f&quot;At a 0.90 score cutoff, the random forest kept {tail[&#x27;Kept (%)&#x27;]:.1f}% of the test grains; {tail[&#x27;Accuracy among kept (%)&#x27;]:.1f}% of those were correct.&quot;
+    return {&quot;tables&quot;: [(&quot;Held-out bean grains&quot;, scores), (&quot;Recall by true variety&quot;, class_table),
+                        (&quot;Coverage and accuracy at three cutoffs&quot;, threshold_table[threshold_table[&quot;Minimum score&quot;].isin([.50, .75, .90])])],
+            &quot;plots&quot;: plots, &quot;takeaway&quot;: takeaway}</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare logistic and random-forest models. Report per-variety recall and the coverage-versus-accuracy trade-off at multiple thresholds.</p>
       <p class="finding">At a 0.90 score cutoff, the random forest kept 73.6% of the test grains; 98.8% of those were correct.</p>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Recall by variety</option><option value="1">Grains kept</option><option value="2">Accuracy among kept grains</option></select></label></div>
@@ -93,30 +151,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Recall</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}</annotation></semantics></math></div>
       <p>Recall answers what fraction of the actual class the model found.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run dry-bean-classification --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/dry-bean-classification/release.zip" download>Download release bundle</a><a href="../releases/dry-bean-classification/summary.json">Evidence JSON</a><a href="../releases/dry-bean-classification/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/602/dry+bean+dataset">UCI Dry Bean Dataset</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/dry-bean-classification/manifest.json">Release manifest</a> <code>b38ef08b6ea7e84b</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/predictive_labs.py#L169">Analysis code</a></li>
+        <li><a href="../releases/dry-bean-classification/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip">dry-bean.zip</a></td><td>4,738,776 bytes</td><td><code>0a64eff5be87f48c…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

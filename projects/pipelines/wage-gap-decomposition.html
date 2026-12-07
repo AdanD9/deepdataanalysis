@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
@@ -20,22 +20,56 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>AER 1985 Current Population Survey wage sample</p></li>
-        <li><h3>Prepare</h3><p>Group hourly wages by broad occupation and union status and record sample size, mean wage, and the occupation share within each group.</p></li>
-        <li><h3>Evaluate</h3><p>Use average occupation weights and average wage levels to decompose the aggregate gap. Verify the components add back to the observed gap.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read wages, occupation, and union status from the 1985 CPS wage sample. Form one table of counts and mean hourly wages for each occupation and union-status pairing.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One worker’s wage survey record</dd></div><div><dt>Outcome or estimate</dt><dd>Difference in mean hourly wages by union status</dd></div></dl>
+      <p class="key-note"><a href="https://vincentarelbundock.github.io/Rdatasets/doc/AER/CPS1985.html">AER 1985 Current Population Survey wage sample</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Group hourly wages by broad occupation and union status and record sample size, mean wage, and the occupation share within each group.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>If one group has more workers in a higher-paid occupation, that difference contributes to the job-mix term. Comparing wages within the same occupation contributes to the within-occupation term.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Use the same occupations in both groups and show the original row counts. The calculation weights the comparison by the average shares instead of selecting one group as the reference.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Multiply the within-occupation wage differences by average occupation shares. Multiply share differences by average wage levels for the mix term. Verify that the two components sum to the observed hourly gap.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def wage_gap_decomposition():
+    frame = csv(&quot;wages.csv&quot;, (&quot;wage&quot;, &quot;occupation&quot;, &quot;union&quot;))
+    raw = frame.groupby([&quot;occupation&quot;, &quot;union&quot;])[&quot;wage&quot;].agg([&quot;size&quot;, &quot;mean&quot;])
+    n, means = raw[&quot;size&quot;].unstack(), raw[&quot;mean&quot;].unstack()
+    if n.isna().any().any():
+        raise ValueError(&quot;Each occupation needs both union groups for this decomposition.&quot;)
+    share = n / n.sum(axis=0)
+    within = (means[&quot;yes&quot;] - means[&quot;no&quot;]) * (share[&quot;yes&quot;] + share[&quot;no&quot;]) / 2
+    mix = (share[&quot;yes&quot;] - share[&quot;no&quot;]) * (means[&quot;yes&quot;] + means[&quot;no&quot;]) / 2
+    gap = (share[&quot;yes&quot;] * means[&quot;yes&quot;] - share[&quot;no&quot;] * means[&quot;no&quot;]).sum()
+    assert np.isclose(gap, within.sum() + mix.sum())
+    parts = [(&quot;Within occupations&quot;, within.sum()), (&quot;Occupation mix&quot;, mix.sum()), (&quot;Observed gap&quot;, gap)]
+    takeaway = f&quot;The average hourly gap was {gap:.2f} dollars. Comparing workers within occupations accounted for {within.sum():.2f} dollars of it.&quot;
+    outcome = comparison(parts, [&quot;Component&quot;, &quot;Hourly wage difference&quot;], x=&quot;Component&quot;, y=&quot;Dollars per hour&quot;,
+        series=((&quot;Amount&quot;, &quot;Hourly wage difference&quot;),), takeaway=takeaway, name=&quot;Union wage gap decomposition&quot;,
+        counts={&quot;survey_records&quot;: len(frame)})
+    outcome.tables[&quot;Occupation contributions&quot;] = pd.DataFrame({&quot;Occupation&quot;: n.index, &quot;Union records&quot;: n[&quot;yes&quot;].values,
+        &quot;Nonunion records&quot;: n[&quot;no&quot;].values, &quot;Within&quot;: within.values, &quot;Mix&quot;: mix.values})
+    return outcome</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Use average occupation weights and average wage levels to decompose the aggregate gap. Verify the components add back to the observed gap.</p>
       <p class="finding">The average hourly gap was 2.16 dollars. Comparing workers within occupations accounted for 2.25 dollars of it.</p><ul class="results-list"><li>Survey records <strong>534</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -80,30 +114,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x00394;</mi><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mover><mi>w</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>w</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\Delta\bar y=\sum_i\bar w_i(y_{i1}-y_{i0})+\sum_i\bar y_i(w_{i1}-w_{i0})</annotation></semantics></math></div>
       <p>The first term changes outcomes at common weights. The second changes composition at common outcomes.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run wage-gap-decomposition --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/wage-gap-decomposition/release.zip" download>Download release bundle</a><a href="../releases/wage-gap-decomposition/summary.json">Evidence JSON</a><a href="../releases/wage-gap-decomposition/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/AER/CPS1985.html">AER 1985 Current Population Survey wage sample</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/wage-gap-decomposition/manifest.json">Release manifest</a> <code>6cc9885d38df6760</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py#L92">Analysis code</a></li>
+        <li><a href="../releases/wage-gap-decomposition/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CPS1985.csv">wages.csv</a></td><td>30,478 bytes</td><td><code>1b4bf681b94ecb82…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

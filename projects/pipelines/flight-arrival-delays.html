@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../transportation/">Transportation</a></li></ol>
@@ -20,25 +20,67 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Vega U.S. flight delays sample</p></li>
-        <li><h3>Prepare</h3><p>Parse the recorded time and airport identifiers and derive hour and weekday. Keep reported delay separate from the predictors.</p></li>
-        <li><h3>Evaluate</h3><p>Hold the last quarter of distinct dates out. Compare prevalence, logistic regression, and boosted trees and audit probability error by distance band.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted logistic pipeline and its feature schema for batch scoring.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load dated flight records with origin, destination, miles, and reported delay. Derive hour and weekday from the recorded timestamp and store a separate binary delay outcome.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One flight in the historical U.S. delay sample</dd></div><div><dt>Outcome or estimate</dt><dd>Probability of a reported delay of at least 15 minutes</dd></div></dl>
+      <p class="key-note"><a href="https://vega.github.io/vega-datasets/datasets/flights_20k/">Vega U.S. flight delays sample</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Parse the recorded time and airport identifiers and derive hour and weekday. Keep reported delay separate from the predictors.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A recorded 14-minute delay receives label zero and a 15-minute delay receives label one. Both flights retain their origin and destination as categories.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Hold the last quarter of distinct dates together. Compare candidates on those same dates and break the held-out probability errors down by flight-distance band.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Compare the training delay rate, logistic regression, and boosted trees. One-hot encoding lets the logistic model use airport identity alongside flight time and distance. The boosted model learns conditional combinations of these inputs.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def flight_arrival_delays():
+    fields = (&quot;date&quot;, &quot;delay&quot;, &quot;distance&quot;, &quot;origin&quot;, &quot;destination&quot;)
+    frame = json_rows(&quot;flight-delays.json&quot;, fields).dropna(subset=fields).copy()
+    clock = pd.to_datetime(frame[&quot;date&quot;], format=&quot;%Y/%m/%d %H:%M&quot;)
+    frame[&quot;hour&quot;] = clock.dt.hour
+    frame[&quot;day_of_week&quot;] = clock.dt.dayofweek
+    frame[&quot;delayed&quot;] = frame[&quot;delay&quot;].ge(15).astype(int)
+    return evaluate(frame, &quot;delayed&quot;, numeric=(&quot;distance&quot;, &quot;hour&quot;, &quot;day_of_week&quot;), categorical=(&quot;origin&quot;, &quot;destination&quot;),
+                    order=clock.dt.strftime(&quot;%Y-%m-%d&quot;), binary=True,
+                    audit=pd.cut(frame[&quot;distance&quot;], [0, 500, 1250, 6000], labels=[&quot;Short&quot;, &quot;Medium&quot;, &quot;Long&quot;]))</code></pre>
+        <h3>Fit and test each candidate</h3>
+        <pre tabindex="0" role="region" aria-label="Model fitting code"><code>with threadpool_limits(limits=2):
+    for name, algorithm in algorithms.items():
+        model = make_pipeline(preprocessing(list(numeric), list(categorical)), algorithm)
+        model.fit(features.iloc[train], y[train])
+        if name == release_name:
+            estimator = model
+        if binary:
+            probability = model.predict_proba(features.iloc[test])[:, 1]
+            predictions[name] = probability
+            rows.append((name, roc_auc_score(observed, probability), average_precision_score(observed, probability),
+                         brier_score_loss(observed, probability), log_loss(observed, probability)))
+        else:
+            prediction = model.predict(features.iloc[test])
+            predictions[name] = prediction
+            rows.append((name, mean_absolute_error(observed, prediction), root_mean_squared_error(observed, prediction),
+                         np.mean(prediction - observed)))</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Hold the last quarter of distinct dates out. Compare prevalence, logistic regression, and boosted trees and audit probability error by distance band.</p>
       <p class="finding">Time holdout from 2001-03-09 used 5,305 held-out rows. Boosted trees gave the lowest Brier (0.167). The baseline scored 0.170.</p><ul class="results-list"><li>Fit rows <strong>14,695</strong></li><li>Held-out rows <strong>5,305</strong></li></ul>
       <div class="plot-panel" hidden>
-        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Calibration of released logistic model</option></select></label></div>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Calibration of regularized logistic model</option></select></label></div>
         <figure>
           <canvas id="plot" role="img" aria-label="Flight Delay Risk on Later Departures chart" aria-describedby="plot-result"></canvas>
           <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
@@ -49,7 +91,7 @@
         </details>
       </div>
       <noscript><figure class="demo-preview"><img src="../assets/thumbnails/flight-arrival-delays.webp" alt="Held-out comparison" width="720" height="416"></figure></noscript>
-      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Brier","values":[0.17,0.16811,0.16723]}],"summary":"Time holdout from 2001-03-09 used 5,305 held-out rows. Boosted trees gave the lowest Brier (0.167). The baseline scored 0.170.","unit":"","x":["Prevalence","Logistic","Boosted trees"],"xLabel":"Model","yLabel":"Brier"},{"bounds":[0,100],"kind":"bars","series":[{"name":"Predicted (%)","values":[14.40133,27.64814,45.46267,60.83396]},{"name":"Observed (%)","values":[15.20241,26.27407,30.42169,0.0]}],"summary":"","unit":"%","x":["0–20%","20–40%","40–60%","60–80%"],"xLabel":"Released model score band","yLabel":"Positive cases (%)"}]</script>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Brier","values":[0.17,0.16811,0.16723]}],"summary":"Time holdout from 2001-03-09 used 5,305 held-out rows. Boosted trees gave the lowest Brier (0.167). The baseline scored 0.170.","unit":"","x":["Prevalence","Logistic","Boosted trees"],"xLabel":"Model","yLabel":"Brier"},{"bounds":[0,100],"kind":"bars","series":[{"name":"Predicted (%)","values":[14.40133,27.64814,45.46267,60.83396]},{"name":"Observed (%)","values":[15.20241,26.27407,30.42169,0.0]}],"summary":"","unit":"%","x":["0–20%","20–40%","40–60%","60–80%"],"xLabel":"Regularized model score band","yLabel":"Positive cases (%)"}]</script>
       <p class="key-note">Read calibration and Brier score together. The threshold counts delay events in this historical flight sample.</p>
       <details open><summary>Holdout model comparison</summary>
 <div class="evidence-table" role="region" aria-label="Holdout model comparison" tabindex="0">
@@ -61,8 +103,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Calibration of released logistic model</summary>
-<div class="evidence-table" role="region" aria-label="Calibration of released logistic model" tabindex="0">
+      <details><summary>Calibration of regularized logistic model</summary>
+<div class="evidence-table" role="region" aria-label="Calibration of regularized logistic model" tabindex="0">
         <table><thead><tr><th scope="col">Score band</th><th scope="col">Rows</th><th scope="col">Observed (%)</th><th scope="col">Predicted (%)</th></tr></thead>
         <tbody>
           <tr><td>0–20%</td><td>2,322</td><td>15.202</td><td>14.401</td></tr>
@@ -72,8 +114,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model performance by audit group</summary>
-<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+      <details><summary>Regularized model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model performance by audit group" tabindex="0">
         <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">Brier</th></tr></thead>
         <tbody>
           <tr><td>Long</td><td>813</td><td>0.181</td></tr>
@@ -88,43 +130,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Brier</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\operatorname{Brier}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2</annotation></semantics></math></div>
       <p>The binary label is zero or one. Confident predictions in the wrong direction incur larger errors.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run flight-arrival-delays --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/flight-arrival-delays/release.zip" download>Download release bundle</a><a href="../releases/flight-arrival-delays/summary.json">Evidence JSON</a><a href="../releases/flight-arrival-delays/results.csv" download>Results CSV</a></div>
-      <details><summary>Score a new CSV with the released model</summary>
-        <p>The bundle includes a sample input, the fitted logistic model, and its schema. Scoring writes one prediction per input row, a probability for the positive class.</p>
-        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
-        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
-        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
-        <tbody>
-          <tr><td>distance</td><td>number</td></tr>
-          <tr><td>hour</td><td>number</td></tr>
-          <tr><td>day_of_week</td><td>number</td></tr>
-          <tr><td>origin</td><td>text</td></tr>
-          <tr><td>destination</td><td>text</td></tr>
-        </tbody></table>
-      </div>
-      </details>
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/flights_20k/">Vega U.S. flight delays sample</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/flight-arrival-delays/manifest.json">Release manifest</a> <code>4a40d75024ccefc1</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py#L137">Analysis code</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/evaluation.py">Shared fitting and evaluation code</a></li><li><a href="../releases/flight-arrival-delays/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/flights-20k.json">flight-delays.json</a></td><td>1,784,867 bytes</td><td><code>52f0ddd892d45692…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

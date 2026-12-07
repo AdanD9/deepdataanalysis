@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
@@ -20,22 +20,70 @@
       <div class="case-actions"><a class="primary-action" href="../../research/life-expectancy-and-population.html">Read the original study</a><a href="../../math/life-expectancy-and-population.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Gapminder panel</p></li>
-        <li><h3>Prepare</h3><p>Align the same 142 countries at both endpoints and calculate population-weighted and equal-country means.</p></li>
-        <li><h3>Evaluate</h3><p>Decompose the gap exactly into within-country changes and a composition term. Compare continent-specific changes using their own weights.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read country, year, life expectancy, and population from Gapminder. Align the same 142 countries in 1952 and 2007 before comparing population shares.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One country-year in the Gapminder panel</dd></div><div><dt>Outcome or estimate</dt><dd>Change in population-weighted life expectancy</dd></div></dl>
+      <p class="key-note"><a href="https://www.gapminder.org/data/">Gapminder panel</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Align the same 142 countries at both endpoints and calculate population-weighted and equal-country means.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A country can increase its life expectancy at a constant population share. Its contribution then goes into within-country change. A rising population share affects the composition term.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Compare two weights on the same observations, one per country and one proportional to population. Use the same pair of endpoint years when separating changes in outcomes and changes in shares.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Compute the change a country would contribute at its average population share, then the change from its shifting share at its average life expectancy. The two terms add back to the observed difference.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def gapminder():
+    data = pd.read_csv(dataset(&quot;gapminder.tsv&quot;), sep=&quot;	&quot;)
+    yearly = []
+    for year, rows in data.groupby(&quot;year&quot;):
+        yearly.append((year, len(rows), np.average(rows[&quot;lifeExp&quot;], weights=rows[&quot;pop&quot;]), rows[&quot;lifeExp&quot;].mean()))
+    trend = pd.DataFrame(yearly, columns=[&quot;Year&quot;, &quot;Countries&quot;, &quot;Population weighted&quot;, &quot;Country weighted&quot;])
+    early, late = (data.loc[data[&quot;year&quot;].eq(year)].set_index(&quot;country&quot;).sort_index() for year in (1952, 2007))
+    assert early.index.equals(late.index) and len(early) == 142
+    w0, w1 = (frame[&quot;pop&quot;] / frame[&quot;pop&quot;].sum() for frame in (early, late))
+    l0, l1 = early[&quot;lifeExp&quot;], late[&quot;lifeExp&quot;]
+    within = float(((l1 - l0) * (w1 + w0) / 2).sum())
+    mix = float(((w1 - w0) * (l1 + l0) / 2).sum())
+    overall = float((w1 * l1 - w0 * l0).sum())
+    assert np.isclose(within + mix, overall)
+    decomposition = pd.DataFrame({&quot;Component&quot;: [&quot;Within countries&quot;, &quot;Population mix&quot;, &quot;Net change&quot;],
+                                  &quot;Years&quot;: [within, mix, overall]})
+    regions = []
+    for name in sorted(data[&quot;continent&quot;].unique()):
+        a, b = early[early[&quot;continent&quot;] == name], late[late[&quot;continent&quot;] == name]
+        means = [np.average(part[&quot;lifeExp&quot;], weights=part[&quot;pop&quot;]) for part in (a, b)]
+        regions.append((name, len(a), *means, means[1] - means[0]))
+    region = pd.DataFrame(regions, columns=[&quot;Continent&quot;, &quot;Countries&quot;, &quot;1952 weighted&quot;, &quot;2007 weighted&quot;, &quot;Change&quot;])
+    takeaway = f&quot;Across 142 countries, the population-weighted average rose by {overall:.1f} years. Within-country gains contributed {within:.1f} years.&quot;
+    plots = {
+        &quot;trend&quot;: chart([str(year) for year in trend[&quot;Year&quot;]], &quot;Year&quot;, &quot;Life expectancy (years)&quot;,
+            [(name, trend[name]) for name in [&quot;Population weighted&quot;, &quot;Country weighted&quot;]], kind=&quot;line&quot;,
+            summary=&quot;Equal country weights and population weights answer two different questions about the same sample.&quot;),
+        &quot;change&quot;: chart([&quot;Within&quot;, &quot;Mix&quot;, &quot;Net&quot;], &quot;Component&quot;, &quot;Change (years)&quot;, [(&quot;Years&quot;, decomposition[&quot;Years&quot;])], summary=takeaway),
+        &quot;regions&quot;: chart(region[&quot;Continent&quot;], &quot;Continent&quot;, &quot;Change (years)&quot;, [(&quot;Weighted change&quot;, region[&quot;Change&quot;])],
+            summary=&quot;Each region uses its own population weights in both endpoint years.&quot;),
+    }
+    return {&quot;tables&quot;: [(&quot;Endpoints and weighting decomposition&quot;, decomposition), (&quot;Changes by continent&quot;, region)],
+            &quot;plots&quot;: plots, &quot;takeaway&quot;: takeaway}</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Decompose the gap exactly into within-country changes and a composition term. Compare continent-specific changes using their own weights.</p>
       <p class="finding">Across 142 countries, the population-weighted average rose by 20.0 years. Within-country gains contributed 22.5 years.</p>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Life expectancy over time</option><option value="1">Change decomposed</option><option value="2">Changes by continent</option></select></label></div>
@@ -79,30 +127,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x00394;</mi><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mover><mi>w</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>w</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\Delta\bar y=\sum_i\bar w_i(y_{i1}-y_{i0})+\sum_i\bar y_i(w_{i1}-w_{i0})</annotation></semantics></math></div>
       <p>The first term changes outcomes at common weights. The second changes composition at common outcomes.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run life-expectancy-and-population --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/life-expectancy-and-population/release.zip" download>Download release bundle</a><a href="../releases/life-expectancy-and-population/summary.json">Evidence JSON</a><a href="../releases/life-expectancy-and-population/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://www.gapminder.org/data/">Gapminder panel</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/life-expectancy-and-population/manifest.json">Release manifest</a> <code>1bc8a893cd9f16c7</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/observational_labs.py#L92">Analysis code</a></li>
+        <li><a href="../releases/life-expectancy-and-population/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/jennybc/gapminder/391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c/inst/extdata/gapminder.tsv">gapminder.tsv</a></td><td>81,932 bytes</td><td><code>f74275b4a2f4a7c8…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

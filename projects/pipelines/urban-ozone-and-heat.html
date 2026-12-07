@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../climate-energy/">Climate &amp; Energy</a></li></ol>
@@ -20,25 +20,63 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>R airquality dataset</p></li>
-        <li><h3>Prepare</h3><p>Keep days with observed ozone and use solar radiation, wind, and temperature. Impute missing predictor values inside the fit.</p></li>
-        <li><h3>Evaluate</h3><p>Hold August and September out together. Compare training median, ridge, and boosting, then report late-month errors.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted ridge pipeline and its feature schema for batch scoring.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load the 1973 air-quality records with day, month, ozone, solar radiation, wind, and temperature. Keep observations with a recorded ozone outcome.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One recorded day in the New York air-quality sample</dd></div><div><dt>Outcome or estimate</dt><dd>Measured ozone in parts per billion</dd></div></dl>
+      <p class="key-note"><a href="https://vincentarelbundock.github.io/Rdatasets/doc/datasets/airquality.html">R airquality dataset</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Keep days with observed ozone and use solar radiation, wind, and temperature. Impute missing predictor values inside the fit.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>When solar radiation is missing, fill it with the median from the training months. Apply that same fitted value to later records with missing radiation.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Preserve May through July for fitting and reserve August and September together for evaluation. This tests the models on a later part of the same summer.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Compare a training median and regularized linear relationship with boosted trees. The tree model can learn that very hot conditions or low wind change the pattern differently at different feature levels.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def urban_ozone_and_heat():
+    frame = csv(&quot;air-quality.csv&quot;, (&quot;Ozone&quot;, &quot;Solar.R&quot;, &quot;Wind&quot;, &quot;Temp&quot;, &quot;Month&quot;, &quot;Day&quot;))
+    frame = frame.dropna(subset=[&quot;Ozone&quot;]).rename(columns={&quot;Solar.R&quot;: &quot;solar_radiation&quot;, &quot;Wind&quot;: &quot;wind_mph&quot;, &quot;Temp&quot;: &quot;temp_f&quot;})
+    return evaluate(frame, &quot;Ozone&quot;, numeric=(&quot;solar_radiation&quot;, &quot;wind_mph&quot;, &quot;temp_f&quot;),
+                    order=frame[&quot;Month&quot;], audit=frame[&quot;Month&quot;].map({5: &quot;May&quot;, 6: &quot;June&quot;, 7: &quot;July&quot;, 8: &quot;August&quot;, 9: &quot;September&quot;}),
+                    unit=&quot; ppb&quot;)</code></pre>
+        <h3>Fit and test each candidate</h3>
+        <pre tabindex="0" role="region" aria-label="Model fitting code"><code>with threadpool_limits(limits=2):
+    for name, algorithm in algorithms.items():
+        model = make_pipeline(preprocessing(list(numeric), list(categorical)), algorithm)
+        model.fit(features.iloc[train], y[train])
+        if name == release_name:
+            estimator = model
+        if binary:
+            probability = model.predict_proba(features.iloc[test])[:, 1]
+            predictions[name] = probability
+            rows.append((name, roc_auc_score(observed, probability), average_precision_score(observed, probability),
+                         brier_score_loss(observed, probability), log_loss(observed, probability)))
+        else:
+            prediction = model.predict(features.iloc[test])
+            predictions[name] = prediction
+            rows.append((name, mean_absolute_error(observed, prediction), root_mean_squared_error(observed, prediction),
+                         np.mean(prediction - observed)))</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Hold August and September out together. Compare training median, ridge, and boosting, then report late-month errors.</p>
       <p class="finding">Time holdout from 8 used 55 held-out rows. Boosted trees gave the lowest MAE (15.560 ppb). The baseline scored 26.309 ppb.</p><ul class="results-list"><li>Fit rows <strong>61</strong></li><li>Held-out rows <strong>55</strong></li></ul>
       <div class="plot-panel" hidden>
-        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Released model errors by test outcome band</option></select></label></div>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Regularized model errors by test outcome band</option></select></label></div>
         <figure>
           <canvas id="plot" role="img" aria-label="Ozone, Wind, and Heat in New York chart" aria-describedby="plot-result"></canvas>
           <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
@@ -61,8 +99,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model errors by test outcome band</summary>
-<div class="evidence-table" role="region" aria-label="Released model errors by test outcome band" tabindex="0">
+      <details><summary>Regularized model errors by test outcome band</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model errors by test outcome band" tabindex="0">
         <table><thead><tr><th scope="col">Observed band</th><th scope="col">Rows</th><th scope="col">Mean observed</th><th scope="col">Mean prediction</th><th scope="col">MAE</th></tr></thead>
         <tbody>
           <tr><td>Group 1</td><td>15</td><td>13.933</td><td>29.219</td><td>17.522</td></tr>
@@ -72,8 +110,8 @@
         </tbody></table>
       </div>
       </details>
-      <details><summary>Released model performance by audit group</summary>
-<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+      <details><summary>Regularized model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Regularized model performance by audit group" tabindex="0">
         <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">MAE</th></tr></thead>
         <tbody>
           <tr><td>August</td><td>26</td><td>19.712</td></tr>
@@ -87,41 +125,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
       <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run urban-ozone-and-heat --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/urban-ozone-and-heat/release.zip" download>Download release bundle</a><a href="../releases/urban-ozone-and-heat/summary.json">Evidence JSON</a><a href="../releases/urban-ozone-and-heat/results.csv" download>Results CSV</a></div>
-      <details><summary>Score a new CSV with the released model</summary>
-        <p>The bundle includes a sample input, the fitted ridge model, and its schema. Scoring writes one prediction per input row, a numeric estimate in the outcome’s units.</p>
-        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
-        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
-        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
-        <tbody>
-          <tr><td>solar_radiation</td><td>number</td></tr>
-          <tr><td>wind_mph</td><td>number</td></tr>
-          <tr><td>temp_f</td><td>number</td></tr>
-        </tbody></table>
-      </div>
-      </details>
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/datasets/airquality.html">R airquality dataset</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/urban-ozone-and-heat/manifest.json">Release manifest</a> <code>f55416135fc871c0</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py#L129">Analysis code</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/evaluation.py">Shared fitting and evaluation code</a></li><li><a href="../releases/urban-ozone-and-heat/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/airquality.csv">air-quality.csv</a></td><td>3,315 bytes</td><td><code>65d2c4afd976c169…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

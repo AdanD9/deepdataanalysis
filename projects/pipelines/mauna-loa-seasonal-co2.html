@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../climate-energy/">Climate &amp; Energy</a></li></ol>
@@ -20,22 +20,71 @@
       <div class="case-actions"><a class="primary-action" href="../../research/mauna-loa-seasonal-co2.html">Read the original study</a><a href="../../math/mauna-loa-seasonal-co2.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Scripps Mauna Loa series via Statsmodels</p></li>
-        <li><h3>Prepare</h3><p>Collapse weekly records to monthly means and keep the historic window of complete years used by the study.</p></li>
-        <li><h3>Evaluate</h3><p>Give every month equal weight in its annual baseline, then compare month-specific departures and trend estimates across fit windows.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read the historical Mauna Loa monitoring series. Convert the reported week dates and discard unavailable weekly values before calculating monthly means.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One weekly CO₂ observation, summarized to months</dd></div><div><dt>Outcome or estimate</dt><dd>Seasonal CO₂ departures and long-run growth in ppm</dd></div></dl>
+      <p class="key-note"><a href="https://www.statsmodels.org/stable/datasets/generated/co2.html">Scripps Mauna Loa series via Statsmodels</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Collapse weekly records to monthly means and keep the historic window of complete years used by the study.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>Suppose a month averaged 320 ppm in a year that averaged 316 ppm. Its departure is +4 ppm. Averaging those departures across years shows the recurring pattern for that month.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Use complete years for the seasonal calculation so each year contributes every month equally. Compare trends over several time windows to show whether the estimated growth rate depends on the period.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Calculate each year’s annual average from its twelve monthly means. Subtract it from each of those same months, then average the departures by calendar month. Fit linear slopes over the study windows for the slower change.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def co2():
+    source = pd.read_csv(dataset(&quot;mauna-loa.csv&quot;), parse_dates=[&quot;date&quot;], date_format=&quot;%Y%m%d&quot;)
+    readings = source.set_index(&quot;date&quot;)[&quot;co2&quot;].sort_index()
+    monthly = readings.resample(&quot;MS&quot;).mean().rename(&quot;CO₂&quot;).reset_index()
+    monthly[&quot;Year&quot;] = monthly[&quot;date&quot;].dt.year
+    monthly[&quot;Month&quot;] = monthly[&quot;date&quot;].dt.month
+    monthly = monthly.dropna()
+    block = monthly.loc[monthly[&quot;Year&quot;].ge(1965)].copy()
+    block = block.loc[block.groupby(&quot;Year&quot;)[&quot;CO₂&quot;].transform(&quot;size&quot;).eq(12)].copy()
+    assert block[&quot;Year&quot;].nunique() == 37
+    annual = block.groupby(&quot;Year&quot;, as_index=False)[&quot;CO₂&quot;].mean()
+    block[&quot;Anomaly&quot;] = block[&quot;CO₂&quot;] - block.groupby(&quot;Year&quot;)[&quot;CO₂&quot;].transform(&quot;mean&quot;)
+    seasons = block.groupby(&quot;Month&quot;, as_index=False)[&quot;Anomaly&quot;].mean()
+    month_names = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;, &quot;Dec&quot;]
+    seasons[&quot;Month&quot;] = month_names
+    windows = [(1965, 1974), (1975, 1984), (1985, 1994), (1995, 2001)]
+    slopes = []
+    for start, end in windows:
+        part = annual.loc[annual[&quot;Year&quot;].between(start, end)]
+        slopes.append((f&quot;{start}–{end}&quot;, len(part), _slope(part[&quot;Year&quot;].to_numpy(), part[&quot;CO₂&quot;].to_numpy())))
+    growth = pd.DataFrame(slopes, columns=[&quot;Years&quot;, &quot;Annual observations&quot;, &quot;Trend (ppm/year)&quot;])
+    annual_change = annual[&quot;CO₂&quot;].iloc[-1] - annual[&quot;CO₂&quot;].iloc[0]
+    seasonal_range = seasons[&quot;Anomaly&quot;].max() - seasons[&quot;Anomaly&quot;].min()
+    takeaway = f&quot;The annual mean increased by {annual_change:.1f} ppm from 1965 to 2001. The average seasonal peak-to-trough swing was {seasonal_range:.1f} ppm.&quot;
+    plots = {
+        &quot;annual&quot;: chart([str(year) for year in annual[&quot;Year&quot;]], &quot;Year&quot;, &quot;Annual mean CO₂ (ppm)&quot;,
+            [(&quot;Mauna Loa&quot;, annual[&quot;CO₂&quot;])], kind=&quot;line&quot;, bounds=[310, 375], summary=takeaway),
+        &quot;season&quot;: chart(month_names, &quot;Month&quot;, &quot;Mean departure from annual level (ppm)&quot;,
+            [(&quot;Seasonal anomaly&quot;, seasons[&quot;Anomaly&quot;])], kind=&quot;line&quot;, summary=&quot;Subtracting each year&#x27;s mean makes the monthly cycle visible.&quot;),
+        &quot;growth&quot;: chart(growth[&quot;Years&quot;], &quot;Fit window&quot;, &quot;Trend (ppm/year)&quot;, [(&quot;Trend&quot;, growth[&quot;Trend (ppm/year)&quot;])],
+            summary=&quot;Each rate is a separate least-squares fit to annual means within that window.&quot;),
+    }
+    return {&quot;tables&quot;: [(&quot;Annual trend by fit window&quot;, growth), (&quot;Average seasonal cycle&quot;, seasons)],
+            &quot;plots&quot;: plots, &quot;takeaway&quot;: takeaway}</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Give every month equal weight in its annual baseline, then compare month-specific departures and trend estimates across fit windows.</p>
       <p class="finding">The annual mean increased by 50.9 ppm from 1965 to 2001. The average seasonal peak-to-trough swing was 5.6 ppm.</p>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Annual levels</option><option value="1">Seasonal cycle</option><option value="2">Trend by fit window</option></select></label></div>
@@ -87,30 +136,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mrow><mi>y</mi><mi>m</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>C</mi><mrow><mi>y</mi><mi>m</mi></mrow></msub><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12</mn></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><msup><mi>m</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>12</mn></mrow></munderover><msub><mi>C</mi><mrow><mi>y</mi><msup><mi>m</mi><mi>&#x02032;</mi></msup></mrow></msub></mrow><annotation encoding="application/x-tex">a_{ym}=C_{ym}-\frac{1}{12}\sum_{m&#x27;=1}^{12}C_{ym&#x27;}</annotation></semantics></math></div>
       <p>Removing the year’s average makes the typical rise and fall within a year easier to compare.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run mauna-loa-seasonal-co2 --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/mauna-loa-seasonal-co2/release.zip" download>Download release bundle</a><a href="../releases/mauna-loa-seasonal-co2/summary.json">Evidence JSON</a><a href="../releases/mauna-loa-seasonal-co2/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://www.statsmodels.org/stable/datasets/generated/co2.html">Scripps Mauna Loa series via Statsmodels</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/mauna-loa-seasonal-co2/manifest.json">Release manifest</a> <code>0f47b8aaaad3e80e</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/observational_labs.py#L170">Analysis code</a></li>
+        <li><a href="../releases/mauna-loa-seasonal-co2/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/statsmodels/statsmodels/6aa79f6eea597b547b5aa57cb642aaf188186a05/statsmodels/datasets/co2/co2.csv">mauna-loa.csv</a></td><td>33,974 bytes</td><td><code>16695fa2786e5341…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

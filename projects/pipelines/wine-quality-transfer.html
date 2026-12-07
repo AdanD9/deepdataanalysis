@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../food-ecology/">Food &amp; Ecology</a></li></ol>
@@ -20,22 +20,73 @@
       <div class="case-actions"><a class="primary-action" href="../../research/wine-quality-transfer.html">Read the original study</a><a href="../../math/wine-quality-transfer.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>UCI Wine Quality</p></li>
-        <li><h3>Prepare</h3><p>Group identical chemistry profiles within wine color before splitting. Evaluate both fits on the same test records for each color.</p></li>
-        <li><h3>Evaluate</h3><p>Compare a median baseline, ridge, and boosting. Report MAE and signed error separately for the four train-to-test combinations.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load red and white wine tables from UCI and keep the wines’ color labels. Separate the chemistry measurements from the observed quality rating. Identify profiles with identical measured inputs within each color.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One red or white wine observation</dd></div><div><dt>Outcome or estimate</dt><dd>Sensory quality score for wines with the same measured chemistry fields</dd></div></dl>
+      <p class="key-note"><a href="https://archive.ics.uci.edu/dataset/186/wine+quality">UCI Wine Quality</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Group identical chemistry profiles within wine color before splitting. Evaluate both fits on the same test records for each color.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>Repeated rows with the same measurements move together. If one goes to the test set, every matching row of that color goes with it.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Define fixed holdouts for both colors before fitting. A white-wine holdout is identical whether the prediction comes from the red-trained model or the white-trained model.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Fit a training median, standardized ridge regression, and boosted trees for each training color. Evaluate every train-color/test-color combination and use both absolute error and signed error to see whether predictions systematically move up or down.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def wine():
+    with ZipFile(dataset(&quot;wine-quality.zip&quot;)) as source:
+        tables = {color: pd.read_csv(source.open(f&quot;winequality-{color.lower()}.csv&quot;), sep=&quot;;&quot;)
+                  for color in (&quot;Red&quot;, &quot;White&quot;)}
+    parts = {color: _feature_split(frame, &quot;quality&quot;) for color, frame in tables.items()}
+    rows = []
+    with threadpool_limits(limits=2):
+        for color, (features, train, _) in parts.items():
+            y_train = tables[color][&quot;quality&quot;].iloc[train]
+            models = {
+                &quot;Ridge&quot;: make_pipeline(StandardScaler(), Ridge(alpha=7)),
+                &quot;Boosted trees&quot;: HistGradientBoostingRegressor(max_iter=170, max_leaf_nodes=15, min_samples_leaf=22,
+                                                                early_stopping=False, random_state=42),
+            }
+            for model in models.values():
+                model.fit(features.iloc[train], y_train)
+            for target, (other_features, _, test) in parts.items():
+                y = tables[target][&quot;quality&quot;].iloc[test].to_numpy()
+                tested = {&quot;Training median&quot;: np.repeat(np.median(y_train), len(y))}
+                tested.update({name: model.predict(other_features.iloc[test]) for name, model in models.items()})
+                for name, prediction in tested.items():
+                    rows.append((f&quot;{color} → {target}&quot;, target, len(y), name, mean_absolute_error(y, prediction),
+                                 float(np.mean(prediction - y))))
+    report = pd.DataFrame(rows, columns=[&quot;Training → test&quot;, &quot;Test color&quot;, &quot;Test samples&quot;, &quot;Model&quot;, &quot;MAE&quot;, &quot;Signed error&quot;])
+    names = [&quot;Training median&quot;, &quot;Ridge&quot;, &quot;Boosted trees&quot;]
+    orders = [&quot;Red → Red&quot;, &quot;Red → White&quot;, &quot;White → Red&quot;, &quot;White → White&quot;]
+    error = report.pivot(index=&quot;Training → test&quot;, columns=&quot;Model&quot;, values=&quot;MAE&quot;).loc[orders]
+    bias = report.pivot(index=&quot;Training → test&quot;, columns=&quot;Model&quot;, values=&quot;Signed error&quot;).loc[orders]
+    gap = error.loc[&quot;Red → White&quot;, &quot;Boosted trees&quot;] - error.loc[&quot;White → White&quot;, &quot;Boosted trees&quot;]
+    takeaway = f&quot;On the same white-wine test set, red-trained boosting changed MAE by {gap:+.3f} rating points versus white-trained boosting.&quot;
+    plots = {
+        &quot;error&quot;: chart(orders, &quot;Training → test&quot;, &quot;MAE (rating points)&quot;, [(name, error[name]) for name in names], summary=takeaway),
+        &quot;bias&quot;: chart(orders, &quot;Training → test&quot;, &quot;Signed error (rating points)&quot;, [(name, bias[name]) for name in names],
+                      summary=&quot;Positive bars mean predicted ratings were higher than observed ratings on average.&quot;),
+    }
+    return {&quot;tables&quot;: [(&quot;Within-color and cross-color tests&quot;, report)], &quot;plots&quot;: plots, &quot;takeaway&quot;: takeaway}</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compare a median baseline, ridge, and boosting. Report MAE and signed error separately for the four train-to-test combinations.</p>
       <p class="finding">On the same white-wine test set, red-trained boosting changed MAE by +0.092 rating points versus white-trained boosting.</p>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Absolute error</option><option value="1">Signed error</option></select></label></div>
@@ -76,30 +127,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
       <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run wine-quality-transfer --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/wine-quality-transfer/release.zip" download>Download release bundle</a><a href="../releases/wine-quality-transfer/summary.json">Evidence JSON</a><a href="../releases/wine-quality-transfer/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/186/wine+quality">UCI Wine Quality</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/wine-quality-transfer/manifest.json">Release manifest</a> <code>7b53c7f2259eb424</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/predictive_labs.py#L131">Analysis code</a></li>
+        <li><a href="../releases/wine-quality-transfer/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://archive.ics.uci.edu/static/public/186/wine+quality.zip">wine-quality.zip</a></td><td>91,353 bytes</td><td><code>3ed56667f4b82824…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

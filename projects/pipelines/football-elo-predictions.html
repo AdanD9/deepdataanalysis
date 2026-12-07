@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../sports/">Sports</a></li></ol>
@@ -20,22 +20,81 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>OpenFootball results via Vega</p></li>
-        <li><h3>Prepare</h3><p>Sort fixtures by date, assign a 1,500-point initial rating per league and team, and use a 60-point home adjustment.</p></li>
-        <li><h3>Evaluate</h3><p>Choose the update rate on earlier matches. Predict each test day before adding any of its results, then update ratings for the next day.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read dated fixture results and clean duplicate match records. Keep team names within each league, so ratings follow the competitions represented in the sample.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One dated league fixture</dd></div><div><dt>Outcome or estimate</dt><dd>Expected home score on a win/draw/loss scale</dd></div></dl>
+      <p class="key-note"><a href="https://github.com/openfootball/football.json">OpenFootball results via Vega</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Sort fixtures by date, assign a 1,500-point initial rating per league and team, and use a 60-point home adjustment.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>Two teams on 1,500 points give the home team an expected score of about 0.59 after the 60-point home adjustment. A win raises its rating and a loss lowers it.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Use the earlier years to choose the update rate and begin the test replay on July 1, 2016. Predict a full match day with the ratings available that morning, then add all results from that date.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Initialize each team at 1,500. Translate the rating difference into an expected home score and update ratings by the error multiplied by the update rate. Evaluate the rates 10, 20, and 40 on the earlier period before comparing the chosen rate with a fixed league home prior.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def football_elo_predictions():
+    frame = football_matches()
+    cutoff = &quot;2016-07-01&quot;
+
+    def replay(k):
+        from collections import defaultdict
+        ratings = defaultdict(lambda: 1500.)
+        rows = []
+        for date, day in frame.groupby(&quot;date&quot;, sort=True):
+            changes = defaultdict(float)
+            for match in day.itertuples():
+                home, away = (match.division, match.home_team), (match.division, match.away_team)
+                predicted = 1 / (1 + 10 ** ((ratings[away] - ratings[home] - 60) / 400))
+                movement = k * (match.score - predicted)
+                changes[home] += movement
+                changes[away] -= movement
+                rows.append((date, match.division, match.score, predicted))
+            for team, change in changes.items():
+                ratings[team] += change
+        return pd.DataFrame(rows, columns=[&quot;Date&quot;, &quot;League&quot;, &quot;Score&quot;, &quot;Prediction&quot;])
+
+    tuning = []
+    for k in (10, 20, 40):
+        trial = replay(k)
+        train = trial.loc[trial[&quot;Date&quot;].between(&quot;2014-07-01&quot;, cutoff, inclusive=&quot;left&quot;)]
+        tuning.append((k, float(((train[&quot;Score&quot;] - train[&quot;Prediction&quot;]) ** 2).mean())))
+    best = min(tuning, key=lambda row: row[1])[0]
+    replayed = replay(best)
+    baseline = replayed.loc[replayed[&quot;Date&quot;].lt(cutoff)].groupby(&quot;League&quot;)[&quot;Score&quot;].mean()
+    testing = replayed.loc[replayed[&quot;Date&quot;].ge(cutoff)].copy()
+    testing[&quot;Home prior&quot;] = testing[&quot;League&quot;].map(baseline)
+    if testing[&quot;Home prior&quot;].isna().any():
+        raise ValueError(&quot;The league prior needs earlier matches for each test league.&quot;)
+    out = []
+    for name, part in testing.groupby(&quot;League&quot;):
+        out.append((name, len(part), ((part[&quot;Score&quot;] - part[&quot;Prediction&quot;]) ** 2).mean(),
+                    ((part[&quot;Score&quot;] - part[&quot;Home prior&quot;]) ** 2).mean()))
+    takeaway = (f&quot;The earlier matches selected K={best}. On {len(testing):,} later fixtures, &quot;
+                f&quot;the rating&#x27;s mean squared score error was {((testing[&#x27;Score&#x27;] - testing[&#x27;Prediction&#x27;])**2).mean():.3f}.&quot;)
+    outcome = comparison(out, [&quot;League&quot;, &quot;Test matches&quot;, &quot;Elo&quot;, &quot;League prior&quot;], x=&quot;League&quot;, y=&quot;Mean squared score error&quot;,
+        series=((&quot;Elo&quot;, &quot;Elo&quot;), (&quot;League prior&quot;, &quot;League prior&quot;)), takeaway=takeaway, name=&quot;Sequential test replay&quot;,
+        counts={&quot;earlier_matches&quot;: len(frame) - len(testing), &quot;test_matches&quot;: len(testing)})
+    outcome.tables[&quot;Earlier tuning scores&quot;] = pd.DataFrame(tuning, columns=[&quot;K&quot;, &quot;MSE&quot;])
+    return outcome</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Choose the update rate on earlier matches. Predict each test day before adding any of its results, then update ratings for the next day.</p>
       <p class="finding">The earlier matches selected K=20. On 1,626 later fixtures, the rating&#x27;s mean squared score error was 0.152.</p><ul class="results-list"><li>Earlier matches <strong>4,878</strong></li><li>Test matches <strong>1,626</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -79,30 +138,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>a</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mi>h</mi></msub><mo>&#x02212;</mo><mn>60</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>400</mn></mrow></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msubsup><mi>R</mi><mi>h</mi><mi>&#x02032;</mi></msubsup><mo>&#x0003D;</mo><msub><mi>R</mi><mi>h</mi></msub><mo>&#x0002B;</mo><mi>K</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">p=\frac{1}{1+10^{(R_a-R_h-60)/400}},\qquad R_h&#x27;=R_h+K(s-p)</annotation></semantics></math></div>
       <p>The pregame rating difference determines the expected score. An unexpectedly good result raises the home rating.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run football-elo-predictions --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/football-elo-predictions/release.zip" download>Download release bundle</a><a href="../releases/football-elo-predictions/summary.json">Evidence JSON</a><a href="../releases/football-elo-predictions/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://github.com/openfootball/football.json">OpenFootball results via Vega</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/football-elo-predictions/manifest.json">Release manifest</a> <code>d1aabe444f7d8733</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py#L199">Analysis code</a></li>
+        <li><a href="../releases/football-elo-predictions/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/football.json">football-results.json</a></td><td>1,207,180 bytes</td><td><code>89db986ec1fe0c2e…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

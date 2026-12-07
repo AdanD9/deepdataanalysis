@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../food-ecology/">Food &amp; Ecology</a></li></ol>
@@ -20,22 +20,53 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Historical barley field trials, Vega</p></li>
-        <li><h3>Prepare</h3><p>Build a complete panel of variety yield for each site-year trial. Divide each yield by its own trial block’s average.</p></li>
-        <li><h3>Evaluate</h3><p>Rank on the mean relative yield and then rerun the ranking with each trial left out in turn.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Load the historical barley trial table and pivot to one row per site and year and one column per variety. Keep complete blocks so every variety can be compared under the same recorded conditions.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One barley variety in a site-year trial</dd></div><div><dt>Outcome or estimate</dt><dd>Yield relative to the average of the varieties in that trial</dd></div></dl>
+      <p class="key-note"><a href="https://vega.github.io/vega-datasets/datasets/barley/">Historical barley field trials, Vega</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Build a complete panel of variety yield for each site-year trial. Divide each yield by its own trial block’s average.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>If a variety yielded 36 units in a trial whose mean was 30, its relative yield is 120%. The normalization makes a high-yield site easier to compare with a low-yield site.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Rank varieties by their mean relative yield, giving each site-year block the same weight. Then omit one block at a time to see whether a single recorded environment drives the ranking.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Compute the variety-to-block-mean ratio before averaging. Report its range under the omit-one-block check and the number of omissions under which the leading variety remains first.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def barley_variety_trials():
+    frame = json_rows(&quot;barley-yields.json&quot;, (&quot;site&quot;, &quot;year&quot;, &quot;variety&quot;, &quot;yield&quot;))
+    panel = frame.pivot(index=[&quot;site&quot;, &quot;year&quot;], columns=&quot;variety&quot;, values=&quot;yield&quot;).dropna()
+    relative = panel.div(panel.mean(axis=1), axis=0)
+    means = relative.mean().sort_values(ascending=False)
+    jackknife = (relative.sum(axis=0) - relative) / (len(panel) - 1)
+    best = means.index[0]
+    lead_count = int((jackknife.idxmax(axis=1) == best).sum())
+    takeaway = (f&quot;{best} had the highest average yield relative to its trial block. It stayed first when &quot;
+                f&quot;{lead_count} of {len(panel)} site-year blocks were individually omitted.&quot;)
+    rows = [(variety, 100 * average, 100 * jackknife[variety].min(), 100 * jackknife[variety].max())
+            for variety, average in means.items()]
+    return comparison(rows, [&quot;Variety&quot;, &quot;Relative yield (%)&quot;, &quot;Leave-one-block low&quot;, &quot;Leave-one-block high&quot;],
+        x=&quot;Variety&quot;, y=&quot;Mean yield as % of trial average&quot;, series=((&quot;Relative yield&quot;, &quot;Relative yield (%)&quot;),),
+        takeaway=takeaway, name=&quot;Multi-site variety performance and stability&quot;,
+        counts={&quot;site_year_blocks&quot;: len(panel), &quot;varieties&quot;: panel.shape[1]})</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Rank on the mean relative yield and then rerun the ranking with each trial left out in turn.</p>
       <p class="finding">Trebi had the highest average yield relative to its trial block. It stayed first when 8 of 12 site-year blocks were individually omitted.</p><ul class="results-list"><li>Site year blocks <strong>12</strong></li><li>Varieties <strong>10</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -74,30 +105,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mrow><mi>v</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><mfrac><mrow><msub><mi>Y</mi><mrow><mi>v</mi><mi>i</mi></mrow></msub></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>V</mi></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><msup><mi>v</mi><mi>&#x02032;</mi></msup></mrow></msub><msub><mi>Y</mi><mrow><msup><mi>v</mi><mi>&#x02032;</mi></msup><mi>i</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">r_{vi}=100\,\frac{Y_{vi}}{\frac{1}{V}\sum_{v&#x27;}Y_{v&#x27;i}}</annotation></semantics></math></div>
       <p>A relative yield of 100% equals the average of the varieties planted in the same trial.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run barley-variety-trials --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/barley-variety-trials/release.zip" download>Download release bundle</a><a href="../releases/barley-variety-trials/summary.json">Evidence JSON</a><a href="../releases/barley-variety-trials/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/barley/">Historical barley field trials, Vega</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/barley-variety-trials/manifest.json">Release manifest</a> <code>989cca5cf0dc1577</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py#L151">Analysis code</a></li>
+        <li><a href="../releases/barley-variety-trials/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/barley.json">barley-yields.json</a></td><td>8,487 bytes</td><td><code>800faf5a0524e214…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

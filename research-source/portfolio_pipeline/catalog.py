@@ -79,7 +79,7 @@ FINANCE = (
     batch("finance", "markets_sports", "credit-risk-benchmark", "Credit Risk on Historical Loans",
           "How well do simple and nonlinear models distinguish outcomes in a historical credit sample?",
           ("credit-risk.zip",), ("UCI South German Credit", f"{U}/573/south%2Bgerman%2Bcredit%2Bupdate"),
-          "Decode the 1973–75 source columns. Use the account, credit history, purpose, savings, duration, coded amount, and installment band fields.",
+          "Keep duration, coded amount, and installment band numeric. Encode account status, credit history, purpose, and savings as categories.",
           "Split into 750 fit and 250 held-out loans, comparing the sample prevalence, logistic regression, and boosted trees. Audit error by loan duration.",
           "The source oversampled adverse outcomes. Read calibration against this sample and treat the exported logistic model as a research benchmark.", "brier"),
     batch("finance", "markets_sports", "equity-volatility", "Can Past Volatility Predict the Next Month?",
@@ -143,7 +143,7 @@ SPORTS = (
 
 HEALTH = (
     prior("health", "breast-cancer-classification", "Breast Cancer Classification",
-          "How did a neural network and logistic regression compare on the same held-out images?",
+          "How did a neural network and logistic regression compare on the same held-out breast-mass samples?",
           ("sklearn:breast_cancer",), ("Wisconsin Diagnostic Breast Cancer, UCI", f"{U}/17/breast+cancer+wisconsin+diagnostic"),
           "Use 30 numeric nucleus measurements and recode malignant as positive. Standardize inside each fit and preserve the stratified split.",
           "Cross-validate the neural network on the training cohort and compare both models on the same 114 cases. Audit sensitivity across score thresholds.",

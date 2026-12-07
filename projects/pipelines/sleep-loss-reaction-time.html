@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../health/">Health &amp; Medicine</a></li></ol>
@@ -20,22 +20,55 @@
 
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Analysis</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>lme4 Sleepstudy</p></li>
-        <li><h3>Prepare</h3><p>Build a participant-by-day panel from the recorded reaction times. Retain participants with every study day represented.</p></li>
-        <li><h3>Evaluate</h3><p>Compute change from day zero within each participant. Bootstrap whole participant trajectories so measurements from the same person stay together.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read participant ID, day, and reaction time in milliseconds from the sleep-study table. Reshape to one row per participant and one column per study day.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One participant measured on one study day</dd></div><div><dt>Outcome or estimate</dt><dd>Change in reaction time from the same participant’s first day</dd></div></dl>
+      <p class="key-note"><a href="https://vincentarelbundock.github.io/Rdatasets/doc/lme4/sleepstudy.html">lme4 Sleepstudy</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Build a participant-by-day panel from the recorded reaction times. Retain participants with every study day represented.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>If someone’s reaction time was 250 ms on day zero and 310 ms on day four, their day-four contribution is a change of +60 ms.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Define the comparison</h2>
+      <p>Keep participant trajectories with the required measurements and use each person&#x27;s own day-zero result as the reference. This preserves individual differences in starting reaction time.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Estimate the result</h2>
+      <p>Compute the mean paired change by day. Draw entire participant trajectories 1,500 times to estimate uncertainty while preserving repeated measurements from the same person.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def sleep_loss_reaction_time():
+    observations = csv(&quot;sleep-study.csv&quot;, (&quot;Subject&quot;, &quot;Days&quot;, &quot;Reaction&quot;))
+    panel = observations.pivot(index=&quot;Subject&quot;, columns=&quot;Days&quot;, values=&quot;Reaction&quot;).dropna()
+    if not {0, 4, 9} &lt;= set(panel.columns):
+        raise ValueError(&quot;The paired analysis requires days 0, 4, and 9.&quot;)
+    changes = panel.subtract(panel[0], axis=0)
+    rng = np.random.default_rng(42)
+    draws = changes.to_numpy()[rng.integers(len(panel), size=(1500, len(panel)))].mean(axis=1)
+    low, high = np.quantile(draws, [.025, .975], axis=0)
+    average = changes.mean()
+    result = pd.DataFrame({&quot;Day&quot;: average.index, &quot;Mean paired change (ms)&quot;: average.values, &quot;95% low&quot;: low, &quot;95% high&quot;: high})
+    trajectory = panel[[0, 4, 9]].assign(**{&quot;Day 9 change&quot;: changes[9]}).reset_index()
+    trajectory.columns = [&quot;Subject&quot;, &quot;Day 0 (ms)&quot;, &quot;Day 4 (ms)&quot;, &quot;Day 9 (ms)&quot;, &quot;Day 9 change (ms)&quot;]
+    takeaway = f&quot;Across {len(panel)} people with all measurements, mean reaction time rose by {average[9]:.1f} ms from day 0 to day 9.&quot;
+    figure = chart(result[&quot;Day&quot;], &quot;Study day&quot;, &quot;Increase from day zero (ms)&quot;,
+        [(column, result[column]) for column in result.columns[1:]], kind=&quot;line&quot;, summary=takeaway)
+    return Outcome(takeaway, {&quot;Paired change and participant bootstrap&quot;: result, &quot;Selected participant checkpoints&quot;: trajectory},
+                   {&quot;Paired change&quot;: figure}, {&quot;participants&quot;: len(panel), &quot;measurements&quot;: len(observations)})</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Compute change from day zero within each participant. Bootstrap whole participant trajectories so measurements from the same person stay together.</p>
       <p class="finding">Across 18 people with all measurements, mean reaction time rose by 94.2 ms from day 0 to day 9.</p><ul class="results-list"><li>Measurements <strong>180</strong></li><li>Participants <strong>18</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -96,30 +129,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mrow><mi>&#x00394;</mi></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\overline{\Delta}=\frac{1}{n}\sum_i(y_{i,\mathrm{later}}-y_{i,\mathrm{earlier}})</annotation></semantics></math></div>
       <p>Subtract within each person, animal, or player first. Then summarize those changes across the group.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run sleep-loss-reaction-time --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/sleep-loss-reaction-time/release.zip" download>Download release bundle</a><a href="../releases/sleep-loss-reaction-time/summary.json">Evidence JSON</a><a href="../releases/sleep-loss-reaction-time/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/lme4/sleepstudy.html">lme4 Sleepstudy</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/sleep-loss-reaction-time/manifest.json">Release manifest</a> <code>ec8a6199870df3b8</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py#L70">Analysis code</a></li>
+        <li><a href="../releases/sleep-loss-reaction-time/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/lme4/sleepstudy.csv">sleep-study.csv</a></td><td>3,316 bytes</td><td><code>20922ddc87d538bf…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

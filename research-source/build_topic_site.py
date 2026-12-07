@@ -1,12 +1,14 @@
-"""Build the topic galleries and deployment pages from verified pipeline releases."""
+"""Build photo galleries and step-by-step case studies from saved analysis results."""
 
 import argparse
+import ast
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
 import re
 from shutil import copyfile
-from textwrap import shorten
+from textwrap import dedent, shorten
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -17,6 +19,7 @@ from PIL import Image, ImageOps
 from build_companions import math_html
 from portfolio_pipeline.artifacts import ROOT, read_json, verify_bundle
 from portfolio_pipeline.catalog import PROJECTS, TOPICS
+from project_walkthroughs import WALKTHROUGHS
 
 PUBLIC = ROOT / "projects"
 REPO = "https://github.com/AdanD9/deepdataanalysis"
@@ -77,6 +80,23 @@ FORMULAS = {
 
 OUTCOME_NAMES = {"fit_rows": "Fit rows", "test_rows": "Held-out rows", "test_hours": "Evaluation hours",
                  "fit_months": "Fit months", "test_months": "Held-out months"}
+ORIGINAL_METHODS = {
+    "bank-marketing-drift": ("bank", "analyze"),
+    "batting-average-shrinkage": ("observational_labs", "batting"),
+    "breast-cancer-classification": ("breast", "analyze"),
+    "building-energy-demand": ("predictive_labs", "energy"),
+    "mauna-loa-seasonal-co2": ("observational_labs", "co2"),
+    "bike-demand-intervals": ("bikes", "analyze"),
+    "fuel-economy-and-vehicle-weight": ("observational_labs", "cars"),
+    "retail-segments": ("retail", "analyze"),
+    "job-training-effects": ("causal", "analyze"),
+    "life-expectancy-and-population": ("observational_labs", "gapminder"),
+    "wine-quality-transfer": ("predictive_labs", "wine"),
+    "dry-bean-classification": ("predictive_labs", "beans"),
+    "penguin-size-by-species": ("observational_labs", "penguins"),
+    "digit-recognition-under-shift": ("predictive_labs", "digits"),
+    "email-network": ("network", "analyze"),
+}
 
 
 def write(path, content):
@@ -127,8 +147,8 @@ def topic_gallery(topic, entries):
     cards = "\n".join(
         f'      <a class="project-card" data-project-type="{"demo" if project.browser else "research"}" '
         f'href="../pipelines/{project.slug}.html">\n'
-        f'        <img src="../assets/thumbnails/{project.slug}.webp" alt="" loading="lazy" width="720" height="416">\n'
-        f'        <h2>{escape(project.title)} <span aria-hidden="true">→</span></h2>\n      </a>'
+        f'        <img src="../assets/project-photos/{project.slug}.webp" alt="" loading="lazy" width="960" height="600">\n'
+        f'        <h2>{escape(project.title)} <span class="card-arrow" aria-hidden="true">→</span></h2>\n      </a>'
         for project in entries
     )
     content = f"""  {navigation()}
@@ -211,7 +231,7 @@ def table_html(title, headers, values):
 def evidence_tables(tables, slug):
     blocks = []
     for index, table in enumerate(tables):
-        title = table["title"]
+        title = reader_label(table["title"])
         values = table["rows"]
         rows = [[cell(row[key]) for key in table["columns"]] for row in values[:15]]
         link = (f'<p class="key-note"><a href="../releases/{slug}/summary.json">Download all {len(values):,} rows as JSON</a></p>'
@@ -221,9 +241,18 @@ def evidence_tables(tables, slug):
     return "\n      ".join(blocks)
 
 
+def reader_label(label):
+    return label.replace("Released", "Regularized").replace("released", "regularized")
+
+
 def plot_panel(views, title, slug):
-    data = json.dumps([view["spec"] for view in views], ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    options = "".join(f'<option value="{index}">{escape(view["title"])}</option>' for index, view in enumerate(views))
+    specs = [
+        {key: reader_label(value) if isinstance(value, str) else value for key, value in view["spec"].items()}
+        for view in views
+    ]
+    data = json.dumps(specs, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    options = "".join(f'<option value="{index}">{escape(reader_label(view["title"]))}</option>'
+                      for index, view in enumerate(views))
     choices = f'<div class="plot-controls"><label for="view">Plot <select id="view">{options}</select></label></div>' if len(views) > 1 else ""
     return f"""<div class="plot-panel" hidden>
         {choices}
@@ -240,16 +269,6 @@ def plot_panel(views, title, slug):
       <script id="case-charts" type="application/json">{data}</script>"""
 
 
-def source_table(project, manifest):
-    rows = []
-    for item in manifest["inputs"]:
-        name = escape(item["file"])
-        link = f'<a href="{escape(item["url"])}">{name}</a>' if item.get("url") else name
-        quantity = f"{item['rows']:,} records" if "rows" in item else f"{item['bytes']:,} bytes" if "bytes" in item else "Web asset"
-        rows.append([link, quantity, f'<code>{escape(item["sha256"][:16])}…</code>'])
-    return table_html("Input fingerprints", ["Input", "Size", "SHA-256 prefix"], rows)
-
-
 def primary_actions(project):
     links = []
     if project.entry:
@@ -260,75 +279,97 @@ def primary_actions(project):
     return f'<div class="case-actions">{"".join(links)}</div>' if links else ""
 
 
-def stages(project, summary):
-    publish = ("Build a browser ZIP with its own start page, dependency files, and verified archive listing."
-               if project.browser else "Write the primary results CSV, the full evidence JSON, and a checksum manifest.")
-    if summary.get("model"):
-        publish += f" Export the fitted {summary['model']['model'].lower()} pipeline and its feature schema for batch scoring."
-    items = [("Input", project.source_label), ("Prepare", project.prepare), ("Evaluate", project.assess), ("Release", publish)]
-    return "\n".join(f'        <li><h3>{name}</h3><p>{escape(detail)}</p></li>' for name, detail in items)
-
-
-def deployment(project, summary):
-    build = f"python -m portfolio_pipeline run {project.slug} --output ./runs"
-    archive = "browser.zip" if project.browser else "release.zip"
-    link = f'<a class="primary-action" href="../releases/{project.slug}/{archive}" download>Download {"browser package" if project.browser else "release bundle"}</a>'
-    starter = (f'<p>Run from <a href="{REPO}/tree/main/research-source">the research-source folder</a>. '
-               f'Use the emitted directory in place of <code>RUN_DIR</code>.</p>\n'
-               f'      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>'
-               f'{escape(build)}\npython -m portfolio_pipeline verify "RUN_DIR"</code></pre>')
+def implementation(project, uses_shared_fit):
     if project.browser:
-        commands = """<p>Extract the browser package into a web root. Its start page links to the demo. You can test the extracted files locally before publishing.</p>
-      <pre tabindex="0" role="region" aria-label="Static web deployment commands"><code>python -m zipfile -e browser.zip ./site
-python -m http.server 8000 --directory ./site</code></pre>"""
-        extras = ""
+        address = (f"{REPO}/tree/main/mini-projects/{project.slug}" if project.companion
+                   else f"{REPO}/blob/main/math/plots.js")
+        return address, ""
+    if project.slug in ORIGINAL_METHODS:
+        module, function = ORIGINAL_METHODS[project.slug]
+        relative = f"studies/{module}.py"
     else:
-        commands = """<p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>"""
-        links = (f'<a href="../releases/{project.slug}/summary.json">Evidence JSON</a>'
-                 f'<a href="../releases/{project.slug}/results.csv" download>Results CSV</a>')
-        link += links
-        extras = ""
-        if model := summary.get("model"):
-            fields = table_html("Scoring input contract", ["CSV field", "Type"],
-                                [[escape(field["name"]), escape(field["type"])] for field in model["fields"]])
-            output = "a probability for the positive class" if model["task"] == "probability" else "a numeric estimate in the outcome’s units"
-            extras = f"""<details><summary>Score a new CSV with the released model</summary>
-        <p>The bundle includes a sample input, the fitted {escape(model["model"].lower())} model, and its schema. Scoring writes one prediction per input row, {output}.</p>
-        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
-        {fields}
-      </details>"""
-    return f"""{starter}
-      {commands}
-      <div class="case-actions">{link}</div>
-      {extras}"""
+        function = project.slug.replace("-", "_")
+        relative = f"portfolio_pipeline/{project.module}.py"
+    source = (ROOT / "research-source" / relative).read_text(encoding="utf-8")
+    method = next(item for item in ast.parse(source).body if isinstance(item, ast.FunctionDef) and item.name == function)
+    snippet = "\n".join(source.splitlines()[method.lineno - 1:method.end_lineno])
+    code = f'<pre tabindex="0" role="region" aria-label="Analysis code"><code>{escape(snippet)}</code></pre>'
+    if uses_shared_fit:
+        fitting = (ROOT / "research-source/portfolio_pipeline/evaluation.py").read_text(encoding="utf-8")
+        start = fitting.index("    with threadpool_limits(limits=2):")
+        end = fitting.index("\n    released =", start)
+        excerpt = escape(dedent(fitting[start:end]).strip())
+        code += (f'\n        <h3>Fit and test each candidate</h3>\n'
+                 f'        <pre tabindex="0" role="region" aria-label="Model fitting code"><code>{excerpt}</code></pre>')
+    code = f'<details class="study-code"><summary>See the Python used in this step</summary>\n        {code}\n      </details>'
+    return f"{CODE}/{relative}#L{method.lineno}", code
 
 
-def release_page(topic, project, manifest, summary):
+def walk_step(anchor, number, heading, details):
+    return f"""    <section class="case-block walkthrough-step" id="{anchor}">
+      <h2><span class="step-number">{number:02d}</span> {heading}</h2>
+      {details}
+    </section>"""
+
+
+def study_page(topic, project, summary):
     title = escape(project.title)
+    guide = WALKTHROUGHS[project.slug]
     math_title, equation, math_note = FORMULAS[project.formula]
-    figure = ""
-    findings = ""
+    impl, code = implementation(project, bool(summary.get("model")))
+    source = (f'<p class="key-note"><a href="{escape(project.source_url)}">{escape(project.source_label)}</a></p>'
+              if project.source_url else "")
+    overview = (f'<p>{escape(guide.load)}</p>\n'
+                f'      <dl class="case-data"><div><dt>{"Input" if project.browser else "Unit of observation"}</dt>'
+                f'<dd>{escape(guide.unit)}</dd></div><div><dt>{"Output" if project.browser else "Outcome or estimate"}</dt>'
+                f'<dd>{escape(guide.output)}</dd></div></dl>\n'
+                f'      {source}')
+    prepared = (f'<p>{escape(project.prepare)}</p>\n'
+                f'      <div class="worked-example"><h3>Worked example</h3><p>{escape(guide.example)}</p></div>')
+    if project.slug == "digit-recognition-under-shift":
+        prepared += """
+      <figure class="example-visual">
+        <img src="../../research/digit-recognition-under-shift_files/figure-html/fig-digit-recognition-under-shift-example-output-1.png"
+             alt="The same handwritten digit shown clean, shifted right one pixel, and with random pixel noise">
+        <figcaption>The same test digit in each of the three conditions.</figcaption>
+      </figure>"""
+    design_heading, model_heading, model_link = {
+        "model": ("Set up the evaluation", "Build the model", "Model"),
+        "analysis": ("Define the comparison", "Estimate the result", "Analysis"),
+        "demo": ("Choose a test input", "Calculate the output", "Calculation"),
+    }[guide.kind]
+    method = f'<p>{escape(guide.method)}</p>\n      {code}'
     if project.browser:
-        figure = (f'<figure class="demo-preview"><img src="../assets/thumbnails/{project.slug}.webp" '
-                  f'alt="Preview of {title}" width="720" height="416"></figure>')
         scripts = ""
-        evidence = ""
+        results_heading = "Read the output"
+        result = (f'<p>{escape(project.read)}</p>\n'
+                  f'      <figure class="demo-preview"><img src="../assets/thumbnails/{project.slug}.webp" '
+                  f'alt="Preview of {title}" width="720" height="416"></figure>')
     else:
         counts = "".join(f'<li>{escape(OUTCOME_NAMES.get(name, name.replace("_", " ").capitalize()))} <strong>{count:,}</strong></li>'
                          for name, count in summary["counts"].items())
-        findings = f'<p class="finding">{escape(summary["takeaway"])}</p>' + (f'<ul class="results-list">{counts}</ul>' if counts else "")
+        findings = f'<p class="finding">{escape(reader_label(summary["takeaway"]))}</p>'
+        if counts:
+            findings += f'<ul class="results-list">{counts}</ul>'
         scripts = '<script defer src="../../math/plots.js"></script>'
-        figure = plot_panel(summary["charts"], project.title, project.slug)
-        evidence = evidence_tables(summary["tables"], project.slug)
-    source_link = (f'<li><a href="{escape(project.source_url)}">{escape(project.source_label)}</a></li>'
-                   if project.source_url else "")
-    if project.browser:
-        impl = f"{REPO}/tree/main/mini-projects/{project.slug}" if project.companion else f"{REPO}/blob/main/math/plots.js"
-    else:
-        impl = f"{CODE}/portfolio_pipeline/{project.module}.py"
-    proof = (f'<details><summary>Verified {"browser assets" if project.browser else "data snapshot"}</summary>\n'
-             f'      {source_table(project, manifest)}</details>')
+        results_heading = "Evaluate and interpret the results"
+        result = (f'<p>{escape(project.assess)}</p>\n'
+                  f'      {findings}\n'
+                  f'      {plot_panel(summary["charts"], project.title, project.slug)}\n'
+                  f'      <p class="key-note">{escape(project.read)}</p>\n'
+                  f'      {evidence_tables(summary["tables"], project.slug)}')
+    steps = "\n".join((
+        walk_step("data", 1, "Load the input" if project.browser else "Load the data", overview),
+        walk_step("preparation", 2, "Prepare the inputs", prepared),
+        walk_step("design", 3, design_heading, f"<p>{escape(guide.design)}</p>"),
+        walk_step("model", 4, model_heading, method),
+        walk_step("evidence", 5, results_heading, result),
+    ))
+    supporting = []
+    if summary.get("model"):
+        supporting.append(f'<li><a href="{CODE}/portfolio_pipeline/evaluation.py">Shared fitting and evaluation code</a></li>')
+    if not project.browser:
+        supporting.append(f'<li><a href="../releases/{project.slug}/summary.json">Results data</a></li>')
     content = f"""  {navigation(topic)}
   <main class="case-main portfolio-frame" style="--topic-accent:{topic.color}">
     <header class="case-header">
@@ -337,44 +378,28 @@ def release_page(topic, project, manifest, summary):
       {primary_actions(project)}
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
-      <li><a href="#evidence">{"Preview" if project.browser else "Results"}</a></li>
+      <li><a href="#data">{"Input" if project.browser else "Data"}</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">{"Test input" if project.browser else "Study design"}</a></li>
+      <li><a href="#model">{model_link}</a></li>
+      <li><a href="#evidence">{"Output" if project.browser else "Results"}</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-{stages(project, summary)}
-      </ol>
-    </section>
-    <section class="case-block" id="evidence">
-      <h2>{"Preview" if project.browser else "Results"}</h2>
-      {findings}
-      {figure}
-      <p class="key-note">{escape(project.read)}</p>
-      {evidence}
-    </section>
+{steps}
     <section class="case-block" id="math">
       <h2>{escape(math_title)}</h2>
       <div class="formula" tabindex="0" role="region" aria-label="Equation">{math_html(equation, display="block")}</div>
       <p>{escape(math_note)}</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      {deployment(project, summary)}
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links">{source_link}
-        <li><a href="{impl}">Project implementation</a></li>
-        <li><a href="{REPO}/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/{project.slug}/manifest.json">Release manifest</a> <code>{manifest['run_id']}</code></li>
+      <h2>{"Demo source" if project.browser else "Code and results data"}</h2>
+      <ul class="asset-links">
+        <li><a href="{impl}">{"Demo implementation" if project.browser else "Analysis code"}</a></li>
+        {"".join(supporting)}
       </ul>
-      {proof}
     </section>
   </main>"""
-    return page(project.title, project.question, content, scripts=scripts, attributes=' data-study="published-release"')
+    return page(project.title, project.question, content, scripts=scripts, attributes=' data-study="case-study"')
 
 
 def rendered_thumbnail(topic, spec, target):
@@ -436,6 +461,8 @@ def publish_release(project, bundle, manifest):
 
 
 def build(runs, previews):
+    if set(WALKTHROUGHS) != {project.slug for project in PROJECTS}:
+        raise ValueError("The case-study descriptions and project catalog differ.")
     thumbnails = PUBLIC / "assets" / "thumbnails"
     thumbnails.mkdir(parents=True, exist_ok=True)
     for topic in TOPICS:
@@ -445,29 +472,36 @@ def build(runs, previews):
         if not (PUBLIC / "assets" / "covers" / f"{topic.key}.webp").is_file():
             raise ValueError(f"Missing cover for {topic.title}.")
         for project in entries:
-            manifests = list((runs / project.slug).glob("*/manifest.json"))
-            if not manifests:
-                raise ValueError(f"No bundle has been run for {project.slug}.")
-            bundle = max(manifests, key=lambda file: file.stat().st_mtime_ns).parent
-            manifest = verify_bundle(bundle)
-            summary = read_json(bundle / "summary.json")
+            if not (PUBLIC / "assets" / "project-photos" / f"{project.slug}.webp").is_file():
+                raise ValueError(f"Missing photo for {project.slug}.")
+            if runs:
+                manifests = list((runs / project.slug).glob("*/manifest.json"))
+                if not manifests:
+                    raise ValueError(f"No result bundle for {project.slug}.")
+                bundle = max(manifests, key=lambda file: file.stat().st_mtime_ns).parent
+                publish_release(project, bundle, verify_bundle(bundle))
+            published = PUBLIC / "releases" / project.slug
+            manifest = read_json(published / "manifest.json")
+            snapshot = (published / "summary.json").read_text(encoding="utf-8")
+            checksum = sha256(snapshot.encode("utf-8")).hexdigest()
+            if manifest["project"] != project.slug or checksum != manifest["files"]["summary.json"]["sha256"]:
+                raise ValueError(f"Results snapshot did not match its manifest for {project.slug}.")
+            summary = json.loads(snapshot)
             image = thumbnails / f"{project.slug}.webp"
-            if project.browser:
-                if previews:
-                    demo_thumbnail(previews / f"{project.slug}.png", image)
-                if not image.is_file():
-                    raise ValueError(f"No saved demo preview for {project.slug}.")
-            else:
+            if project.browser and previews:
+                demo_thumbnail(previews / f"{project.slug}.png", image)
+            if not project.browser and (runs or not image.is_file()):
                 rendered_thumbnail(topic, summary["charts"][0]["spec"], image)
-            publish_release(project, bundle, manifest)
-            write(PUBLIC / "pipelines" / f"{project.slug}.html", release_page(topic, project, manifest, summary))
+            if not image.is_file():
+                raise ValueError(f"No saved results preview for {project.slug}.")
+            write(PUBLIC / "pipelines" / f"{project.slug}.html", study_page(topic, project, summary))
         write(PUBLIC / topic.key / "index.html", topic_gallery(topic, entries))
     homepage()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("runs", type=Path)
+    parser.add_argument("runs", type=Path, nargs="?", help="Optional directory with refreshed analysis runs")
     parser.add_argument("--previews", type=Path)
     args = parser.parse_args()
     build(args.runs, args.previews)

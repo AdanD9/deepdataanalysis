@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../sports/">Sports</a></li></ol>
@@ -20,22 +20,78 @@
       <div class="case-actions"><a class="primary-action" href="../../research/batting-average-shrinkage.html">Read the original study</a><a href="../../math/batting-average-shrinkage.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>SABR Lahman Baseball Database</p></li>
-        <li><h3>Prepare</h3><p>Combine a player’s stints before calculating their season average. Pair adjacent seasons with at least 20 and 100 at-bats respectively.</p></li>
-        <li><h3>Evaluate</h3><p>Choose the prior strength using seasons through 2004, then measure actual next-season error for later pairs and break it down by at-bat volume.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read Lahman’s batting totals for earlier MLB seasons. Combine stints for players who changed teams. Each player-season has the sum of hits and at-bats across its eligible stints.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One hitter and two consecutive seasons</dd></div><div><dt>Outcome or estimate</dt><dd>Next-season hits per at-bat</dd></div></dl>
+      <p class="key-note"><a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Combine a player’s stints before calculating their season average. Pair adjacent seasons with at least 20 and 100 at-bats respectively.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>Six hits in 20 at-bats and 60 hits in 200 at-bats both equal .300. Shrinkage puts more weight on the league average for the hitter with only 20 at-bats.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Use earlier pairs to choose the prior strength and then compare predictions on pairs beginning in 2005 or later. The current season supplies features. The following season supplies the outcome.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>The baseline carries forward the first season’s batting average. The shrinkage estimate adds a fixed number of prior at-bats at the earlier league hit rate, then recomputes the average. Test error by playing-time group shows where borrowing that information was most helpful.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def batting():
+    columns = [&quot;playerID&quot;, &quot;yearID&quot;, &quot;lgID&quot;, &quot;AB&quot;, &quot;H&quot;]
+    raw = pd.read_csv(dataset(&quot;lahman-batting.csv&quot;), usecols=columns)
+    majors = raw.loc[raw[&quot;lgID&quot;].isin([&quot;AL&quot;, &quot;NL&quot;]) &amp; raw[&quot;yearID&quot;].between(1990, 2020)]
+    seasons = majors.groupby([&quot;playerID&quot;, &quot;yearID&quot;], as_index=False)[[&quot;AB&quot;, &quot;H&quot;]].sum()
+    later = seasons.rename(columns={&quot;AB&quot;: &quot;Next AB&quot;, &quot;H&quot;: &quot;Next H&quot;}).assign(yearID=lambda frame: frame.yearID - 1)
+    pairs = seasons.merge(later, on=[&quot;playerID&quot;, &quot;yearID&quot;], validate=&quot;one_to_one&quot;)
+    pairs = pairs.loc[pairs[&quot;AB&quot;].ge(20) &amp; pairs[&quot;Next AB&quot;].ge(100)].copy()
+    pairs[&quot;Next rate&quot;] = pairs[&quot;Next H&quot;] / pairs[&quot;Next AB&quot;]
+    historic = seasons.loc[seasons[&quot;yearID&quot;].le(2004)]
+    prior = historic[&quot;H&quot;].sum() / historic[&quot;AB&quot;].sum()
+    grid = [0, 25, 75, 150, 300, 600, 1200, 2400]
+
+    def error(frame, strength):
+        predicted = (frame[&quot;H&quot;] + strength * prior) / (frame[&quot;AB&quot;] + strength)
+        return 1000 * np.abs(predicted - frame[&quot;Next rate&quot;]).mean()
+
+    tuning, testing = pairs.loc[pairs[&quot;yearID&quot;].le(2003)], pairs.loc[pairs[&quot;yearID&quot;].between(2005, 2019)]
+    tuned = [error(tuning, value) for value in grid]
+    selected = grid[int(np.argmin(tuned))]
+    observed = [error(testing, value) for value in grid]
+    bins = {&quot;20–100 AB&quot;: testing[&quot;AB&quot;].le(100), &quot;101–299 AB&quot;: testing[&quot;AB&quot;].between(101, 299),
+            &quot;300+ AB&quot;: testing[&quot;AB&quot;].ge(300)}
+    rows = [(&quot;All hitters&quot;, len(testing), error(testing, 0), error(testing, selected))]
+    for label, mask in bins.items():
+        part = testing.loc[mask]
+        rows.append((label, len(part), error(part, 0), error(part, selected)))
+    groups = pd.DataFrame(rows, columns=[&quot;First-season volume&quot;, &quot;Pairs&quot;, &quot;Raw MAE (points)&quot;, &quot;Shrunk MAE (points)&quot;])
+    fit = pd.DataFrame({&quot;Prior at-bats&quot;: grid, &quot;Tuning MAE&quot;: tuned, &quot;Test MAE&quot;: observed})
+    takeaway = (f&quot;Tuning selected {selected} prior at-bats. Across {len(testing):,} test-season pairs, &quot;
+                f&quot;MAE moved from {rows[0][2]:.1f} to {rows[0][3]:.1f} batting-average points.&quot;)
+    plots = {
+        &quot;groups&quot;: chart(groups[&quot;First-season volume&quot;], &quot;At-bats in the first season&quot;, &quot;Next-season MAE (points)&quot;,
+            [(&quot;Raw average&quot;, groups[&quot;Raw MAE (points)&quot;]), (&quot;Shrunk average&quot;, groups[&quot;Shrunk MAE (points)&quot;])],
+            summary=takeaway),
+        &quot;tuning&quot;: chart([str(value) for value in grid], &quot;Prior at-bats&quot;, &quot;MAE (points)&quot;,
+            [(&quot;Tuning years&quot;, tuned), (&quot;Test years&quot;, observed)], kind=&quot;line&quot;,
+            summary=f&quot;The selected value, {selected}, minimizes tuning error before the test years are examined.&quot;),
+    }
+    return {&quot;tables&quot;: [(&quot;Performance by sample size&quot;, groups), (&quot;Choice of prior strength&quot;, fit)],
+            &quot;plots&quot;: plots, &quot;takeaway&quot;: takeaway}</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Choose the prior strength using seasons through 2004, then measure actual next-season error for later pairs and break it down by at-bat volume.</p>
       <p class="finding">Tuning selected 600 prior at-bats. Across 5,511 test-season pairs, MAE moved from 32.2 to 26.1 batting-average points.</p>
       <div class="plot-panel" hidden>
         <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Error by first-season volume</option><option value="1">Error by prior strength</option></select></label></div>
@@ -83,30 +139,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>p</mi><mo stretchy="false">&#x0007E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>H</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><mrow><mi>A</mi><mi>B</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tilde p=\frac{H+\lambda p_0}{AB+\lambda}</annotation></semantics></math></div>
       <p>The historical prior gets less weight as a hitter’s observed at-bats accumulate.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run batting-average-shrinkage --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/batting-average-shrinkage/release.zip" download>Download release bundle</a><a href="../releases/batting-average-shrinkage/summary.json">Evidence JSON</a><a href="../releases/batting-average-shrinkage/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/batting-average-shrinkage/manifest.json">Release manifest</a> <code>a368131a41de92e6</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/observational_labs.py#L17">Analysis code</a></li>
+        <li><a href="../releases/batting-average-shrinkage/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Batting.csv">lahman-batting.csv</a></td><td>8,659,566 bytes</td><td><code>a4083e2d4bacf411…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

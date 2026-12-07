@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../transportation/">Transportation</a></li></ol>
@@ -20,22 +20,91 @@
       <div class="case-actions"><a class="primary-action" href="../../research/bike-demand-intervals.html">Read the original study</a><a href="../../math/bike-demand-intervals.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>UCI Seoul Bike Sharing Demand</p></li>
-        <li><h3>Prepare</h3><p>Filter to operating hours, preserve time order, and build calendar and recorded-weather features.</p></li>
-        <li><h3>Evaluate</h3><p>Fit on the earliest hours, calibrate on a middle time window, and measure coverage, width, and missed sides on later hours.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Read the Seoul Bike Sharing Demand CSV, parse the date and hour, and retain hours when rentals were operating. Calendar fields and contemporaneous weather measurements accompany each observed rental count.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One operating hour in the Seoul bike-share system</dd></div><div><dt>Outcome or estimate</dt><dd>Hourly rentals and a 90% prediction band</dd></div></dl>
+      <p class="key-note"><a href="https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand">UCI Seoul Bike Sharing Demand</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Filter to operating hours, preserve time order, and build calendar and recorded-weather features.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>If the estimated interval is 180–260 rentals and 272 were recorded, the miss is above the upper bound. The study tracks high and low misses separately.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Fit on hours before July, calibrate on July and August, and evaluate from September onward. The middle window sets the band correction while the later window measures performance after the seasonal change.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Use the historical weekday-and-hour median as a baseline. Boosted trees estimate the median and the 5th and 95th percentiles. Compare those raw bounds with a fixed-width band and with a band widened using calibration errors.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def analyze():
+    data = load()
+    train = data[data[&quot;date&quot;] &lt; &quot;2018-07-01&quot;]
+    calibrate = data[data[&quot;date&quot;].between(&quot;2018-07-01&quot;, &quot;2018-08-31&quot;)]
+    test = data[data[&quot;date&quot;] &gt;= &quot;2018-09-01&quot;].copy()
+    keys = [&quot;weekday&quot;, &quot;hour&quot;]
+    climatology = train.groupby(keys)[&quot;rentals&quot;].median().rename(&quot;baseline&quot;)
+    naive = test.join(climatology, on=keys)[&quot;baseline&quot;].fillna(train[&quot;rentals&quot;].median())
+    models = {}
+    with threadpool_limits(limits=2):
+        for name, spec in ((&quot;point&quot;, {&quot;loss&quot;: &quot;absolute_error&quot;}), (&quot;low&quot;, {&quot;loss&quot;: &quot;quantile&quot;, &quot;quantile&quot;: 0.05}),
+                           (&quot;high&quot;, {&quot;loss&quot;: &quot;quantile&quot;, &quot;quantile&quot;: 0.95})):
+            model = HistGradientBoostingRegressor(
+                max_iter=220, max_leaf_nodes=21, learning_rate=0.075,
+                min_samples_leaf=24, l2_regularization=2, early_stopping=False,
+                random_state=42, **spec,
+            )
+            models[name] = model.fit(train[FEATURES], train[&quot;rentals&quot;])
+
+    def bounds(part):
+        predictions = [models[name].predict(part[FEATURES]) for name in (&quot;low&quot;, &quot;high&quot;)]
+        return np.sort(np.maximum(predictions, 0), axis=0)
+
+    with threadpool_limits(limits=2):
+        point = models[&quot;point&quot;].predict(test[FEATURES])
+        cal_low, cal_high = bounds(calibrate)
+        low, high = bounds(test)
+    outcome = test[&quot;rentals&quot;].to_numpy()
+    cal_y = calibrate[&quot;rentals&quot;].to_numpy()
+    cqr = finite_correction(np.maximum(cal_low - cal_y, cal_y - cal_high))
+    radius = finite_correction(np.abs(cal_y - models[&quot;point&quot;].predict(calibrate[FEATURES])))
+    intervals = {
+        &quot;Raw quantiles&quot;: (low, high),
+        &quot;Fixed-width split&quot;: (np.maximum(0, point - radius), point + radius),
+        &quot;Calibrated quantiles&quot;: (np.maximum(0, low - cqr), high + cqr),
+    }
+    errors = pd.DataFrame([
+        {&quot;Model&quot;: label, &quot;MAE&quot;: mean_absolute_error(outcome, estimate),
+         &quot;RMSE&quot;: root_mean_squared_error(outcome, estimate)}
+        for label, estimate in [(&quot;Weekday/hour median&quot;, naive), (&quot;Boosted median&quot;, point)]
+    ])
+    diagnostics = []
+    masks = {&quot;All hours&quot;: np.ones(len(test), dtype=bool), &quot;Dry&quot;: ~test[&quot;wet&quot;], &quot;Precipitation&quot;: test[&quot;wet&quot;],
+             &quot;Weekday rush&quot;: test[&quot;rush&quot;], &quot;Other hours&quot;: ~test[&quot;rush&quot;]}
+    for group, mask in masks.items():
+        for label, (lo, hi) in intervals.items():
+            coverage, width, score = interval_summary(outcome[mask], lo[mask], hi[mask])
+            diagnostics.append({&quot;Subset&quot;: group, &quot;Hours&quot;: int(mask.sum()), &quot;Interval&quot;: label,
+                                &quot;Coverage (%)&quot;: coverage * 100, &quot;Width&quot;: width, &quot;Interval score&quot;: score})
+    splits = pd.DataFrame([
+        {&quot;Split&quot;: label, &quot;Start&quot;: part[&quot;date&quot;].min().date(), &quot;End&quot;: part[&quot;date&quot;].max().date(), &quot;Operating hours&quot;: len(part)}
+        for label, part in [(&quot;Fit&quot;, train), (&quot;Calibrate&quot;, calibrate), (&quot;Evaluate&quot;, test)]
+    ])
+    return splits, errors, pd.DataFrame(diagnostics), test, point, intervals</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Fit on the earliest hours, calibrate on a middle time window, and measure coverage, width, and missed sides on later hours.</p>
       <p class="finding">The fixed-width band covered 69.4% of rush-hour evaluation counts against a 90% nominal target.</p><ul class="results-list"><li>Evaluation hours <strong>1,937</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -111,30 +180,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>C</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>L</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>U</mi><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><annotation encoding="application/x-tex">\widehat C=\frac{1}{n}\sum_i\mathbf{1}\{L_i\le y_i\le U_i\}</annotation></semantics></math></div>
       <p>A band counts as a hit when the recorded demand lies between its endpoints.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run bike-demand-intervals --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/bike-demand-intervals/release.zip" download>Download release bundle</a><a href="../releases/bike-demand-intervals/summary.json">Evidence JSON</a><a href="../releases/bike-demand-intervals/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand">UCI Seoul Bike Sharing Demand</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/bike-demand-intervals/manifest.json">Release manifest</a> <code>b8c735e21995ebfa</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/bikes.py#L49">Analysis code</a></li>
+        <li><a href="../releases/bike-demand-intervals/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip">seoul-bike.zip</a></td><td>604,298 bytes</td><td><code>139e9908f0a3544b…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

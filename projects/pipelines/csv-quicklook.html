@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
 
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../computing/">Computing &amp; Data Tools</a></li></ol>
@@ -20,63 +20,49 @@
       <div class="case-actions"><a class="primary-action" href="../../mini-projects/csv-quicklook/index.html">Open interactive demo</a><a href="../../math/csv-quicklook.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
-      <li><a href="#evidence">Preview</a></li>
+      <li><a href="#data">Input</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Test input</a></li>
+      <li><a href="#model">Calculation</a></li>
+      <li><a href="#evidence">Output</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>Built-in example and visitor inputs</p></li>
-        <li><h3>Prepare</h3><p>Read a comma-separated file of at most 2 MB, using the first record for headers and handling quoted fields and row boundaries.</p></li>
-        <li><h3>Evaluate</h3><p>Profile filled and blank cells by column; distinguish numeric from text values and keep filtering and sorting in browser memory.</p></li>
-        <li><h3>Release</h3><p>Build a browser ZIP with its own start page, dependency files, and verified archive listing.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the input</h2>
+      <p>Start with the transit example or load a CSV up to 2 MB in the browser. The first record supplies the column names. The parser preserves quoted commas and reads shorter records as having blank trailing cells.</p>
+      <dl class="case-data"><div><dt>Input</dt><dd>One record in a loaded CSV file</dd></div><div><dt>Output</dt><dd>Column summaries and a filterable preview table</dd></div></dl>
+
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Preview</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Read a comma-separated file of at most 2 MB, using the first record for headers and handling quoted fields and row boundaries.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>For a column with numeric values 10, 20, and a blank, two of three cells are filled and the median is 15.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Choose a test input</h2>
+      <p>Load the sample, choose a numeric column, and inspect the filled-cell meter and median. Switch to a category column to see its number of distinct nonblank labels.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Calculate the output</h2>
+      <p>Count nonblank values and test whether every one is finite and numeric. For numeric columns, sort the values to obtain the range and median. For text columns, count distinct labels. Sort and search the displayed records in browser memory.</p>
 
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Read the output</h2>
+      <p>A high fill rate addresses completeness, while a column’s range and median can reveal values that deserve a closer look.</p>
       <figure class="demo-preview"><img src="../assets/thumbnails/csv-quicklook.webp" alt="Preview of CSV Quicklook" width="720" height="416"></figure>
-      <p class="key-note">A high fill rate addresses completeness, while a column’s range and median can reveal values that deserve a closer look.</p>
-
     </section>
     <section class="case-block" id="math">
       <h2>Observed proportion</h2>
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mtext>count&#x000A0;meeting&#x000A0;the&#x000A0;condition</mtext></mrow><mrow><mtext>eligible&#x000A0;observations</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat p=\frac{\text{count meeting the condition}}{\text{eligible observations}}</annotation></semantics></math></div>
       <p>The denominator defines the comparison. The report displays it alongside the measured proportion.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run csv-quicklook --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Extract the browser package into a web root. Its start page links to the demo. You can test the extracted files locally before publishing.</p>
-      <pre tabindex="0" role="region" aria-label="Static web deployment commands"><code>python -m zipfile -e browser.zip ./site
-python -m http.server 8000 --directory ./site</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/csv-quicklook/browser.zip" download>Download browser package</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
+      <h2>Demo source</h2>
       <ul class="asset-links">
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/mini-projects/csv-quicklook">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/csv-quicklook/manifest.json">Release manifest</a> <code>adad9655f7f999c8</code></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/mini-projects/csv-quicklook">Demo implementation</a></li>
+
       </ul>
-      <details><summary>Verified browser assets</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td>mini-projects/csv-quicklook/index.html</td><td>Web asset</td><td><code>9f45d1355f3ad66f…</code></td></tr>
-          <tr><td>math/math.css</td><td>Web asset</td><td><code>b27f91ef9937bd7c…</code></td></tr>
-          <tr><td>math/plots.js</td><td>Web asset</td><td><code>522b233cc0e3c5f3…</code></td></tr>
-          <tr><td>mini-projects/csv-quicklook/csv-data.js</td><td>Web asset</td><td><code>fd0b9462c88b5379…</code></td></tr>
-          <tr><td>mini-projects/csv-quicklook/csv.js</td><td>Web asset</td><td><code>d5a9c34a106dec70…</code></td></tr>
-          <tr><td>math/csv-quicklook.html</td><td>Web asset</td><td><code>9c3e6bf972a285b3…</code></td></tr>
-          <tr><td>mini-projects/assets/site.css</td><td>Web asset</td><td><code>9cf07ffaaba38cac…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>

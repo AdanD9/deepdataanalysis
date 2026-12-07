@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../assets/gallery.css">
   <script defer src="../../math/plots.js"></script>
 </head>
-<body class="gallery-page" data-study="published-release">
+<body class="gallery-page" data-study="case-study">
   <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
     <a class="portfolio-name" href="../../index.html">Adan D9</a>
     <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../finance/">Finance</a></li></ol>
@@ -20,22 +20,78 @@
       <div class="case-actions"><a class="primary-action" href="../../research/bank-marketing-drift.html">Read the original study</a><a href="../../math/bank-marketing-drift.html">Math &amp; interactive plots</a></div>
     </header>
     <nav class="section-nav" aria-label="On this page"><ul>
-      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#preparation">Preparation</a></li>
+      <li><a href="#design">Study design</a></li>
+      <li><a href="#model">Model</a></li>
       <li><a href="#evidence">Results</a></li>
       <li><a href="#math">Math</a></li>
-      <li><a href="#deployment">Run &amp; deploy</a></li>
     </ul></nav>
-    <section class="case-block" id="pipeline">
-      <h2>Pipeline</h2>
-      <ol class="pipeline-stages" role="list">
-        <li><h3>Input</h3><p>UCI Bank Marketing</p></li>
-        <li><h3>Prepare</h3><p>Keep customer contact order and build a pre-call feature set. Exclude call duration from the usable models.</p></li>
-        <li><h3>Evaluate</h3><p>Fit on the first 55%, correct the probability intercept on the next 20%, and compare rankings and calibration on the last 25%.</p></li>
-        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
-      </ol>
+    <section class="case-block walkthrough-step" id="data">
+      <h2><span class="step-number">01</span> Load the data</h2>
+      <p>Open the full Bank Marketing CSV from the UCI archive. Read the response column as a yes-or-no label and preserve the supplied contact order. Each row includes campaign history, recorded customer attributes, and the outcome.</p>
+      <dl class="case-data"><div><dt>Unit of observation</dt><dd>One customer contact</dd></div><div><dt>Outcome or estimate</dt><dd>Probability of opening a term deposit</dd></div></dl>
+      <p class="key-note"><a href="https://archive.ics.uci.edu/dataset/222/bank+marketing">UCI Bank Marketing</a></p>
     </section>
-    <section class="case-block" id="evidence">
-      <h2>Results</h2>
+    <section class="case-block walkthrough-step" id="preparation">
+      <h2><span class="step-number">02</span> Prepare the inputs</h2>
+      <p>Keep customer contact order and build a pre-call feature set. Exclude call duration from the usable models.</p>
+      <div class="worked-example"><h3>Worked example</h3><p>A customer with three recorded contacts in the campaign is scored using the two earlier contacts. The current contact supplies the outcome after the call.</p></div>
+    </section>
+    <section class="case-block walkthrough-step" id="design">
+      <h2><span class="step-number">03</span> Set up the evaluation</h2>
+      <p>Use the earliest 55% to fit, the next 20% to adjust probabilities, and the final 25% to test. The test set stands in for the next batch of calls, when the share of customers who subscribe may have changed.</p>
+    </section>
+    <section class="case-block walkthrough-step" id="model">
+      <h2><span class="step-number">04</span> Build the model</h2>
+      <p>Compare the training subscription rate, regularized logistic regression, and histogram gradient boosting. Fit the feature preprocessing on the training window. The intercept update shifts the boosting scores together in log-odds so their average matches the calibration window. Ranking stays the same.</p>
+      <details class="study-code"><summary>See the Python used in this step</summary>
+        <pre tabindex="0" role="region" aria-label="Analysis code"><code>def analyze():
+    data = load()
+    y = data.pop(&quot;y&quot;).eq(&quot;yes&quot;).to_numpy().astype(int)
+    early, middle = (int(fraction * len(data)) for fraction in (0.55, 0.75))
+    splits = [(&quot;Fit&quot;, slice(0, early)), (&quot;Calibrate&quot;, slice(early, middle)), (&quot;Evaluate&quot;, slice(middle, None))]
+    split_table = pd.DataFrame([
+        {&quot;Split&quot;: label, &quot;Records&quot;: len(y[part]), &quot;Yes (%)&quot;: 100 * y[part].mean()}
+        for label, part in splits
+    ])
+    pre = data.drop(columns=&quot;duration&quot;)
+    test_y = y[middle:]
+    predictions = {&quot;Training base rate&quot;: np.full(len(test_y), y[:early].mean())}
+
+    with threadpool_limits(limits=2):
+        comparisons = [
+            (&quot;Pre-call logistic&quot;, pre, LogisticRegression(max_iter=1000)),
+            (&quot;Pre-call boosting&quot;, pre, boosted()),
+            (&quot;Duration ablation (leakage)&quot;, data, boosted()),
+        ]
+        for name, features, algorithm in comparisons:
+            model = make_model(algorithm).fit(features.iloc[:early], y[:early])
+            predictions[name] = model.predict_proba(features.iloc[middle:])[:, 1]
+            if name == &quot;Pre-call boosting&quot;:
+                raw = model.predict_proba(features.iloc[early:middle])[:, 1]
+                calibration_logits = logit(raw).ravel()
+                calibration_y = y[early:middle]
+                offset = brentq(lambda delta: expit(calibration_logits + delta).mean() - calibration_y.mean(), -40, 40)
+                predictions[&quot;Pre-call intercept update&quot;] = expit(logit(predictions[name]).ravel() + offset)
+                audit = LogisticRegression(C=10).fit(logit(raw), calibration_y)
+                slope = audit.coef_[0, 0]
+
+    budget = int(np.ceil(0.20 * len(test_y)))
+    metrics = []
+    for name, score in predictions.items():
+        selected = np.argsort(-score, kind=&quot;stable&quot;)[:budget]
+        metrics.append({&quot;Model&quot;: name, &quot;Average precision&quot;: average_precision_score(test_y, score),
+                        &quot;ROC AUC&quot;: roc_auc_score(test_y, score), &quot;Brier&quot;: brier_score_loss(test_y, score),
+                        &quot;Log loss&quot;: log_loss(test_y, score),
+                        &quot;Top 20% precision (%)&quot;: 100 * (test_y[selected].mean() if np.ptp(score) else test_y.mean()),
+                        &quot;Average score (%)&quot;: 100 * score.mean()})
+    return split_table, pd.DataFrame(metrics), test_y, predictions, slope</code></pre>
+      </details>
+    </section>
+    <section class="case-block walkthrough-step" id="evidence">
+      <h2><span class="step-number">05</span> Evaluate and interpret the results</h2>
+      <p>Fit on the first 55%, correct the probability intercept on the next 20%, and compare rankings and calibration on the last 25%.</p>
       <p class="finding">On 10,297 later contacts, pre-call boosting had average precision 0.270 and Brier score 0.235.</p><ul class="results-list"><li>Test contacts <strong>10,297</strong></li></ul>
       <div class="plot-panel" hidden>
 
@@ -100,30 +156,12 @@
       <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Brier</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\operatorname{Brier}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2</annotation></semantics></math></div>
       <p>The binary label is zero or one. Confident predictions in the wrong direction incur larger errors.</p>
     </section>
-    <section class="case-block" id="deployment">
-      <h2>Run &amp; deploy</h2>
-      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
-      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run bank-marketing-drift --output ./runs
-python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
-      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
-      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
-      <div class="case-actions"><a class="primary-action" href="../releases/bank-marketing-drift/release.zip" download>Download release bundle</a><a href="../releases/bank-marketing-drift/summary.json">Evidence JSON</a><a href="../releases/bank-marketing-drift/results.csv" download>Results CSV</a></div>
-
-    </section>
     <section class="case-block" id="sources">
-      <h2>Sources &amp; release checks</h2>
-      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/222/bank+marketing">UCI Bank Marketing</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
-        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
-        <li><a href="../releases/bank-marketing-drift/manifest.json">Release manifest</a> <code>b4bba9572587c0b5</code></li>
+      <h2>Code and results data</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/bank.py#L52">Analysis code</a></li>
+        <li><a href="../releases/bank-marketing-drift/summary.json">Results data</a></li>
       </ul>
-      <details><summary>Verified data snapshot</summary>
-      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
-        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://archive.ics.uci.edu/static/public/222/bank+marketing.zip">bank.zip</a></td><td>1,023,843 bytes</td><td><code>e0bf5f5de5b846e2…</code></td></tr>
-        </tbody></table>
-      </div></details>
     </section>
   </main>
 </body>
