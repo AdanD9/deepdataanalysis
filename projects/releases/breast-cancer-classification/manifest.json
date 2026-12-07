@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 186,
+      "sha256": "41a0e757badaede6d8939eb868fa6c7dbf199529e44168750c56a2d167e06cdd"
+    },
+    "summary.json": {
+      "bytes": 22631,
+      "sha256": "fe0146374b420e4e6ce3e0088f48645af0b0d469ef2c8a24c60f47c2484fb092"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "sklearn:breast_cancer",
+      "rows": 569,
+      "sha256": "77fb37ca3b3c000936951af4cb80d2830e905b39791af5e6ec6769d97b15472f",
+      "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    }
+  ],
+  "kind": "batch",
+  "project": "breast-cancer-classification",
+  "run_id": "e1e8c9fb09af5261",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

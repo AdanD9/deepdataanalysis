@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 707,
+      "sha256": "13bc56e2967c4f9bc96ed89a71d25766487ee1e2b75a5cbb0c8d92b681cf3fe2"
+    },
+    "summary.json": {
+      "bytes": 3524,
+      "sha256": "e3c11d74af9dd0a3924cd489a5cb9b3c2f65e7cb1763fbcd6c1b787f32ac1286"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 8487,
+      "file": "barley-yields.json",
+      "sha256": "800faf5a0524e2145822a72af7821e153b80ad3433631f4bd30100b24c9fa2bc",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/barley.json"
+    }
+  ],
+  "kind": "batch",
+  "project": "barley-variety-trials",
+  "run_id": "989cca5cf0dc1577",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

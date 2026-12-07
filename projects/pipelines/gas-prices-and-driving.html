@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How did changes in gasoline prices and recorded driving move together from one year to the next?">
+  <title>Gas Prices and Changes in Driving | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../transportation/">Transportation</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#315987">
+    <header class="case-header">
+      <h1>Gas Prices and Changes in Driving</h1>
+      <p>How did changes in gasoline prices and recorded driving move together from one year to the next?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Vega driving and gas price historical series</p></li>
+        <li><h3>Prepare</h3><p>Sort the annual observations and difference each series once to compare changes on a common year.</p></li>
+        <li><h3>Evaluate</h3><p>Fit the first-difference association and resample consecutive five-year blocks to preserve nearby years’ relationships.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">The within-period change in gas price and change in miles had a correlation of -0.26.</p><ul class="results-list"><li>Annual changes <strong>54</strong></li></ul>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Annual mileage change</option><option value="1">Annual gas price change</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="Gas Prices and Changes in Driving chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/gas-prices-and-driving.webp" alt="Annual mileage change" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"line","series":[{"name":"Mileage change","values":[31.0,60.0,139.0,30.0,42.0,108.0,133.0,151.0,169.0,138.0,151.0,211.0,169.0,169.0,241.0,356.0,181.0,-211.0,168.0,278.0,241.0,253.0,-139.0,-72.0,60.0,103.0,108.0,187.0,193.0,235.0,212.0,319.0,308.0,132.0,6.0,127.0,193.0,54.0,241.0,42.0,224.0,174.0,97.0,30.0,-18.0,115.0,54.0,126.0,73.0,-30.0,-12.0,-145.0,-223.0,-61.0]}],"summary":"The within-period change in gas price and change in miles had a correlation of -0.26.","unit":"","x":[1957,1958,1959,1960,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010],"xLabel":"Year","yLabel":"Change in recorded miles"},{"bounds":null,"kind":"line","series":[{"name":"Gas price change","values":[0.02,-0.14,0.05,-0.04,-0.02,-0.03,-0.1,-0.01,0.03,0.0,0.0,-0.01,-0.06,-0.06,-0.08,-0.06,0.03,0.44,-0.03,0.01,0.04,-0.13,0.45,0.62,0.0,-0.38,-0.26,-0.18,-0.12,-0.6,0.0,-0.08,0.07,0.13,-0.1,-0.09,-0.09,-0.01,0.01,0.07,-0.02,-0.26,0.11,0.39,-0.12,-0.13,0.22,0.28,0.39,0.26,0.16,0.36,-0.93,0.23]}],"summary":"","unit":"","x":[1957,1958,1959,1960,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010],"xLabel":"Year","yLabel":"Change in gas-price series"}]</script>
+      <p class="key-note">Read the direction and size of the association alongside its interval. The paired changes do not isolate a price intervention.</p>
+      <details open><summary>First-difference regression and block bootstrap</summary>
+<div class="evidence-table" role="region" aria-label="First-difference regression and block bootstrap" tabindex="0">
+        <table><thead><tr><th scope="col">Pairs</th><th scope="col">Slope</th><th scope="col">Intercept</th><th scope="col">95% low</th><th scope="col">95% high</th></tr></thead>
+        <tbody>
+          <tr><td>54</td><td>-134.905</td><td>110.223</td><td>-454.827</td><td>-25.59</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Year-over-year changes</summary>
+<div class="evidence-table" role="region" aria-label="Year-over-year changes" tabindex="0">
+        <table><thead><tr><th scope="col">year</th><th scope="col">gas</th><th scope="col">miles</th><th scope="col">gas_change</th><th scope="col">mileage_change</th></tr></thead>
+        <tbody>
+          <tr><td>1,957</td><td>2.4</td><td>3,706</td><td>0.02</td><td>31</td></tr>
+          <tr><td>1,958</td><td>2.26</td><td>3,766</td><td>-0.14</td><td>60</td></tr>
+          <tr><td>1,959</td><td>2.31</td><td>3,905</td><td>0.05</td><td>139</td></tr>
+          <tr><td>1,960</td><td>2.27</td><td>3,935</td><td>-0.04</td><td>30</td></tr>
+          <tr><td>1,961</td><td>2.25</td><td>3,977</td><td>-0.02</td><td>42</td></tr>
+          <tr><td>1,962</td><td>2.22</td><td>4,085</td><td>-0.03</td><td>108</td></tr>
+          <tr><td>1,963</td><td>2.12</td><td>4,218</td><td>-0.1</td><td>133</td></tr>
+          <tr><td>1,964</td><td>2.11</td><td>4,369</td><td>-0.01</td><td>151</td></tr>
+          <tr><td>1,965</td><td>2.14</td><td>4,538</td><td>0.03</td><td>169</td></tr>
+          <tr><td>1,966</td><td>2.14</td><td>4,676</td><td>0</td><td>138</td></tr>
+          <tr><td>1,967</td><td>2.14</td><td>4,827</td><td>0</td><td>151</td></tr>
+          <tr><td>1,968</td><td>2.13</td><td>5,038</td><td>-0.01</td><td>211</td></tr>
+          <tr><td>1,969</td><td>2.07</td><td>5,207</td><td>-0.06</td><td>169</td></tr>
+          <tr><td>1,970</td><td>2.01</td><td>5,376</td><td>-0.06</td><td>169</td></tr>
+          <tr><td>1,971</td><td>1.93</td><td>5,617</td><td>-0.08</td><td>241</td></tr>
+        </tbody></table>
+      </div><p class="key-note"><a href="../releases/gas-prices-and-driving/summary.json">Download all 54 rows as JSON</a></p>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Least-squares coefficient estimate</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>min</mo><mrow><mi>&#x003B2;</mi></mrow></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><mi>&#x003B2;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\hat\beta=\arg\min_{\beta}\sum_i(y_i-x_i^\top\beta)^2</annotation></semantics></math></div>
+      <p>Coefficients describe how fitted outcomes vary with the inputs included in the specific comparison.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run gas-prices-and-driving --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/gas-prices-and-driving/release.zip" download>Download release bundle</a><a href="../releases/gas-prices-and-driving/summary.json">Evidence JSON</a><a href="../releases/gas-prices-and-driving/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/driving/">Vega driving and gas price historical series</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/gas-prices-and-driving/manifest.json">Release manifest</a> <code>883a31f9348cca6d</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/driving.json">driving-and-gas.json</a></td><td>3,461 bytes</td><td><code>25a7e2d987372c77…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

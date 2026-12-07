@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 178,
+      "sha256": "da84ea026b652e90c98cf64f6074f446a8d0a97de5bceb9cb7de4080b00ab231"
+    },
+    "summary.json": {
+      "bytes": 5752,
+      "sha256": "14f4a2fb5a2fbb34bc2474457c2a7a25423d4533a8cc3e381983f3885c136cec"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 33974,
+      "file": "mauna-loa.csv",
+      "sha256": "16695fa2786e53414e5a6b54767a3fdf5de99cfbc68617f69d1362d92776a92f",
+      "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/6aa79f6eea597b547b5aa57cb642aaf188186a05/statsmodels/datasets/co2/co2.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "mauna-loa-seasonal-co2",
+  "run_id": "0f47b8aaaad3e80e",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

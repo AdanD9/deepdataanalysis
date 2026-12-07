@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 362,
+      "sha256": "ac0d456b4f5c161251a052860b7c9bba557c70f5af751074333882275c928eea"
+    },
+    "summary.json": {
+      "bytes": 6957,
+      "sha256": "459070139faf560723b76408c1a09761ec6e0e5ea08eabce0f118a2d03935d96"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 76321,
+      "file": "energy-efficiency.zip",
+      "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351",
+      "url": "https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "building-energy-demand",
+  "run_id": "479d48629f2ded15",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

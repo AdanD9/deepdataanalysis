@@ -1,0 +1,67 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Primary enforcement coefficient",
+            "values": [
+              -0.45853,
+              -0.68993,
+              -0.13996
+            ]
+          }
+        ],
+        "summary": "The primary-enforcement coefficient moved from -0.46 pooled to -0.14 with state and year effects.",
+        "unit": "",
+        "x": [
+          "Pooled",
+          "State effects",
+          "State + year effects"
+        ],
+        "xLabel": "Specification",
+        "yLabel": "Difference per 100 million miles"
+      },
+      "title": "Fatality-rate estimates with state-clustered intervals"
+    }
+  ],
+  "counts": {
+    "state_panels": 51,
+    "state_years": 765
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Specification",
+        "Estimate",
+        "95% lower",
+        "95% upper"
+      ],
+      "rows": [
+        {
+          "95% lower": -0.770103054,
+          "95% upper": -0.146950457,
+          "Estimate": -0.4585267555,
+          "Specification": "Pooled"
+        },
+        {
+          "95% lower": -0.9066100097,
+          "95% upper": -0.4732404627,
+          "Estimate": -0.6899252362,
+          "Specification": "State effects"
+        },
+        {
+          "95% lower": -0.3677385282,
+          "95% upper": 0.0878173074,
+          "Estimate": -0.1399606104,
+          "Specification": "State + year effects"
+        }
+      ],
+      "title": "Fatality-rate estimates with state-clustered intervals"
+    }
+  ],
+  "takeaway": "The primary-enforcement coefficient moved from -0.46 pooled to -0.14 with state and year effects."
+}

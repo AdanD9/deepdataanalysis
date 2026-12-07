@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 578,
+      "sha256": "b828fa003b081b3863ae06696b458b03c24bc5d5e452312f20a280c0ce41656d"
+    },
+    "summary.json": {
+      "bytes": 8388,
+      "sha256": "28aeef7cf5cbccd285501dd5f0ebbda6818bed22e41ba8e76126ab6557410fbf"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "sklearn:digits",
+      "rows": 1797,
+      "sha256": "0bc3dfcb24db67a89467f365402715b8c5514b61c75e5cac649b1d08c37f5dce",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html"
+    }
+  ],
+  "kind": "batch",
+  "project": "digit-recognition-under-shift",
+  "run_id": "6acc1a4a8def3e3f",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

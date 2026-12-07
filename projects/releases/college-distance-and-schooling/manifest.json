@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1948,
+      "sha256": "e15c531e4f50c7e48c411c0e79510e92e6266544051c81bfe2eb722705dc36ab"
+    },
+    "model.json": {
+      "bytes": 684,
+      "sha256": "7e40a1dc353fb84555ed78953711c207631d84e019af4a3e2d475c3580f1933d"
+    },
+    "results.csv": {
+      "bytes": 246,
+      "sha256": "e5f51e088866634b9b0b1f0a0627715e270640612d19b5763a5772771a8bb825"
+    },
+    "sample-input.csv": {
+      "bytes": 169,
+      "sha256": "1363f79f92cfc75847b96e59e32138d488ebb4cae66d7d6dcb4be89217350677"
+    },
+    "summary.json": {
+      "bytes": 5219,
+      "sha256": "c54f7f840ff46a931f31c8eba6b5bab2a7777ac765bbbd5a2eefb6b163ec7c9f"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 589996,
+      "file": "college-access.csv",
+      "sha256": "7e41d11d682572b34de068b474c4d3b4e4c1778d5cce49ba73768cb10008abc7",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CollegeDistance.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "college-distance-and-schooling",
+  "run_id": "2ed1742569554958",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

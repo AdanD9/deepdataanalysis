@@ -1,0 +1,171 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Estimate",
+            "values": [
+              1794.3424,
+              -635.02621,
+              1496.13734,
+              1100.48334
+            ]
+          }
+        ],
+        "summary": "The randomized comparison was 1,794 dollars, and the unadjusted survey comparison was -635 dollars.",
+        "unit": "",
+        "x": [
+          "Randomized benchmark",
+          "CPS3 unadjusted",
+          "CPS3 outcome regression",
+          "CPS3 augmented weighting"
+        ],
+        "xLabel": "Comparison",
+        "yLabel": "Earnings contrast (dollars)"
+      },
+      "title": "Earnings contrasts"
+    }
+  ],
+  "counts": {
+    "randomized_controls": 260,
+    "survey_controls": 429,
+    "treated": 185
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Estimator",
+        "Contrast ($)",
+        "95% low ($)",
+        "95% high ($)"
+      ],
+      "rows": [
+        {
+          "95% high ($)": 3108.8457519535,
+          "95% low ($)": 479.8390565871,
+          "Contrast ($)": 1794.3424042703,
+          "Estimator": "Randomized benchmark"
+        },
+        {
+          "95% high ($)": 691.8582937705,
+          "95% low ($)": -1961.9107178453,
+          "Contrast ($)": -635.0262120374,
+          "Estimator": "CPS3 unadjusted"
+        },
+        {
+          "95% high ($)": null,
+          "95% low ($)": null,
+          "Contrast ($)": 1496.1373397455,
+          "Estimator": "CPS3 outcome regression"
+        },
+        {
+          "95% high ($)": 2812.5465828418,
+          "95% low ($)": -611.5799073522,
+          "Contrast ($)": 1100.4833377448,
+          "Estimator": "CPS3 augmented weighting"
+        }
+      ],
+      "title": "Earnings contrasts"
+    },
+    {
+      "columns": [
+        "Propensity cap",
+        "Adjusted contrast ($)",
+        "Controls affected",
+        "Effective control n",
+        "Weight on top 10 (%)",
+        "Largest absolute SMD"
+      ],
+      "rows": [
+        {
+          "Adjusted contrast ($)": 1302.4298887803,
+          "Controls affected": 50,
+          "Effective control n": 145.4997338783,
+          "Largest absolute SMD": 0.3371989576,
+          "Propensity cap": 0.5,
+          "Weight on top 10 (%)": 9.6333759183
+        },
+        {
+          "Adjusted contrast ($)": 1192.0733965014,
+          "Controls affected": 34,
+          "Effective control n": 111.9521435162,
+          "Largest absolute SMD": 0.1516209404,
+          "Propensity cap": 0.65,
+          "Weight on top 10 (%)": 13.4364025867
+        },
+        {
+          "Adjusted contrast ($)": 1033.0418479473,
+          "Controls affected": 12,
+          "Effective control n": 78.1116630271,
+          "Largest absolute SMD": 0.0995615386,
+          "Propensity cap": 0.8,
+          "Weight on top 10 (%)": 20.762854016
+        },
+        {
+          "Adjusted contrast ($)": 1100.4833377448,
+          "Controls affected": 0,
+          "Effective control n": 69.93841592,
+          "Largest absolute SMD": 0.1052529934,
+          "Propensity cap": 0.99,
+          "Weight on top 10 (%)": 25.962936355
+        }
+      ],
+      "title": "Weight cap sensitivity"
+    },
+    {
+      "columns": [
+        "Covariate",
+        "Unweighted SMD",
+        "Weighted SMD"
+      ],
+      "rows": [
+        {
+          "Covariate": "Age",
+          "Unweighted SMD": -0.2419036229,
+          "Weighted SMD": 0.1052529934
+        },
+        {
+          "Covariate": "Education",
+          "Unweighted SMD": 0.0447550851,
+          "Weighted SMD": -0.0443508847
+        },
+        {
+          "Covariate": "Black",
+          "Unweighted SMD": 1.6677188107,
+          "Weighted SMD": -0.0336112936
+        },
+        {
+          "Covariate": "Hispanic",
+          "Unweighted SMD": -0.2769395965,
+          "Weighted SMD": 0.020843613
+        },
+        {
+          "Covariate": "Married",
+          "Unweighted SMD": -0.7194919625,
+          "Weighted SMD": 0.0764427198
+        },
+        {
+          "Covariate": "No degree",
+          "Unweighted SMD": 0.2350482047,
+          "Weighted SMD": 0.0378764711
+        },
+        {
+          "Covariate": "1974 earnings",
+          "Unweighted SMD": -0.595751591,
+          "Weighted SMD": 0.036680032
+        },
+        {
+          "Covariate": "1975 earnings",
+          "Unweighted SMD": -0.2870021087,
+          "Weighted SMD": 0.1025945992
+        }
+      ],
+      "title": "Covariate balance"
+    }
+  ],
+  "takeaway": "The randomized comparison was 1,794 dollars, and the unadjusted survey comparison was -635 dollars."
+}

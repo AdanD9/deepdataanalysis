@@ -1,0 +1,14 @@
+{
+  "asset_count": 8,
+  "entry": "mini-projects/outlier-explorer/index.html",
+  "files": [
+    "index.html",
+    "math/math.css",
+    "math/outlier-explorer.html",
+    "math/plots.js",
+    "mini-projects/assets/site.css",
+    "mini-projects/outlier-explorer/index.html",
+    "mini-projects/outlier-explorer/outlier-math.js",
+    "mini-projects/outlier-explorer/outliers.js"
+  ]
+}

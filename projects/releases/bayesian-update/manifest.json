@@ -1,0 +1,35 @@
+{
+  "files": {
+    "browser.zip": {
+      "bytes": 15400,
+      "sha256": "5cb75dccf891e905ebb659927170a20a27f137c52f46587b094010ae74ebdb83"
+    },
+    "summary.json": {
+      "bytes": 193,
+      "sha256": "89980ce3d3f307d2744fdb0469f4a70d86d3dc2d069d315241b0e017dd61b3f8"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "math/bayesian-update.html",
+      "sha256": "2dc063efdd02e85ba83dbf51bf62682613f0879b185210ad26e6a8c7433f3b5c"
+    },
+    {
+      "file": "math/math.css",
+      "sha256": "b27f91ef9937bd7ce5c0acf9450b39974bcda032ca15a16af97aa19b4ae9e221"
+    },
+    {
+      "file": "math/plots.js",
+      "sha256": "522b233cc0e3c5f367447dfe3a89bc62afb53e56617e69dd1460b5f1319caded"
+    },
+    {
+      "file": "math/data.js",
+      "sha256": "cdebe361f7d4d5412f1f61de75978f3332544c347fd64badc4617afd84821698"
+    }
+  ],
+  "kind": "browser",
+  "project": "bayesian-update",
+  "run_id": "3aa29e655bea1467",
+  "runtime": {}
+}

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 350,
+      "sha256": "52cb27078038492a6653e00fd8cd3e6feb6f54d26157d3ea7538bf07057b1968"
+    },
+    "summary.json": {
+      "bytes": 2582,
+      "sha256": "03daa14a8910e38c6fa48ffcd184e4ddebd8f04080678507f51bb638b4e50364"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 1207180,
+      "file": "football-results.json",
+      "sha256": "89db986ec1fe0c2ef88cc56f6c7bfb22a4928735c4d6fc0055fc2745af316f3a",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/football.json"
+    }
+  ],
+  "kind": "batch",
+  "project": "football-elo-predictions",
+  "run_id": "d1aabe444f7d8733",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

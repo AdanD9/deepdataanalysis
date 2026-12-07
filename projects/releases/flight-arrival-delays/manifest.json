@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 6234,
+      "sha256": "9734287ee14a321d78c05424e08d30a9a2a4dcc3b1adacd366b72a80adf69f37"
+    },
+    "model.json": {
+      "bytes": 402,
+      "sha256": "631f8703e2d954e0131c3aee0da0b7303852e0b1a66912a3a624a87074b0ba6c"
+    },
+    "results.csv": {
+      "bytes": 296,
+      "sha256": "8e736bcfd2508257448bf3ea403f355efc71059f395e63afbfad63876784d516"
+    },
+    "sample-input.csv": {
+      "bytes": 68,
+      "sha256": "f423ce0dbc8887489fdd5da6d650408599a0803c201f0aeaabeffefc7e7045f0"
+    },
+    "summary.json": {
+      "bytes": 4280,
+      "sha256": "82e6a6f518fcff2c569cf9c20ebdab1ba6efb9be4f6ad3b1f147723484b7a5ad"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 1784867,
+      "file": "flight-delays.json",
+      "sha256": "52f0ddd892d4569284b845e17323abc9afb7d303ec8f63251634a20327a610bb",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/flights-20k.json"
+    }
+  ],
+  "kind": "batch",
+  "project": "flight-arrival-delays",
+  "run_id": "4a40d75024ccefc1",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,6 +1,7 @@
 /.data/
 /.quarto/
 /_site/
+/runs/
 __pycache__/
 *.quarto_ipynb
 

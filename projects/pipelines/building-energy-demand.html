@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How accurately can models predict energy loads for a building form held out as a group?">
+  <title>Heating and Cooling in Unseen Buildings | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../climate-energy/">Climate &amp; Energy</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#466631">
+    <header class="case-header">
+      <h1>Heating and Cooling in Unseen Buildings</h1>
+      <p>How accurately can models predict energy loads for a building form held out as a group?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/building-energy-demand.html">Read the original study</a><a href="../../math/building-energy-demand.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>UCI Energy Efficiency</p></li>
+        <li><h3>Prepare</h3><p>Use the 768 Ecotect simulations and keep every glazing and orientation variant of a building form together.</p></li>
+        <li><h3>Evaluate</h3><p>Leave one of the twelve forms out in each fold and compare a training-only median, ridge, and boosting.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Ridge had the lowest heating MAE at 2.96. Ridge had the lowest cooling MAE at 3.28.</p>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Overall error</option><option value="1">Heating by form</option><option value="2">Cooling by form</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="Heating and Cooling in Unseen Buildings chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/building-energy-demand.webp" alt="Overall error" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Training median","values":[12.48969,11.35383]},{"name":"Ridge","values":[2.96399,3.27817]},{"name":"Boosted trees","values":[6.62269,6.81199]}],"summary":"Ridge had the lowest heating MAE at 2.96. Ridge had the lowest cooling MAE at 3.28.","unit":"","x":["Heating","Cooling"],"xLabel":"Load to predict","yLabel":"Mean absolute error"},{"bounds":null,"kind":"bars","series":[{"name":"Training median","values":[9.64672,7.31469,11.11328,11.54109,11.88991,12.04328,18.75422,21.69797,8.65984,11.64266,14.71891,10.85375]},{"name":"Ridge","values":[2.93487,2.20524,1.6014,1.14211,1.02035,2.08723,1.81202,9.37896,7.63616,1.0827,2.21927,2.44758]},{"name":"Boosted trees","values":[2.31861,3.13341,2.23472,0.32695,0.4063,23.76681,23.68765,3.76176,11.93401,0.75949,3.17911,3.96345]}],"summary":"Each group holds out one building form across all glazing and orientation variants.","unit":"","x":["0.62","0.64","0.66","0.69","0.71","0.74","0.76","0.79","0.82","0.86","0.90","0.98"],"xLabel":"Held-out relative compactness","yLabel":"Mean absolute error"},{"bounds":null,"kind":"bars","series":[{"name":"Training median","values":[10.63094,5.64781,10.00516,10.63281,10.83953,11.06516,16.20719,20.03937,7.82812,10.71203,13.62078,9.01703]},{"name":"Ridge","values":[4.97087,3.86013,1.03601,0.85955,0.70698,1.37613,2.24131,8.92679,7.21415,2.50842,2.51474,3.12297]},{"name":"Boosted trees","values":[4.98659,4.88249,3.29938,0.38175,0.33052,21.5002,21.37393,6.03548,9.72382,1.26418,3.3427,4.62289]}],"summary":"Each group holds out one building form across all glazing and orientation variants.","unit":"","x":["0.62","0.64","0.66","0.69","0.71","0.74","0.76","0.79","0.82","0.86","0.90","0.98"],"xLabel":"Held-out relative compactness","yLabel":"Mean absolute error"}]</script>
+      <p class="key-note">Use per-form error to see where a good average hides a difficult geometry.</p>
+      <details open><summary>Results across 12 held-out forms</summary>
+<div class="evidence-table" role="region" aria-label="Results across 12 held-out forms" tabindex="0">
+        <table><thead><tr><th scope="col">Load</th><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">Signed error</th></tr></thead>
+        <tbody>
+          <tr><td>Heating</td><td>Training median</td><td>12.49</td><td>-1.881</td></tr>
+          <tr><td>Heating</td><td>Ridge</td><td>2.964</td><td>0.195</td></tr>
+          <tr><td>Heating</td><td>Boosted trees</td><td>6.623</td><td>0.814</td></tr>
+          <tr><td>Cooling</td><td>Training median</td><td>11.354</td><td>-1.55</td></tr>
+          <tr><td>Cooling</td><td>Ridge</td><td>3.278</td><td>0.312</td></tr>
+          <tr><td>Cooling</td><td>Boosted trees</td><td>6.812</td><td>0.65</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Six largest boosted-tree errors by held-out form</summary>
+<div class="evidence-table" role="region" aria-label="Six largest boosted-tree errors by held-out form" tabindex="0">
+        <table><thead><tr><th scope="col">Load</th><th scope="col">Compactness</th><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">Signed error</th></tr></thead>
+        <tbody>
+          <tr><td>Heating</td><td>0.74</td><td>Boosted trees</td><td>23.767</td><td>23.767</td></tr>
+          <tr><td>Heating</td><td>0.76</td><td>Boosted trees</td><td>23.688</td><td>-23.688</td></tr>
+          <tr><td>Cooling</td><td>0.74</td><td>Boosted trees</td><td>21.5</td><td>21.5</td></tr>
+          <tr><td>Cooling</td><td>0.76</td><td>Boosted trees</td><td>21.374</td><td>-21.374</td></tr>
+          <tr><td>Heating</td><td>0.82</td><td>Boosted trees</td><td>11.934</td><td>11.934</td></tr>
+          <tr><td>Cooling</td><td>0.82</td><td>Boosted trees</td><td>9.724</td><td>9.724</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Absolute forecast error</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
+      <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run building-energy-demand --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/building-energy-demand/release.zip" download>Download release bundle</a><a href="../releases/building-energy-demand/summary.json">Evidence JSON</a><a href="../releases/building-energy-demand/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/242/energy+efficiency">UCI Energy Efficiency</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/building-energy-demand/manifest.json">Release manifest</a> <code>479d48629f2ded15</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip">energy-efficiency.zip</a></td><td>76,321 bytes</td><td><code>499441eee27929a4…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

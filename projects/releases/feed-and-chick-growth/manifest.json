@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 268,
+      "sha256": "2b07ea243c6f322496d812960b900a56069dcf3e67c71c7acf240b561e0fa8c2"
+    },
+    "summary.json": {
+      "bytes": 1982,
+      "sha256": "27e27083fbac760161f9708694019ade84eda3f0b51d729f149c05a3eb5111b6"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 8544,
+      "file": "chick-growth.csv",
+      "sha256": "db0256706f76174732c06a29547ba3247debbbaacef488ccc255ba54fac2d703",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/ChickWeight.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "feed-and-chick-growth",
+  "run_id": "27162847eb0ad8f8",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

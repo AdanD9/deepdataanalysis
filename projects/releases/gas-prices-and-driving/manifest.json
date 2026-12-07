@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 119,
+      "sha256": "80bf27e330d67face1f5ec2ddbd1edb0790b65ec6795e71a45f8492a447b8402"
+    },
+    "summary.json": {
+      "bytes": 14138,
+      "sha256": "561359d10f50f4773221bca3edc47a927f56500cd5993c040bf9a4c7d40418db"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 3461,
+      "file": "driving-and-gas.json",
+      "sha256": "25a7e2d987372c77db93a85b68ffc58c20be09870378478b2faa4d9209910c15",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/driving.json"
+    }
+  ],
+  "kind": "batch",
+  "project": "gas-prices-and-driving",
+  "run_id": "883a31f9348cca6d",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

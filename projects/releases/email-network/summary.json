@@ -1,0 +1,160 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          1
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Average precision",
+            "values": [
+              0.85547,
+              0.84108,
+              0.87796,
+              0.73995
+            ]
+          },
+          {
+            "name": "ROC AUC",
+            "values": [
+              0.85066,
+              0.82157,
+              0.86391,
+              0.71576
+            ]
+          }
+        ],
+        "summary": "Adamic–Adar led the two-hop comparison with mean average precision of 0.878.",
+        "unit": "",
+        "x": [
+          "Common neighbors",
+          "Jaccard",
+          "Adamic–Adar",
+          "Degree product"
+        ],
+        "xLabel": "Score",
+        "yLabel": "Mean ranking metric"
+      },
+      "title": "Two-hop link recovery"
+    }
+  ],
+  "counts": {
+    "network_edges": 16064,
+    "network_nodes": 1005
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Resolution",
+        "Communities",
+        "Modularity (resolution 1)",
+        "Department AMI",
+        "Permuted-label AMI"
+      ],
+      "rows": [
+        {
+          "Communities": 22.0,
+          "Department AMI": 0.2964861985,
+          "Modularity (resolution 1)": 0.2547776273,
+          "Permuted-label AMI": 0.0002576342,
+          "Resolution": 0.5
+        },
+        {
+          "Communities": 27.0,
+          "Department AMI": 0.557265062,
+          "Modularity (resolution 1)": 0.4145375262,
+          "Permuted-label AMI": -0.0005861182,
+          "Resolution": 1.0
+        },
+        {
+          "Communities": 33.0,
+          "Department AMI": 0.618944845,
+          "Modularity (resolution 1)": 0.4006534818,
+          "Permuted-label AMI": 0.002063262,
+          "Resolution": 1.5
+        },
+        {
+          "Communities": 43.0,
+          "Department AMI": 0.6489153465,
+          "Modularity (resolution 1)": 0.3821001332,
+          "Permuted-label AMI": 0.0028284554,
+          "Resolution": 2.0
+        }
+      ],
+      "title": "Community agreement"
+    },
+    {
+      "columns": [
+        "Negatives",
+        "Method",
+        "Mean AP",
+        "SD of AP",
+        "Mean ROC AUC"
+      ],
+      "rows": [
+        {
+          "Mean AP": 0.9296593053,
+          "Mean ROC AUC": 0.9368494601,
+          "Method": "Common neighbors",
+          "Negatives": "Uniform nonedges",
+          "SD of AP": 0.0022709113
+        },
+        {
+          "Mean AP": 0.9233373585,
+          "Mean ROC AUC": 0.9264134563,
+          "Method": "Jaccard",
+          "Negatives": "Uniform nonedges",
+          "SD of AP": 0.0011240175
+        },
+        {
+          "Mean AP": 0.9408658711,
+          "Mean ROC AUC": 0.9417231336,
+          "Method": "Adamic–Adar",
+          "Negatives": "Uniform nonedges",
+          "SD of AP": 0.0020413292
+        },
+        {
+          "Mean AP": 0.8615636917,
+          "Mean ROC AUC": 0.8664425079,
+          "Method": "Degree product",
+          "Negatives": "Uniform nonedges",
+          "SD of AP": 0.0036340054
+        },
+        {
+          "Mean AP": 0.8554680707,
+          "Mean ROC AUC": 0.8506569468,
+          "Method": "Common neighbors",
+          "Negatives": "Two-hop nonedges",
+          "SD of AP": 0.0031445606
+        },
+        {
+          "Mean AP": 0.8410775951,
+          "Mean ROC AUC": 0.8215715897,
+          "Method": "Jaccard",
+          "Negatives": "Two-hop nonedges",
+          "SD of AP": 0.0059971206
+        },
+        {
+          "Mean AP": 0.8779589355,
+          "Mean ROC AUC": 0.8639140218,
+          "Method": "Adamic–Adar",
+          "Negatives": "Two-hop nonedges",
+          "SD of AP": 0.0032794555
+        },
+        {
+          "Mean AP": 0.739952211,
+          "Mean ROC AUC": 0.7157588042,
+          "Method": "Degree product",
+          "Negatives": "Two-hop nonedges",
+          "SD of AP": 0.0053214447
+        }
+      ],
+      "title": "Link ranking evaluations"
+    }
+  ],
+  "takeaway": "Adamic–Adar led the two-hop comparison with mean average precision of 0.878."
+}

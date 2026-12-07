@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Which varieties stay near the top when growing conditions change across sites and years?">
+  <title>Barley Yield Across Field Trials | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../food-ecology/">Food &amp; Ecology</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#5e6d32">
+    <header class="case-header">
+      <h1>Barley Yield Across Field Trials</h1>
+      <p>Which varieties stay near the top when growing conditions change across sites and years?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Historical barley field trials, Vega</p></li>
+        <li><h3>Prepare</h3><p>Build a complete panel of variety yield for each site-year trial. Divide each yield by its own trial block’s average.</p></li>
+        <li><h3>Evaluate</h3><p>Rank on the mean relative yield and then rerun the ranking with each trial left out in turn.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Trebi had the highest average yield relative to its trial block. It stayed first when 8 of 12 site-year blocks were individually omitted.</p><ul class="results-list"><li>Site year blocks <strong>12</strong></li><li>Varieties <strong>10</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Barley Yield Across Field Trials chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/barley-variety-trials.webp" alt="Multi-site variety performance and stability" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Relative yield","values":[114.31206,113.79806,103.26005,101.66658,100.36677,97.72111,96.579,92.77362,91.63062,87.89213]}],"summary":"Trebi had the highest average yield relative to its trial block. It stayed first when 8 of 12 site-year blocks were individually omitted.","unit":"","x":["Trebi","Wisconsin No. 38","No. 457","Peatland","No. 462","Velvet","Glabron","Manchuria","No. 475","Svansota"],"xLabel":"Variety","yLabel":"Mean yield as % of trial average"}]</script>
+      <p class="key-note">A variety with a high average and a narrow leave-one-block range depends less on one unusual trial.</p>
+      <details open><summary>Multi-site variety performance and stability</summary>
+<div class="evidence-table" role="region" aria-label="Multi-site variety performance and stability" tabindex="0">
+        <table><thead><tr><th scope="col">Variety</th><th scope="col">Relative yield (%)</th><th scope="col">Leave-one-block low</th><th scope="col">Leave-one-block high</th></tr></thead>
+        <tbody>
+          <tr><td>Trebi</td><td>114.312</td><td>111.118</td><td>115.749</td></tr>
+          <tr><td>Wisconsin No. 38</td><td>113.798</td><td>111.514</td><td>115.115</td></tr>
+          <tr><td>No. 457</td><td>103.26</td><td>101.669</td><td>104.618</td></tr>
+          <tr><td>Peatland</td><td>101.667</td><td>99.216</td><td>103.552</td></tr>
+          <tr><td>No. 462</td><td>100.367</td><td>98.49</td><td>101.689</td></tr>
+          <tr><td>Velvet</td><td>97.721</td><td>92.524</td><td>99.398</td></tr>
+          <tr><td>Glabron</td><td>96.579</td><td>94.021</td><td>99.054</td></tr>
+          <tr><td>Manchuria</td><td>92.774</td><td>90.892</td><td>94.356</td></tr>
+          <tr><td>No. 475</td><td>91.631</td><td>90.038</td><td>93.796</td></tr>
+          <tr><td>Svansota</td><td>87.892</td><td>86.599</td><td>89.866</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Relative yield inside one trial block</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mrow><mi>v</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><mfrac><mrow><msub><mi>Y</mi><mrow><mi>v</mi><mi>i</mi></mrow></msub></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>V</mi></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><msup><mi>v</mi><mi>&#x02032;</mi></msup></mrow></msub><msub><mi>Y</mi><mrow><msup><mi>v</mi><mi>&#x02032;</mi></msup><mi>i</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">r_{vi}=100\,\frac{Y_{vi}}{\frac{1}{V}\sum_{v&#x27;}Y_{v&#x27;i}}</annotation></semantics></math></div>
+      <p>A relative yield of 100% equals the average of the varieties planted in the same trial.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run barley-variety-trials --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/barley-variety-trials/release.zip" download>Download release bundle</a><a href="../releases/barley-variety-trials/summary.json">Evidence JSON</a><a href="../releases/barley-variety-trials/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/barley/">Historical barley field trials, Vega</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/barley-variety-trials/manifest.json">Release manifest</a> <code>989cca5cf0dc1577</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/barley.json">barley-yields.json</a></td><td>8,487 bytes</td><td><code>800faf5a0524e214…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

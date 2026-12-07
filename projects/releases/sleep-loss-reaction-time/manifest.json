@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 562,
+      "sha256": "10ce7d14f2299367e8e5d941e336800e286559410a04367780e41f407acf0d94"
+    },
+    "summary.json": {
+      "bytes": 7170,
+      "sha256": "c0a034be5ba1bcb8b08b84487da89907e476a61ff15a3dbed5d8b47b77226f12"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 3316,
+      "file": "sleep-study.csv",
+      "sha256": "20922ddc87d538bf2344f73d49000eeb2d7e14934b6191a3e071fefc329942c4",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/lme4/sleepstudy.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "sleep-loss-reaction-time",
+  "run_id": "ec8a6199870df3b8",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

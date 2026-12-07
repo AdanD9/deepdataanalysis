@@ -1,0 +1,47 @@
+{
+  "files": {
+    "browser.zip": {
+      "bytes": 14125,
+      "sha256": "c3f6d58be4fb381c6720e8e3327121d46483020c109f1408431a57607f3b2b2d"
+    },
+    "summary.json": {
+      "bytes": 380,
+      "sha256": "76bfe9de4ca0432e79985867d49637550fcff33c93ddff04e70f1edd037689c2"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "mini-projects/outlier-explorer/index.html",
+      "sha256": "24caa2c216dab475f7bdb4eb43f486378cfc870a1c323debe8552e118e1fc5af"
+    },
+    {
+      "file": "math/math.css",
+      "sha256": "b27f91ef9937bd7ce5c0acf9450b39974bcda032ca15a16af97aa19b4ae9e221"
+    },
+    {
+      "file": "math/plots.js",
+      "sha256": "522b233cc0e3c5f367447dfe3a89bc62afb53e56617e69dd1460b5f1319caded"
+    },
+    {
+      "file": "mini-projects/outlier-explorer/outlier-math.js",
+      "sha256": "283c82f93791da24a2db92be936c1171c3b33e256835e4833588d5f53eca1863"
+    },
+    {
+      "file": "mini-projects/outlier-explorer/outliers.js",
+      "sha256": "103795f112328782685d49358255b11010027e9c26ea782908f5861910431f1a"
+    },
+    {
+      "file": "math/outlier-explorer.html",
+      "sha256": "068640f135333615ded725bf9c3cfd0954b592e39ca757115bb16be1646bbbf8"
+    },
+    {
+      "file": "mini-projects/assets/site.css",
+      "sha256": "9cf07ffaaba38cac06d384fb392efec67ae7d197330a1a54397eceb7b9b4d429"
+    }
+  ],
+  "kind": "browser",
+  "project": "outlier-explorer",
+  "run_id": "35291a816531165d",
+  "runtime": {}
+}

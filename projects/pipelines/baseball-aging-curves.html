@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How does the same hitter’s batting average change from one season to the next at different ages?">
+  <title>How Hitters Change as They Age | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../sports/">Sports</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#225b86">
+    <header class="case-header">
+      <h1>How Hitters Change as They Age</h1>
+      <p>How does the same hitter’s batting average change from one season to the next at different ages?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>SABR Lahman Baseball Database</p></li>
+        <li><h3>Prepare</h3><p>Aggregate player-seasons and keep consecutive years with at least 100 at-bats each. Approximate age as season year minus birth year.</p></li>
+        <li><h3>Evaluate</h3><p>Compare each player to their own previous season and resample player pairs within each age to estimate uncertainty.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">The average next-season change was -0.1 batting points at age 24 and -8.6 at 35.</p><ul class="results-list"><li>Season pairs <strong>15,695</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="How Hitters Change as They Age chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/baseball-aging-curves.webp" alt="Paired-season age curve" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"line","series":[{"name":"Mean change","values":[2.07967,0.33444,-0.13675,-1.41845,-1.02502,-5.36505,-3.98424,-4.02372,-6.13815,-4.99907,-5.88517,-6.33764,-6.77691,-8.61292,-9.11494,-11.06601,-11.06728]},{"name":"95% low","values":[-2.37537,-2.66782,-2.60369,-3.31169,-2.83326,-7.17137,-5.9308,-5.95863,-8.09796,-7.33754,-8.09369,-8.66314,-9.32547,-11.68092,-13.04899,-15.33692,-18.01702]},{"name":"95% high","values":[6.58143,3.64526,2.18769,0.46878,0.81002,-3.53258,-2.23978,-2.10109,-4.08613,-2.9272,-3.60858,-3.96919,-4.032,-5.1054,-5.25228,-6.84451,-4.77443]}],"summary":"The average next-season change was -0.1 batting points at age 24 and -8.6 at 35.","unit":"","x":["22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38"],"xLabel":"Age","yLabel":"Batting-average points"}]</script>
+      <p class="key-note">Check counts alongside the curve. The comparison describes hitters with enough playing time in consecutive years.</p>
+      <details open><summary>Paired-season age curve</summary>
+<div class="evidence-table" role="region" aria-label="Paired-season age curve" tabindex="0">
+        <table><thead><tr><th scope="col">Age</th><th scope="col">Season pairs</th><th scope="col">Change</th><th scope="col">95% low</th><th scope="col">95% high</th></tr></thead>
+        <tbody>
+          <tr><td>22</td><td>308</td><td>2.08</td><td>-2.375</td><td>6.581</td></tr>
+          <tr><td>23</td><td>609</td><td>0.334</td><td>-2.668</td><td>3.645</td></tr>
+          <tr><td>24</td><td>1,038</td><td>-0.137</td><td>-2.604</td><td>2.188</td></tr>
+          <tr><td>25</td><td>1,348</td><td>-1.418</td><td>-3.312</td><td>0.469</td></tr>
+          <tr><td>26</td><td>1,553</td><td>-1.025</td><td>-2.833</td><td>0.81</td></tr>
+          <tr><td>27</td><td>1,614</td><td>-5.365</td><td>-7.171</td><td>-3.533</td></tr>
+          <tr><td>28</td><td>1,553</td><td>-3.984</td><td>-5.931</td><td>-2.24</td></tr>
+          <tr><td>29</td><td>1,435</td><td>-4.024</td><td>-5.959</td><td>-2.101</td></tr>
+          <tr><td>30</td><td>1,332</td><td>-6.138</td><td>-8.098</td><td>-4.086</td></tr>
+          <tr><td>31</td><td>1,212</td><td>-4.999</td><td>-7.338</td><td>-2.927</td></tr>
+          <tr><td>32</td><td>1,019</td><td>-5.885</td><td>-8.094</td><td>-3.609</td></tr>
+          <tr><td>33</td><td>820</td><td>-6.338</td><td>-8.663</td><td>-3.969</td></tr>
+          <tr><td>34</td><td>647</td><td>-6.777</td><td>-9.325</td><td>-4.032</td></tr>
+          <tr><td>35</td><td>473</td><td>-8.613</td><td>-11.681</td><td>-5.105</td></tr>
+          <tr><td>36</td><td>351</td><td>-9.115</td><td>-13.049</td><td>-5.252</td></tr>
+        </tbody></table>
+      </div><p class="key-note"><a href="../releases/baseball-aging-curves/summary.json">Download all 17 rows as JSON</a></p>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Mean paired change</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mrow><mi>&#x00394;</mi></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\overline{\Delta}=\frac{1}{n}\sum_i(y_{i,\mathrm{later}}-y_{i,\mathrm{earlier}})</annotation></semantics></math></div>
+      <p>Subtract within each person, animal, or player first. Then summarize those changes across the group.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run baseball-aging-curves --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/baseball-aging-curves/release.zip" download>Download release bundle</a><a href="../releases/baseball-aging-curves/summary.json">Evidence JSON</a><a href="../releases/baseball-aging-curves/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/baseball-aging-curves/manifest.json">Release manifest</a> <code>83cdbf9d8f26ba2a</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Batting.csv">lahman-batting.csv</a></td><td>8,659,566 bytes</td><td><code>a4083e2d4bacf411…</code></td></tr>
+          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/People.csv">lahman-people.csv</a></td><td>3,594,200 bytes</td><td><code>33aacfdea45b8e19…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

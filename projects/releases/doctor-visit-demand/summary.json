@@ -1,0 +1,196 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "MAE",
+            "values": [
+              0.34746,
+              0.44152,
+              0.41747
+            ]
+          }
+        ],
+        "summary": "Seeded row holdout (42) used 1,298 held-out rows. Training median gave the lowest MAE (0.347). The released poisson model scored 0.442.",
+        "unit": "",
+        "x": [
+          "Training median",
+          "Poisson",
+          "Boosted trees"
+        ],
+        "xLabel": "Model",
+        "yLabel": "MAE"
+      },
+      "title": "Held-out comparison"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Mean observed",
+            "values": [
+              0.34746
+            ]
+          },
+          {
+            "name": "Mean prediction",
+            "values": [
+              0.29234
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "",
+        "x": [
+          "Group 1"
+        ],
+        "xLabel": "Test outcomes from low to high",
+        "yLabel": "Mean outcome"
+      },
+      "title": "Released model errors by test outcome band"
+    }
+  ],
+  "counts": {
+    "fit_rows": 3892,
+    "test_rows": 1298
+  },
+  "model": {
+    "fields": [
+      {
+        "name": "age",
+        "type": "number"
+      },
+      {
+        "name": "income",
+        "type": "number"
+      },
+      {
+        "name": "illness",
+        "type": "number"
+      },
+      {
+        "name": "reduced",
+        "type": "number"
+      },
+      {
+        "name": "health",
+        "type": "number"
+      },
+      {
+        "name": "nchronic",
+        "type": "text"
+      },
+      {
+        "name": "lchronic",
+        "type": "text"
+      }
+    ],
+    "model": "Poisson",
+    "task": "regression"
+  },
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "MAE",
+        "RMSE",
+        "Mean signed error"
+      ],
+      "rows": [
+        {
+          "MAE": 0.3474576271,
+          "Mean signed error": -0.3474576271,
+          "Model": "Training median",
+          "RMSE": 0.965905692
+        },
+        {
+          "MAE": 0.4415244253,
+          "Mean signed error": -0.055120385,
+          "Model": "Poisson",
+          "RMSE": 0.835574134
+        },
+        {
+          "MAE": 0.4174699598,
+          "Mean signed error": -0.0830152026,
+          "Model": "Boosted trees",
+          "RMSE": 0.8784451411
+        }
+      ],
+      "title": "Holdout model comparison"
+    },
+    {
+      "columns": [
+        "Observed band",
+        "Rows",
+        "Mean observed",
+        "Mean prediction",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "MAE": 0.4415244253,
+          "Mean observed": 0.3474576271,
+          "Mean prediction": 0.2923372421,
+          "Observed band": "Group 1",
+          "Rows": 1298
+        }
+      ],
+      "title": "Released model errors by test outcome band"
+    },
+    {
+      "columns": [
+        "Visits",
+        "Survey records"
+      ],
+      "rows": [
+        {
+          "Survey records": 4141,
+          "Visits": 0
+        },
+        {
+          "Survey records": 782,
+          "Visits": 1
+        },
+        {
+          "Survey records": 174,
+          "Visits": 2
+        },
+        {
+          "Survey records": 30,
+          "Visits": 3
+        },
+        {
+          "Survey records": 24,
+          "Visits": 4
+        },
+        {
+          "Survey records": 9,
+          "Visits": 5
+        },
+        {
+          "Survey records": 12,
+          "Visits": 6
+        },
+        {
+          "Survey records": 12,
+          "Visits": 7
+        },
+        {
+          "Survey records": 5,
+          "Visits": 8
+        },
+        {
+          "Survey records": 1,
+          "Visits": 9
+        }
+      ],
+      "title": "Observed survey count distribution"
+    }
+  ],
+  "takeaway": "Seeded row holdout (42) used 1,298 held-out rows. Training median gave the lowest MAE (0.347). The released poisson model scored 0.442."
+}

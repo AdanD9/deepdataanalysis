@@ -1,0 +1,11 @@
+{
+  "asset_count": 5,
+  "entry": "math/bayesian-update.html",
+  "files": [
+    "index.html",
+    "math/bayesian-update.html",
+    "math/data.js",
+    "math/math.css",
+    "math/plots.js"
+  ]
+}

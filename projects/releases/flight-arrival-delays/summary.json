@@ -1,0 +1,196 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Brier",
+            "values": [
+              0.17,
+              0.16811,
+              0.16723
+            ]
+          }
+        ],
+        "summary": "Time holdout from 2001-03-09 used 5,305 held-out rows. Boosted trees gave the lowest Brier (0.167). The baseline scored 0.170.",
+        "unit": "",
+        "x": [
+          "Prevalence",
+          "Logistic",
+          "Boosted trees"
+        ],
+        "xLabel": "Model",
+        "yLabel": "Brier"
+      },
+      "title": "Held-out comparison"
+    },
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Predicted (%)",
+            "values": [
+              14.40133,
+              27.64814,
+              45.46267,
+              60.83396
+            ]
+          },
+          {
+            "name": "Observed (%)",
+            "values": [
+              15.20241,
+              26.27407,
+              30.42169,
+              0.0
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "%",
+        "x": [
+          "0–20%",
+          "20–40%",
+          "40–60%",
+          "60–80%"
+        ],
+        "xLabel": "Released model score band",
+        "yLabel": "Positive cases (%)"
+      },
+      "title": "Calibration of released logistic model"
+    }
+  ],
+  "counts": {
+    "fit_rows": 14695,
+    "test_rows": 5305
+  },
+  "model": {
+    "fields": [
+      {
+        "name": "distance",
+        "type": "number"
+      },
+      {
+        "name": "hour",
+        "type": "number"
+      },
+      {
+        "name": "day_of_week",
+        "type": "number"
+      },
+      {
+        "name": "origin",
+        "type": "text"
+      },
+      {
+        "name": "destination",
+        "type": "text"
+      }
+    ],
+    "model": "Logistic",
+    "task": "probability"
+  },
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "ROC AUC",
+        "Average precision",
+        "Brier",
+        "Log loss"
+      ],
+      "rows": [
+        {
+          "Average precision": 0.2167766258,
+          "Brier": 0.1699995133,
+          "Log loss": 0.5234114513,
+          "Model": "Prevalence",
+          "ROC AUC": 0.5
+        },
+        {
+          "Average precision": 0.2764432292,
+          "Brier": 0.1681053055,
+          "Log loss": 0.5161341706,
+          "Model": "Logistic",
+          "ROC AUC": 0.6049226181
+        },
+        {
+          "Average precision": 0.2988230309,
+          "Brier": 0.1672291326,
+          "Log loss": 0.514339278,
+          "Model": "Boosted trees",
+          "ROC AUC": 0.6201273479
+        }
+      ],
+      "title": "Holdout model comparison"
+    },
+    {
+      "columns": [
+        "Score band",
+        "Rows",
+        "Observed (%)",
+        "Predicted (%)"
+      ],
+      "rows": [
+        {
+          "Observed (%)": 15.202411714,
+          "Predicted (%)": 14.4013294107,
+          "Rows": 2322,
+          "Score band": "0–20%"
+        },
+        {
+          "Observed (%)": 26.2740656852,
+          "Predicted (%)": 27.6481390813,
+          "Rows": 2649,
+          "Score band": "20–40%"
+        },
+        {
+          "Observed (%)": 30.421686747,
+          "Predicted (%)": 45.4626664943,
+          "Rows": 332,
+          "Score band": "40–60%"
+        },
+        {
+          "Observed (%)": 0.0,
+          "Predicted (%)": 60.8339588285,
+          "Rows": 2,
+          "Score band": "60–80%"
+        }
+      ],
+      "title": "Calibration of released logistic model"
+    },
+    {
+      "columns": [
+        "Group",
+        "Rows",
+        "Brier"
+      ],
+      "rows": [
+        {
+          "Brier": 0.1807971661,
+          "Group": "Long",
+          "Rows": 813
+        },
+        {
+          "Brier": 0.1767135644,
+          "Group": "Medium",
+          "Rows": 2077
+        },
+        {
+          "Brier": 0.1564291827,
+          "Group": "Short",
+          "Rows": 2415
+        }
+      ],
+      "title": "Released model performance by audit group"
+    }
+  ],
+  "takeaway": "Time holdout from 2001-03-09 used 5,305 held-out rows. Boosted trees gave the lowest Brier (0.167). The baseline scored 0.170."
+}

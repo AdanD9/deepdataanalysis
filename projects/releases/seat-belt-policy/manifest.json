@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 269,
+      "sha256": "da5e55ae80c3e0ee9d730ed514051f1013d137646c87f7c91eb4a5fe74d8bb62"
+    },
+    "summary.json": {
+      "bytes": 1699,
+      "sha256": "0631eabdad2bda19df3ac1baa8c809babf58e35bf06f4ba73fae529b8470c47b"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 74400,
+      "file": "seat-belts.csv",
+      "sha256": "97a83f4d0a11b11189bc945012ed91700ec89f06f5cbab3318802479eabcc67c",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/USSeatBelts.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "seat-belt-policy",
+  "run_id": "51432dd482708742",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

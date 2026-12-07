@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 2156,
+      "sha256": "744daf794ef137f1fd27da47221875ede0f033a64869b0825493045fc5a62c60"
+    },
+    "model.json": {
+      "bytes": 565,
+      "sha256": "c70fc722c79e7f5a3a8b7408c3f24fa302ab8e9abe9ba8869116f5f74183e06b"
+    },
+    "results.csv": {
+      "bytes": 279,
+      "sha256": "cb131cf4d842a716805d855d74aa45c388f9344b1a48d351e82696a9b636788c"
+    },
+    "sample-input.csv": {
+      "bytes": 130,
+      "sha256": "25a20257b4ae7c8acb7903851821fc8a7b629bb941c6004a3e07307af1722c57"
+    },
+    "summary.json": {
+      "bytes": 4573,
+      "sha256": "a91874816d35b9c4f73dcb776cd206f5bd9f24c1badddb255da155a723a94a53"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 13130,
+      "file": "credit-risk.zip",
+      "sha256": "0b40d40eb7321693d559e247a556f88a6cc8df8489c3cb2ae084db7592584551",
+      "url": "https://archive.ics.uci.edu/static/public/573/south+german+credit+update.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "credit-risk-benchmark",
+  "run_id": "da58546b083acfc9",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

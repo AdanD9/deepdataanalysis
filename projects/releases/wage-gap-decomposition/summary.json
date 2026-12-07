@@ -1,0 +1,112 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Amount",
+            "values": [
+              2.24754,
+              -0.08465,
+              2.1629
+            ]
+          }
+        ],
+        "summary": "The average hourly gap was 2.16 dollars. Comparing workers within occupations accounted for 2.25 dollars of it.",
+        "unit": "",
+        "x": [
+          "Within occupations",
+          "Occupation mix",
+          "Observed gap"
+        ],
+        "xLabel": "Component",
+        "yLabel": "Dollars per hour"
+      },
+      "title": "Union wage gap decomposition"
+    }
+  ],
+  "counts": {
+    "survey_records": 534
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Component",
+        "Hourly wage difference"
+      ],
+      "rows": [
+        {
+          "Component": "Within occupations",
+          "Hourly wage difference": 2.2475422136
+        },
+        {
+          "Component": "Occupation mix",
+          "Hourly wage difference": -0.0846455241
+        },
+        {
+          "Component": "Observed gap",
+          "Hourly wage difference": 2.1628966895
+        }
+      ],
+      "title": "Union wage gap decomposition"
+    },
+    {
+      "columns": [
+        "Occupation",
+        "Union records",
+        "Nonunion records",
+        "Within",
+        "Mix"
+      ],
+      "rows": [
+        {
+          "Mix": -0.9976008006,
+          "Nonunion records": 52,
+          "Occupation": "management",
+          "Union records": 3,
+          "Within": -0.2186891538
+        },
+        {
+          "Mix": -0.9871182132,
+          "Nonunion records": 89,
+          "Occupation": "office",
+          "Union records": 8,
+          "Within": 0.2788976082
+        },
+        {
+          "Mix": -0.782695298,
+          "Nonunion records": 37,
+          "Occupation": "sales",
+          "Union records": 1,
+          "Within": 0.2980877067
+        },
+        {
+          "Mix": 0.2049877076,
+          "Nonunion records": 66,
+          "Occupation": "services",
+          "Union records": 17,
+          "Within": 0.6816104659
+        },
+        {
+          "Mix": 0.631576777,
+          "Nonunion records": 82,
+          "Occupation": "technical",
+          "Union records": 23,
+          "Within": 0.0856492504
+        },
+        {
+          "Mix": 1.8462043032,
+          "Nonunion records": 112,
+          "Occupation": "worker",
+          "Union records": 44,
+          "Within": 1.1219863361
+        }
+      ],
+      "title": "Occupation contributions"
+    }
+  ],
+  "takeaway": "The average hourly gap was 2.16 dollars. Comparing workers within occupations accounted for 2.25 dollars of it."
+}

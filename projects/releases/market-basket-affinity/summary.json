@@ -1,0 +1,169 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Earlier lift",
+            "values": [
+              12.94169,
+              12.55907,
+              12.4605,
+              11.03646,
+              10.99028,
+              10.6192,
+              9.59002,
+              9.32439,
+              9.25313,
+              9.08527,
+              8.40823,
+              8.31131
+            ]
+          },
+          {
+            "name": "Later lift",
+            "values": [
+              15.87009,
+              17.56387,
+              11.71595,
+              12.82458,
+              15.15928,
+              11.82608,
+              15.76503,
+              7.49584,
+              5.46894,
+              12.09996,
+              8.78165,
+              13.44108
+            ]
+          }
+        ],
+        "summary": "12 of the 12 training-period pairs still had lift above 1 after September 1.",
+        "unit": "",
+        "x": [
+          "22629 + 22630",
+          "22697 + 22699",
+          "22726 + 22727",
+          "20719 + 20724",
+          "20719 + 22355",
+          "20724 + 22355",
+          "21928 + 21929",
+          "22469 + 22470",
+          "23203 + 23209",
+          "82482 + 82494L",
+          "20712 + 21931",
+          "21977 + 84991"
+        ],
+        "xLabel": "Product pair",
+        "yLabel": "Co-occurrence lift"
+      },
+      "title": "Training-ranked pairs retested on later baskets"
+    }
+  ],
+  "counts": {
+    "fit_invoices": 12379,
+    "test_invoices": 7390
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Product pair",
+        "Earlier baskets",
+        "Later baskets",
+        "Earlier lift",
+        "Later lift"
+      ],
+      "rows": [
+        {
+          "Earlier baskets": 355,
+          "Earlier lift": 12.9416901035,
+          "Later baskets": 183,
+          "Later lift": 15.8700932934,
+          "Product pair": "22629 + 22630"
+        },
+        {
+          "Earlier baskets": 539,
+          "Earlier lift": 12.5590676716,
+          "Later baskets": 228,
+          "Later lift": 17.5638740345,
+          "Product pair": "22697 + 22699"
+        },
+        {
+          "Earlier baskets": 322,
+          "Earlier lift": 12.4604962894,
+          "Later baskets": 318,
+          "Later lift": 11.7159480115,
+          "Product pair": "22726 + 22727"
+        },
+        {
+          "Earlier baskets": 328,
+          "Earlier lift": 11.0364555586,
+          "Later baskets": 177,
+          "Later lift": 12.8245779163,
+          "Product pair": "20719 + 20724"
+        },
+        {
+          "Earlier baskets": 301,
+          "Earlier lift": 10.9902812107,
+          "Later baskets": 155,
+          "Later lift": 15.1592752875,
+          "Product pair": "20719 + 22355"
+        },
+        {
+          "Earlier baskets": 334,
+          "Earlier lift": 10.6192012328,
+          "Later baskets": 173,
+          "Later lift": 11.8260781085,
+          "Product pair": "20724 + 22355"
+        },
+        {
+          "Earlier baskets": 262,
+          "Earlier lift": 9.5900235071,
+          "Later baskets": 137,
+          "Later lift": 15.7650264715,
+          "Product pair": "21928 + 21929"
+        },
+        {
+          "Earlier baskets": 359,
+          "Earlier lift": 9.3243916359,
+          "Later baskets": 134,
+          "Later lift": 7.4958367396,
+          "Product pair": "22469 + 22470"
+        },
+        {
+          "Earlier baskets": 284,
+          "Earlier lift": 9.2531347055,
+          "Later baskets": 220,
+          "Later lift": 5.4689365882,
+          "Product pair": "23203 + 23209"
+        },
+        {
+          "Earlier baskets": 316,
+          "Earlier lift": 9.0852724701,
+          "Later baskets": 189,
+          "Later lift": 12.0999558178,
+          "Product pair": "82482 + 82494L"
+        },
+        {
+          "Earlier baskets": 339,
+          "Earlier lift": 8.4082313481,
+          "Later baskets": 110,
+          "Later lift": 8.7816524069,
+          "Product pair": "20712 + 21931"
+        },
+        {
+          "Earlier baskets": 240,
+          "Earlier lift": 8.3113075589,
+          "Later baskets": 114,
+          "Later lift": 13.4410798047,
+          "Product pair": "21977 + 84991"
+        }
+      ],
+      "title": "Training-ranked pairs retested on later baskets"
+    }
+  ],
+  "takeaway": "12 of the 12 training-period pairs still had lift above 1 after September 1."
+}

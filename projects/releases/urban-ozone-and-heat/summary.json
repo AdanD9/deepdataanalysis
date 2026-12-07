@@ -1,0 +1,181 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "MAE",
+            "values": [
+              26.30909,
+              16.38863,
+              15.55973
+            ]
+          }
+        ],
+        "summary": "Time holdout from 8 used 55 held-out rows. Boosted trees gave the lowest MAE (15.560 ppb). The baseline scored 26.309 ppb.",
+        "unit": "",
+        "x": [
+          "Training median",
+          "Ridge",
+          "Boosted trees"
+        ],
+        "xLabel": "Model",
+        "yLabel": "MAE"
+      },
+      "title": "Held-out comparison"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Mean observed",
+            "values": [
+              13.93333,
+              24.53846,
+              46.30769,
+              95.78571
+            ]
+          },
+          {
+            "name": "Mean prediction",
+            "values": [
+              29.21867,
+              38.81537,
+              50.20314,
+              73.8498
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "",
+        "x": [
+          "Group 1",
+          "Group 2",
+          "Group 3",
+          "Group 4"
+        ],
+        "xLabel": "Test outcomes from low to high",
+        "yLabel": "Mean outcome"
+      },
+      "title": "Released model errors by test outcome band"
+    }
+  ],
+  "counts": {
+    "fit_rows": 61,
+    "test_rows": 55
+  },
+  "model": {
+    "fields": [
+      {
+        "name": "solar_radiation",
+        "type": "number"
+      },
+      {
+        "name": "wind_mph",
+        "type": "number"
+      },
+      {
+        "name": "temp_f",
+        "type": "number"
+      }
+    ],
+    "model": "Ridge",
+    "task": "regression"
+  },
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "MAE",
+        "RMSE",
+        "Mean signed error"
+      ],
+      "rows": [
+        {
+          "MAE": 26.3090909091,
+          "Mean signed error": -12.9272727273,
+          "Model": "Training median",
+          "RMSE": 37.1779504545
+        },
+        {
+          "MAE": 16.3886271417,
+          "Mean signed error": 2.8803252519,
+          "Model": "Ridge",
+          "RMSE": 22.6567016741
+        },
+        {
+          "MAE": 15.5597256456,
+          "Mean signed error": 0.5288748001,
+          "Model": "Boosted trees",
+          "RMSE": 23.1813862646
+        }
+      ],
+      "title": "Holdout model comparison"
+    },
+    {
+      "columns": [
+        "Observed band",
+        "Rows",
+        "Mean observed",
+        "Mean prediction",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "MAE": 17.5217697959,
+          "Mean observed": 13.9333333333,
+          "Mean prediction": 29.2186709758,
+          "Observed band": "Group 1",
+          "Rows": 15
+        },
+        {
+          "MAE": 14.2769042149,
+          "Mean observed": 24.5384615385,
+          "Mean prediction": 38.8153657534,
+          "Observed band": "Group 2",
+          "Rows": 13
+        },
+        {
+          "MAE": 9.5622380985,
+          "Mean observed": 46.3076923077,
+          "Mean prediction": 50.2031408881,
+          "Observed band": "Group 3",
+          "Rows": 13
+        },
+        {
+          "MAE": 23.4742211272,
+          "Mean observed": 95.7857142857,
+          "Mean prediction": 73.8498027057,
+          "Observed band": "Group 4",
+          "Rows": 14
+        }
+      ],
+      "title": "Released model errors by test outcome band"
+    },
+    {
+      "columns": [
+        "Group",
+        "Rows",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "Group": "August",
+          "MAE": 19.7115453334,
+          "Rows": 26
+        },
+        {
+          "Group": "September",
+          "MAE": 13.4094591078,
+          "Rows": 29
+        }
+      ],
+      "title": "Released model performance by audit group"
+    }
+  ],
+  "takeaway": "Time holdout from 8 used 55 held-out rows. Boosted trees gave the lowest MAE (15.560 ppb). The baseline scored 26.309 ppb."
+}

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 187,
+      "sha256": "ff02ef5c47f5047183f8fe0a89089949cbe80cc783db942d05608accfd9305cb"
+    },
+    "summary.json": {
+      "bytes": 4841,
+      "sha256": "b5fe6b0c0f9c48d97a71a0456c2f28954daa19bf6294cb5e9fa1b35a0cf750a8"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 714740,
+      "file": "lahman-teams.csv",
+      "sha256": "9d1c390df5d2a422175f6bcfb56d099cfb9c5805586ba5e3f8c895a9952423ad",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Teams.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "baseball-run-differential",
+  "run_id": "5affd019ff721934",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

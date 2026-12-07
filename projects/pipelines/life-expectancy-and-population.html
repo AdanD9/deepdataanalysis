@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How much of a historical increase came from improvement within countries rather than shifts in population share?">
+  <title>Life Expectancy and the Weight of Population | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#694f89">
+    <header class="case-header">
+      <h1>Life Expectancy and the Weight of Population</h1>
+      <p>How much of a historical increase came from improvement within countries rather than shifts in population share?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/life-expectancy-and-population.html">Read the original study</a><a href="../../math/life-expectancy-and-population.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Gapminder panel</p></li>
+        <li><h3>Prepare</h3><p>Align the same 142 countries at both endpoints and calculate population-weighted and equal-country means.</p></li>
+        <li><h3>Evaluate</h3><p>Decompose the gap exactly into within-country changes and a composition term. Compare continent-specific changes using their own weights.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Across 142 countries, the population-weighted average rose by 20.0 years. Within-country gains contributed 22.5 years.</p>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Life expectancy over time</option><option value="1">Change decomposed</option><option value="2">Changes by continent</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="Life Expectancy and the Weight of Population chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/life-expectancy-and-population.webp" alt="Life expectancy over time" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"line","series":[{"name":"Population weighted","values":[48.94424,52.12189,52.32438,56.98431,59.51478,61.23726,62.88176,64.41635,65.6459,66.84934,67.83904,68.91909]},{"name":"Country weighted","values":[49.05762,51.5074,53.60925,55.67829,57.64739,59.57016,61.5332,63.21261,64.16034,65.01468,65.69492,67.00742]}],"summary":"Equal country weights and population weights answer two different questions about the same sample.","unit":"","x":["1952","1957","1962","1967","1972","1977","1982","1987","1992","1997","2002","2007"],"xLabel":"Year","yLabel":"Life expectancy (years)"},{"bounds":null,"kind":"bars","series":[{"name":"Years","values":[22.48801,-2.51316,19.97486]}],"summary":"Across 142 countries, the population-weighted average rose by 20.0 years. Within-country gains contributed 22.5 years.","unit":"","x":["Within","Mix","Net"],"xLabel":"Component","yLabel":"Change (years)"},{"bounds":null,"kind":"bars","series":[{"name":"Weighted change","values":[15.76468,15.12069,26.50272,12.98517,11.89175]}],"summary":"Each region uses its own population weights in both endpoint years.","unit":"","x":["Africa","Americas","Asia","Europe","Oceania"],"xLabel":"Continent","yLabel":"Change (years)"}]</script>
+      <p class="key-note">Coverage refers to the countries in the panel and the two weights answer different aggregate questions.</p>
+      <details open><summary>Endpoints and weighting decomposition</summary>
+<div class="evidence-table" role="region" aria-label="Endpoints and weighting decomposition" tabindex="0">
+        <table><thead><tr><th scope="col">Component</th><th scope="col">Years</th></tr></thead>
+        <tbody>
+          <tr><td>Within countries</td><td>22.488</td></tr>
+          <tr><td>Population mix</td><td>-2.513</td></tr>
+          <tr><td>Net change</td><td>19.975</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Changes by continent</summary>
+<div class="evidence-table" role="region" aria-label="Changes by continent" tabindex="0">
+        <table><thead><tr><th scope="col">Continent</th><th scope="col">Countries</th><th scope="col">1952 weighted</th><th scope="col">2007 weighted</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><td>Africa</td><td>52</td><td>38.8</td><td>54.564</td><td>15.765</td></tr>
+          <tr><td>Americas</td><td>25</td><td>60.236</td><td>75.357</td><td>15.121</td></tr>
+          <tr><td>Asia</td><td>33</td><td>42.941</td><td>69.444</td><td>26.503</td></tr>
+          <tr><td>Europe</td><td>30</td><td>64.905</td><td>77.891</td><td>12.985</td></tr>
+          <tr><td>Oceania</td><td>2</td><td>69.17</td><td>81.062</td><td>11.892</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Exact change in a weighted average</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x00394;</mi><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mover><mi>w</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>w</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\Delta\bar y=\sum_i\bar w_i(y_{i1}-y_{i0})+\sum_i\bar y_i(w_{i1}-w_{i0})</annotation></semantics></math></div>
+      <p>The first term changes outcomes at common weights. The second changes composition at common outcomes.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run life-expectancy-and-population --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/life-expectancy-and-population/release.zip" download>Download release bundle</a><a href="../releases/life-expectancy-and-population/summary.json">Evidence JSON</a><a href="../releases/life-expectancy-and-population/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://www.gapminder.org/data/">Gapminder panel</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/life-expectancy-and-population/manifest.json">Release manifest</a> <code>1bc8a893cd9f16c7</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/jennybc/gapminder/391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c/inst/extdata/gapminder.tsv">gapminder.tsv</a></td><td>81,932 bytes</td><td><code>f74275b4a2f4a7c8…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

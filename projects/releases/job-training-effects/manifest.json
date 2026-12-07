@@ -1,0 +1,44 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 323,
+      "sha256": "d332eb5c2037908722bb0e5d6ddae48cbe3636c43475dd4a5557e191c51bdc03"
+    },
+    "summary.json": {
+      "bytes": 4654,
+      "sha256": "016c02133bebd545b9e1f2261ee85d1839b085923b952f4de875a824465f3d3e"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 29785,
+      "file": "nswre74_treated.txt",
+      "sha256": "e7b742fe0ff07a0f45e129b4ff108bb9611cd83d53604732c48a8a0a3e20eda3",
+      "url": "https://users.nber.org/~rdehejia/data/nswre74_treated.txt"
+    },
+    {
+      "bytes": 41860,
+      "file": "nswre74_control.txt",
+      "sha256": "a1364cea459d953dc691a667d99194b4ad335d6d550354fe23a5d2dc58d729b5",
+      "url": "https://users.nber.org/~rdehejia/data/nswre74_control.txt"
+    },
+    {
+      "bytes": 69069,
+      "file": "cps3_controls.txt",
+      "sha256": "d4a5568cab4a3e6475d315fba6903495b0fe169a3d60310c628b9127be186710",
+      "url": "https://users.nber.org/~rdehejia/data/cps3_controls.txt"
+    }
+  ],
+  "kind": "batch",
+  "project": "job-training-effects",
+  "run_id": "f31d3296801152e5",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

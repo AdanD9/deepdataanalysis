@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 338,
+      "sha256": "5bb6b9e389531ae2d534d50e7ea77aabe5b8b8b210fa739800cbd8bd80f061b2"
+    },
+    "summary.json": {
+      "bytes": 6444,
+      "sha256": "748ab4deb1c5f5b9a08555f37126eead7b3211dca3b2915cf966cd9570898bb5"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 23715478,
+      "file": "online-retail.zip",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+      "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "retail-segments",
+  "run_id": "7926f3be8ea31388",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

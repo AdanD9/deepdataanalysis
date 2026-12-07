@@ -1,0 +1,269 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Pre-call boosting",
+            "values": [
+              4.85327,
+              10.3085,
+              21.29421,
+              36.53123,
+              51.99398,
+              77.80286,
+              100.0
+            ]
+          },
+          {
+            "name": "Pre-call logistic",
+            "values": [
+              10.79759,
+              19.33785,
+              29.45824,
+              46.614,
+              62.79157,
+              79.11964,
+              100.0
+            ]
+          }
+        ],
+        "summary": "On 10,297 later contacts, pre-call boosting had average precision 0.270 and Brier score 0.235.",
+        "unit": "%",
+        "x": [
+          "5%",
+          "10%",
+          "20%",
+          "35%",
+          "50%",
+          "75%",
+          "100%"
+        ],
+        "xLabel": "Contact budget",
+        "yLabel": "Subscribers captured (%)"
+      },
+      "title": "Subscribers captured"
+    }
+  ],
+  "counts": {
+    "test_contacts": 10297
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Split",
+        "Records",
+        "Yes (%)"
+      ],
+      "rows": [
+        {
+          "Records": 22653,
+          "Split": "Fit",
+          "Yes (%)": 4.6925352051
+        },
+        {
+          "Records": 8238,
+          "Split": "Calibrate",
+          "Yes (%)": 11.1556202962
+        },
+        {
+          "Records": 10297,
+          "Split": "Evaluate",
+          "Yes (%)": 25.8133436923
+        }
+      ],
+      "title": "Fit, calibration and test periods"
+    },
+    {
+      "columns": [
+        "Model",
+        "Average precision",
+        "ROC AUC",
+        "Brier",
+        "Log loss",
+        "Top 20% precision (%)",
+        "Average score (%)"
+      ],
+      "rows": [
+        {
+          "Average precision": 0.2581334369,
+          "Average score (%)": 4.6925352051,
+          "Brier": 0.2361094208,
+          "Log loss": 0.825336713,
+          "Model": "Training base rate",
+          "ROC AUC": 0.5,
+          "Top 20% precision (%)": 25.8133436923
+        },
+        {
+          "Average precision": 0.3697036416,
+          "Average score (%)": 38.6509571735,
+          "Brier": 0.2033949542,
+          "Log loss": 0.5962846908,
+          "Model": "Pre-call logistic",
+          "ROC AUC": 0.6048881522,
+          "Top 20% precision (%)": 38.0097087379
+        },
+        {
+          "Average precision": 0.2701673168,
+          "Average score (%)": 5.0055659943,
+          "Brier": 0.234630178,
+          "Log loss": 0.8283560967,
+          "Model": "Pre-call boosting",
+          "ROC AUC": 0.5238142729,
+          "Top 20% precision (%)": 27.4757281553
+        },
+        {
+          "Average precision": 0.2701673168,
+          "Average score (%)": 10.3388565633,
+          "Brier": 0.216011615,
+          "Log loss": 0.6817280426,
+          "Model": "Pre-call intercept update",
+          "ROC AUC": 0.5238142729,
+          "Top 20% precision (%)": 27.4757281553
+        },
+        {
+          "Average precision": 0.4912984636,
+          "Average score (%)": 3.4109043709,
+          "Brier": 0.2278146967,
+          "Log loss": 1.4034888977,
+          "Model": "Duration ablation (leakage)",
+          "ROC AUC": 0.7434513163,
+          "Top 20% precision (%)": 54.2718446602
+        }
+      ],
+      "title": "Held-out metrics"
+    },
+    {
+      "columns": [
+        "Ranking",
+        "Contact budget (%)",
+        "Calls",
+        "Subscriptions",
+        "Precision (%)",
+        "Captured (%)"
+      ],
+      "rows": [
+        {
+          "Calls": 515,
+          "Captured (%)": 10.7975921746,
+          "Contact budget (%)": 5,
+          "Precision (%)": 55.7281553398,
+          "Ranking": "Pre-call logistic",
+          "Subscriptions": 287
+        },
+        {
+          "Calls": 1030,
+          "Captured (%)": 19.337848006,
+          "Contact budget (%)": 10,
+          "Precision (%)": 49.9029126214,
+          "Ranking": "Pre-call logistic",
+          "Subscriptions": 514
+        },
+        {
+          "Calls": 2060,
+          "Captured (%)": 29.4582392777,
+          "Contact budget (%)": 20,
+          "Precision (%)": 38.0097087379,
+          "Ranking": "Pre-call logistic",
+          "Subscriptions": 783
+        },
+        {
+          "Calls": 3604,
+          "Captured (%)": 46.6139954853,
+          "Contact budget (%)": 35,
+          "Precision (%)": 34.3784683685,
+          "Ranking": "Pre-call logistic",
+          "Subscriptions": 1239
+        },
+        {
+          "Calls": 5149,
+          "Captured (%)": 62.791572611,
+          "Contact budget (%)": 50,
+          "Precision (%)": 32.4140609827,
+          "Ranking": "Pre-call logistic",
+          "Subscriptions": 1669
+        },
+        {
+          "Calls": 7723,
+          "Captured (%)": 79.1196388262,
+          "Contact budget (%)": 75,
+          "Precision (%)": 27.2303508999,
+          "Ranking": "Pre-call logistic",
+          "Subscriptions": 2103
+        },
+        {
+          "Calls": 10297,
+          "Captured (%)": 100.0,
+          "Contact budget (%)": 100,
+          "Precision (%)": 25.8133436923,
+          "Ranking": "Pre-call logistic",
+          "Subscriptions": 2658
+        },
+        {
+          "Calls": 515,
+          "Captured (%)": 4.8532731377,
+          "Contact budget (%)": 5,
+          "Precision (%)": 25.0485436893,
+          "Ranking": "Pre-call boosting",
+          "Subscriptions": 129
+        },
+        {
+          "Calls": 1030,
+          "Captured (%)": 10.3085026336,
+          "Contact budget (%)": 10,
+          "Precision (%)": 26.6019417476,
+          "Ranking": "Pre-call boosting",
+          "Subscriptions": 274
+        },
+        {
+          "Calls": 2060,
+          "Captured (%)": 21.2942061701,
+          "Contact budget (%)": 20,
+          "Precision (%)": 27.4757281553,
+          "Ranking": "Pre-call boosting",
+          "Subscriptions": 566
+        },
+        {
+          "Calls": 3604,
+          "Captured (%)": 36.5312264861,
+          "Contact budget (%)": 35,
+          "Precision (%)": 26.9422863485,
+          "Ranking": "Pre-call boosting",
+          "Subscriptions": 971
+        },
+        {
+          "Calls": 5149,
+          "Captured (%)": 51.9939804364,
+          "Contact budget (%)": 50,
+          "Precision (%)": 26.8401631385,
+          "Ranking": "Pre-call boosting",
+          "Subscriptions": 1382
+        },
+        {
+          "Calls": 7723,
+          "Captured (%)": 77.8028592927,
+          "Contact budget (%)": 75,
+          "Precision (%)": 26.7771591351,
+          "Ranking": "Pre-call boosting",
+          "Subscriptions": 2068
+        },
+        {
+          "Calls": 10297,
+          "Captured (%)": 100.0,
+          "Contact budget (%)": 100,
+          "Precision (%)": 25.8133436923,
+          "Ranking": "Pre-call boosting",
+          "Subscriptions": 2658
+        }
+      ],
+      "title": "Capture at fixed budgets"
+    }
+  ],
+  "takeaway": "On 10,297 later contacts, pre-call boosting had average precision 0.270 and Brier score 0.235."
+}

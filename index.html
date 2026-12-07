@@ -6,6 +6,7 @@
     <title>ADAN D9 | Data Scientist</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="projects/assets/gallery.css">
     <style>
         /* Modern Color Palette & Base styles */
         :root {
@@ -443,119 +444,6 @@
             margin-top: .55rem;
         }
 
-        .project-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-filter {
-            padding: .55rem .9rem;
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-lg);
-            background: var(--bg-primary);
-            color: var(--primary);
-            font: inherit;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .project-filter:hover {
-            border-color: var(--accent-dark);
-        }
-
-        .project-filter[aria-pressed="true"] {
-            border-color: var(--accent-dark);
-            background: var(--accent-dark);
-            color: white;
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            margin: -1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-        }
-
-        .project-filters[hidden],
-        .project-category[hidden] {
-            display: none;
-        }
-
-        #mini-projects { scroll-margin-top: 6rem; }
-
-        #mini-projects .project-category { padding: 0; }
-
-        .project-category + .project-category {
-            margin-top: 2.5rem;
-        }
-
-        .category-heading {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: .3rem 1rem;
-            border-bottom: 1px solid var(--border-light);
-            margin-bottom: .85rem;
-            padding-bottom: .5rem;
-        }
-
-        .category-heading h3 {
-            color: var(--primary);
-            font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-            margin: 0;
-        }
-
-        .category-heading span {
-            color: var(--text-secondary);
-            font-size: .9rem;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
-            gap: 1rem;
-        }
-
-        .project-link {
-            display: block;
-            padding: 1.25rem;
-            color: var(--text-secondary);
-            text-decoration: none;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-md);
-        }
-
-        .project-link:hover {
-            border-color: var(--accent);
-        }
-
-        .project-filter:focus-visible,
-        .project-link:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 3px;
-        }
-
-        .project-link h4 {
-            display: flex;
-            justify-content: space-between;
-            gap: .75rem;
-            margin-bottom: .4rem;
-            color: var(--primary);
-            font-size: 1.15rem;
-        }
-
-        .project-link p {
-            margin: 0;
-        }
-
         .case-table-scroll { overflow: auto; }
         .case-table { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; }
         .case-table th, .case-table td { padding: .55rem; text-align: left; border-bottom: 1px solid var(--border-light); }
@@ -959,10 +847,6 @@
                 padding: 0 1rem;
             }
 
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
             .skills {
                 padding: 1.5rem;
             }
@@ -1041,122 +925,46 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects">
+    <section id="projects" aria-labelledby="projects-heading">
         <div class="container">
-            <h2>Projects</h2>
-            <div class="project-filters" role="group" aria-label="Filter projects" hidden>
-                <button class="project-filter" type="button" data-project-filter="all" aria-controls="mini-projects" aria-pressed="true">All</button>
-                <button class="project-filter" type="button" data-project-filter="research" aria-controls="mini-projects" aria-pressed="false">Research projects</button>
-                <button class="project-filter" type="button" data-project-filter="predictive" aria-controls="mini-projects" aria-pressed="false">Predictive Modeling</button>
-                <button class="project-filter" type="button" data-project-filter="statistical" aria-controls="mini-projects" aria-pressed="false">Statistical Studies</button>
-                <button class="project-filter" type="button" data-project-filter="demo" aria-controls="mini-projects" aria-pressed="false">Interactive Demos</button>
-            </div>
-            <p class="sr-only" id="project-filter-status" role="status"></p>
-            <div id="mini-projects">
-                <section class="project-category" data-project-category="predictive" aria-labelledby="predictive-title">
-                    <div class="category-heading">
-                        <h3 id="predictive-title">Predictive Modeling</h3>
-                        <span>7 projects</span>
-                    </div>
-                    <div class="projects-grid">
-                    <a class="project-link" data-project-type="research" href="#breastCancerModal" aria-haspopup="dialog">
-                        <h4>Breast Cancer Classification <span aria-hidden="true">→</span></h4>
-                        <p>A neural network benchmark on the Wisconsin Diagnostic Breast Cancer dataset, with analysis of classification errors.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/bike-demand-intervals.html">
-                        <h4>Bike Demand Under Seasonal Shift <span aria-hidden="true">→</span></h4>
-                        <p>Evaluate hourly demand prediction and interval coverage across weather and commute conditions.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/bank-marketing-drift.html">
-                        <h4>Bank Marketing Under Distribution Shift <span aria-hidden="true">→</span></h4>
-                        <p>Measure probability drift and how post-call data affects model scores.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/building-energy-demand.html">
-                        <h4>Heating and Cooling in Unseen Buildings <span aria-hidden="true">→</span></h4>
-                        <p>Predict heating and cooling demand when an entire building form is held out.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/digit-recognition-under-shift.html">
-                        <h4>Digit Recognition Under a One-Pixel Shift <span aria-hidden="true">→</span></h4>
-                        <p>Shift the same handwritten digits one pixel and see which models recover with augmentation.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/wine-quality-transfer.html">
-                        <h4>Can a Red-Wine Model Rate White Wine? <span aria-hidden="true">→</span></h4>
-                        <p>Train on one wine color and measure the transfer penalty on the other.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/dry-bean-classification.html">
-                        <h4>Recognizing Dry Bean Varieties <span aria-hidden="true">→</span></h4>
-                        <p>Compare classifiers and see how many grains the model can label at a high score cutoff.</p>
-                    </a>
-                    </div>
-                </section>
-                <section class="project-category" data-project-category="statistical" aria-labelledby="statistical-title">
-                    <div class="category-heading">
-                        <h3 id="statistical-title">Statistical Studies</h3>
-                        <span>8 projects</span>
-                    </div>
-                    <div class="projects-grid">
-                    <a class="project-link" data-project-type="research" href="research/retail-segments.html">
-                        <h4>Do Retail Segments Predict Repeat Purchasing? <span aria-hidden="true">→</span></h4>
-                        <p>Test customer cluster stability and compare ways to rank 90-day repeat purchases.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/email-network.html">
-                        <h4>What Can an Email Network Reveal? <span aria-hidden="true">→</span></h4>
-                        <p>Compare graph communities with departments and test link recovery with harder examples.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/job-training-effects.html">
-                        <h4>Can Survey Controls Recover a Training Effect? <span aria-hidden="true">→</span></h4>
-                        <p>Compare observational adjustment with a randomized benchmark for earnings.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/batting-average-shrinkage.html">
-                        <h4>When Is a Batting Average Ready to Trust? <span aria-hidden="true">→</span></h4>
-                        <p>Use earlier seasons to test how shrinking small-sample averages improves next-season forecasts.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/penguin-size-by-species.html">
-                        <h4>Flipper Length and Penguin Body Mass <span aria-hidden="true">→</span></h4>
-                        <p>Separate the pooled flipper-length trend from relationships within each species.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/life-expectancy-and-population.html">
-                        <h4>Life Expectancy and the Weight of Population <span aria-hidden="true">→</span></h4>
-                        <p>Decompose decades of change into gains within countries and shifts in population share.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/fuel-economy-and-vehicle-weight.html">
-                        <h4>Fuel Economy and the Changing Car Fleet <span aria-hidden="true">→</span></h4>
-                        <p>Separate changes in vehicle mix from the trend in fuel economy over model years.</p>
-                    </a>
-                    <a class="project-link" data-project-type="research" href="research/mauna-loa-seasonal-co2.html">
-                        <h4>The Seasonal Pulse in Mauna Loa CO₂ <span aria-hidden="true">→</span></h4>
-                        <p>Separate long-run CO₂ growth from the repeating ups and downs within a year.</p>
-                    </a>
-                    </div>
-                </section>
-                <section class="project-category" data-project-category="demo" aria-labelledby="demo-title">
-                    <div class="category-heading">
-                        <h3 id="demo-title">Interactive Demos</h3>
-                        <span>5 projects</span>
-                    </div>
-                    <div class="projects-grid">
-                    <a class="project-link" data-project-type="demo" href="mini-projects/csv-quicklook/index.html">
-                        <h4>CSV Quicklook <span aria-hidden="true">→</span></h4>
-                        <p>Inspect a CSV for missing cells and search or sort its rows.</p>
-                    </a>
-                    <a class="project-link" data-project-type="demo" href="mini-projects/dice-roll-lab/index.html">
-                        <h4>Dice Roll Lab <span aria-hidden="true">→</span></h4>
-                        <p>Roll dice by hand and compare simulations with exact probabilities.</p>
-                    </a>
-                    <a class="project-link" data-project-type="demo" href="mini-projects/outlier-explorer/index.html">
-                        <h4>Outlier Explorer <span aria-hidden="true">→</span></h4>
-                        <p>Build a box plot and flag potential outliers using the IQR rule.</p>
-                    </a>
-                    <a class="project-link" data-project-type="demo" href="math/bayesian-update.html">
-                        <h4>Bayesian Update Lab <span aria-hidden="true">→</span></h4>
-                        <p>Change a prior and add observations to see how a probability estimate updates.</p>
-                    </a>
-                    <a class="project-link" data-project-type="demo" href="math/threshold-and-prevalence.html">
-                        <h4>Threshold and Prevalence Lab <span aria-hidden="true">→</span></h4>
-                        <p>Adjust the cutoff and base rate to see how precision and alert counts change.</p>
-                    </a>
-                    </div>
-                </section>
+            <h2 id="projects-heading" tabindex="-1">Projects</h2>
+            <div class="topic-grid" id="mini-projects">
+                <a class="topic-card" href="projects/finance/">
+                    <img src="projects/assets/covers/finance.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Finance <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/sports/">
+                    <img src="projects/assets/covers/sports.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Sports <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/health/">
+                    <img src="projects/assets/covers/health.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Health &amp; Medicine <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/climate-energy/">
+                    <img src="projects/assets/covers/climate-energy.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Climate &amp; Energy <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/transportation/">
+                    <img src="projects/assets/covers/transportation.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Transportation <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/retail-marketing/">
+                    <img src="projects/assets/covers/retail-marketing.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Retail &amp; Marketing <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/public-policy/">
+                    <img src="projects/assets/covers/public-policy.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Public Policy &amp; Economics <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/food-ecology/">
+                    <img src="projects/assets/covers/food-ecology.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Food &amp; Ecology <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
+                <a class="topic-card" href="projects/computing/">
+                    <img src="projects/assets/covers/computing.webp" alt="" loading="lazy" width="1080" height="720">
+                    <h3>Computing &amp; Data Tools <span class="card-arrow" aria-hidden="true">→</span></h3>
+                </a>
             </div>
         </div>
     </section>
@@ -1241,7 +1049,6 @@
         const nav = document.querySelector('nav');
         const menu = document.querySelector('.hamburger');
         const navLinks = document.querySelector('#main-menu');
-        const studyLink = document.querySelector('[aria-haspopup="dialog"]');
         const study = document.querySelector('#breastCancerModal');
 
         function setMenu(open) {
@@ -1259,39 +1066,12 @@
         });
         window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 100), { passive: true });
 
-        const filters = document.querySelector('.project-filters');
-        const filterButtons = filters.querySelectorAll('[data-project-filter]');
-        const projectGroups = document.querySelectorAll('[data-project-category]');
-        const filterStatus = document.querySelector('#project-filter-status');
-
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const category = button.dataset.projectFilter;
-                filterButtons.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-
-                let shown = 0;
-                for (const group of projectGroups) {
-                    const groupCategory = group.dataset.projectCategory;
-                    const matches = category === 'all' || groupCategory === category ||
-                        (category === 'research' && groupCategory !== 'demo');
-                    group.hidden = !matches;
-                    if (matches) shown += group.querySelectorAll('.project-link').length;
-                }
-                filterStatus.textContent = `${shown} projects shown.`;
-            });
-        });
-        filters.hidden = false;
-
         function openStudy() {
             if (study.open) return;
             study.showModal();
             document.body.style.overflow = 'hidden';
         }
 
-        studyLink.addEventListener('click', event => {
-            event.preventDefault();
-            openStudy();
-        });
         study.querySelector('.close').addEventListener('click', () => study.close());
         study.addEventListener('click', event => {
             if (event.target === study) study.close();
@@ -1301,7 +1081,7 @@
             if (window.location.hash === '#breastCancerModal') {
                 history.replaceState(null, '', '#projects');
             }
-            studyLink.focus({ preventScroll: true });
+            document.querySelector('#projects-heading').focus({ preventScroll: true });
         });
         if (window.location.hash === '#breastCancerModal') openStudy();
     </script>

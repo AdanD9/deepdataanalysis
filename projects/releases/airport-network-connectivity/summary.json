@@ -1,0 +1,2302 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Routes",
+            "values": [
+              173.0,
+              149.0,
+              134.0,
+              127.0,
+              90.0,
+              88.0,
+              114.0,
+              91.0,
+              118.0,
+              74.0,
+              114.0,
+              92.0
+            ]
+          },
+          {
+            "name": "Effective destinations",
+            "values": [
+              95.90543,
+              81.61441,
+              81.8383,
+              60.74929,
+              35.73677,
+              44.78328,
+              71.54727,
+              37.22219,
+              66.64523,
+              31.17745,
+              47.34312,
+              44.64086
+            ]
+          }
+        ],
+        "summary": "ATL led this snapshot by flight count. Its 173 nonstop destinations had the same concentration as 95.9 equal-sized routes.",
+        "unit": "",
+        "x": [
+          "ATL",
+          "ORD",
+          "DFW",
+          "DEN",
+          "LAX",
+          "PHX",
+          "IAH",
+          "LAS",
+          "DTW",
+          "SFO",
+          "SLC",
+          "EWR"
+        ],
+        "xLabel": "Airports with the most recorded flights",
+        "yLabel": "Destination count"
+      },
+      "title": "Route reach and concentration"
+    }
+  ],
+  "counts": {
+    "origins": 303,
+    "routes": 5366
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "origin",
+        "Routes",
+        "Flights",
+        "HHI",
+        "Effective destinations"
+      ],
+      "rows": [
+        {
+          "Effective destinations": 95.9054288064,
+          "Flights": 414513,
+          "HHI": 0.0104269384,
+          "Routes": 173,
+          "origin": "ATL"
+        },
+        {
+          "Effective destinations": 81.6144080763,
+          "Flights": 350380,
+          "HHI": 0.0122527385,
+          "Routes": 149,
+          "origin": "ORD"
+        },
+        {
+          "Effective destinations": 81.8382979837,
+          "Flights": 281281,
+          "HHI": 0.012219218,
+          "Routes": 134,
+          "origin": "DFW"
+        },
+        {
+          "Effective destinations": 60.7492928713,
+          "Flights": 241443,
+          "HHI": 0.016461097,
+          "Routes": 127,
+          "origin": "DEN"
+        },
+        {
+          "Effective destinations": 35.7367732846,
+          "Flights": 215608,
+          "HHI": 0.0279823808,
+          "Routes": 90,
+          "origin": "LAX"
+        },
+        {
+          "Effective destinations": 44.7832806234,
+          "Flights": 199408,
+          "HHI": 0.022329762,
+          "Routes": 88,
+          "origin": "PHX"
+        },
+        {
+          "Effective destinations": 71.5472727563,
+          "Flights": 185172,
+          "HHI": 0.0139767731,
+          "Routes": 114,
+          "origin": "IAH"
+        },
+        {
+          "Effective destinations": 37.222189997,
+          "Flights": 172876,
+          "HHI": 0.0268656949,
+          "Routes": 91,
+          "origin": "LAS"
+        },
+        {
+          "Effective destinations": 66.6452329974,
+          "Flights": 161989,
+          "HHI": 0.0150048241,
+          "Routes": 118,
+          "origin": "DTW"
+        },
+        {
+          "Effective destinations": 31.1774528361,
+          "Flights": 140587,
+          "HHI": 0.0320744612,
+          "Routes": 74,
+          "origin": "SFO"
+        },
+        {
+          "Effective destinations": 47.3431188958,
+          "Flights": 139088,
+          "HHI": 0.0211223938,
+          "Routes": 114,
+          "origin": "SLC"
+        },
+        {
+          "Effective destinations": 44.6408635738,
+          "Flights": 138506,
+          "HHI": 0.0224010003,
+          "Routes": 92,
+          "origin": "EWR"
+        }
+      ],
+      "title": "Busiest origins and destination concentration"
+    },
+    {
+      "columns": [
+        "origin",
+        "Routes",
+        "Flights",
+        "HHI",
+        "Effective destinations"
+      ],
+      "rows": [
+        {
+          "Effective destinations": 4.9399828587,
+          "Flights": 4807,
+          "HHI": 0.2024298522,
+          "Routes": 10,
+          "origin": "ABE"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 2660,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ABI"
+        },
+        {
+          "Effective destinations": 17.4361535179,
+          "Flights": 41146,
+          "HHI": 0.0573520988,
+          "Routes": 38,
+          "origin": "ABQ"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1095,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ABY"
+        },
+        {
+          "Effective destinations": 1.998841939,
+          "Flights": 457,
+          "HHI": 0.500289683,
+          "Routes": 2,
+          "origin": "ACK"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1993,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ACT"
+        },
+        {
+          "Effective destinations": 2.2417396183,
+          "Flights": 3714,
+          "HHI": 0.4460821372,
+          "Routes": 6,
+          "origin": "ACV"
+        },
+        {
+          "Effective destinations": 1.0533896978,
+          "Flights": 116,
+          "HHI": 0.9493162901,
+          "Routes": 3,
+          "origin": "ACY"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 102,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ADK"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 706,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ADQ"
+        },
+        {
+          "Effective destinations": 2.593492121,
+          "Flights": 2330,
+          "HHI": 0.3855805043,
+          "Routes": 3,
+          "origin": "AEX"
+        },
+        {
+          "Effective destinations": 1.0193662335,
+          "Flights": 2403,
+          "HHI": 0.9810016921,
+          "Routes": 3,
+          "origin": "AGS"
+        },
+        {
+          "Effective destinations": 1.7874601488,
+          "Flights": 116,
+          "HHI": 0.5594530321,
+          "Routes": 2,
+          "origin": "AKN"
+        },
+        {
+          "Effective destinations": 11.3485001993,
+          "Flights": 13474,
+          "HHI": 0.0881173708,
+          "Routes": 19,
+          "origin": "ALB"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 323,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ALO"
+        },
+        {
+          "Effective destinations": 3.718599451,
+          "Flights": 7496,
+          "HHI": 0.2689184499,
+          "Routes": 7,
+          "origin": "AMA"
+        },
+        {
+          "Effective destinations": 6.7222821055,
+          "Flights": 19327,
+          "HHI": 0.1487590054,
+          "Routes": 28,
+          "origin": "ANC"
+        },
+        {
+          "Effective destinations": 1.7189559358,
+          "Flights": 5307,
+          "HHI": 0.5817484784,
+          "Routes": 10,
+          "origin": "ASE"
+        },
+        {
+          "Effective destinations": 95.9054288064,
+          "Flights": 414513,
+          "HHI": 0.0104269384,
+          "Routes": 173,
+          "origin": "ATL"
+        },
+        {
+          "Effective destinations": 4.1128995774,
+          "Flights": 5873,
+          "HHI": 0.2431374706,
+          "Routes": 9,
+          "origin": "ATW"
+        },
+        {
+          "Effective destinations": 19.7592042964,
+          "Flights": 49623,
+          "HHI": 0.0506093254,
+          "Routes": 52,
+          "origin": "AUS"
+        },
+        {
+          "Effective destinations": 3.7617812746,
+          "Flights": 4399,
+          "HHI": 0.2658315109,
+          "Routes": 7,
+          "origin": "AVL"
+        },
+        {
+          "Effective destinations": 3.7850202714,
+          "Flights": 2386,
+          "HHI": 0.2641993776,
+          "Routes": 7,
+          "origin": "AVP"
+        },
+        {
+          "Effective destinations": 2.199945022,
+          "Flights": 3924,
+          "HHI": 0.4545568139,
+          "Routes": 6,
+          "origin": "AZO"
+        },
+        {
+          "Effective destinations": 19.0084559705,
+          "Flights": 29449,
+          "HHI": 0.0526081656,
+          "Routes": 33,
+          "origin": "BDL"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1035,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BET"
+        },
+        {
+          "Effective destinations": 5.5226018458,
+          "Flights": 4502,
+          "HHI": 0.1810740712,
+          "Routes": 9,
+          "origin": "BFL"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 728,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BGM"
+        },
+        {
+          "Effective destinations": 4.7050361223,
+          "Flights": 2879,
+          "HHI": 0.2125382195,
+          "Routes": 8,
+          "origin": "BGR"
+        },
+        {
+          "Effective destinations": 18.501476716,
+          "Flights": 23679,
+          "HHI": 0.0540497397,
+          "Routes": 32,
+          "origin": "BHM"
+        },
+        {
+          "Effective destinations": 2.844072432,
+          "Flights": 4505,
+          "HHI": 0.3516084853,
+          "Routes": 6,
+          "origin": "BIL"
+        },
+        {
+          "Effective destinations": 1.9902306319,
+          "Flights": 2293,
+          "HHI": 0.5024543307,
+          "Routes": 3,
+          "origin": "BIS"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 74,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BJI"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 120,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BLI"
+        },
+        {
+          "Effective destinations": 2.2228911799,
+          "Flights": 4801,
+          "HHI": 0.4498645768,
+          "Routes": 5,
+          "origin": "BMI"
+        },
+        {
+          "Effective destinations": 30.4657419607,
+          "Flights": 57539,
+          "HHI": 0.0328237534,
+          "Routes": 49,
+          "origin": "BNA"
+        },
+        {
+          "Effective destinations": 10.7065021324,
+          "Flights": 17024,
+          "HHI": 0.0934011863,
+          "Routes": 19,
+          "origin": "BOI"
+        },
+        {
+          "Effective destinations": 24.1549234867,
+          "Flights": 117915,
+          "HHI": 0.0413994273,
+          "Routes": 63,
+          "origin": "BOS"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 276,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BPT"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 925,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BQK"
+        },
+        {
+          "Effective destinations": 2.8382883875,
+          "Flights": 1519,
+          "HHI": 0.3523250155,
+          "Routes": 3,
+          "origin": "BQN"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1464,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BRO"
+        },
+        {
+          "Effective destinations": 2.0,
+          "Flights": 728,
+          "HHI": 0.5,
+          "Routes": 2,
+          "origin": "BRW"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 708,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "BTM"
+        },
+        {
+          "Effective destinations": 3.8569497169,
+          "Flights": 8941,
+          "HHI": 0.2592722419,
+          "Routes": 9,
+          "origin": "BTR"
+        },
+        {
+          "Effective destinations": 6.1717347521,
+          "Flights": 7005,
+          "HHI": 0.1620289984,
+          "Routes": 12,
+          "origin": "BTV"
+        },
+        {
+          "Effective destinations": 11.724507922,
+          "Flights": 26281,
+          "HHI": 0.085291426,
+          "Routes": 22,
+          "origin": "BUF"
+        },
+        {
+          "Effective destinations": 8.4659222548,
+          "Flights": 31405,
+          "HHI": 0.1181206217,
+          "Routes": 17,
+          "origin": "BUR"
+        },
+        {
+          "Effective destinations": 39.321737645,
+          "Flights": 104074,
+          "HHI": 0.0254312261,
+          "Routes": 65,
+          "origin": "BWI"
+        },
+        {
+          "Effective destinations": 3.2503877249,
+          "Flights": 4659,
+          "HHI": 0.3076556044,
+          "Routes": 10,
+          "origin": "BZN"
+        },
+        {
+          "Effective destinations": 7.3428745897,
+          "Flights": 10550,
+          "HHI": 0.1361864468,
+          "Routes": 10,
+          "origin": "CAE"
+        },
+        {
+          "Effective destinations": 4.2171111665,
+          "Flights": 8994,
+          "HHI": 0.2371291532,
+          "Routes": 12,
+          "origin": "CAK"
+        },
+        {
+          "Effective destinations": 1.0060104879,
+          "Flights": 668,
+          "HHI": 0.9940254222,
+          "Routes": 3,
+          "origin": "CDC"
+        },
+        {
+          "Effective destinations": 1.999996195,
+          "Flights": 725,
+          "HHI": 0.5000009512,
+          "Routes": 2,
+          "origin": "CDV"
+        },
+        {
+          "Effective destinations": 1.811402208,
+          "Flights": 1063,
+          "HHI": 0.5520585078,
+          "Routes": 2,
+          "origin": "CEC"
+        },
+        {
+          "Effective destinations": 3.6338619125,
+          "Flights": 4571,
+          "HHI": 0.2751893231,
+          "Routes": 7,
+          "origin": "CHA"
+        },
+        {
+          "Effective destinations": 1.0940666427,
+          "Flights": 823,
+          "HHI": 0.9140211035,
+          "Routes": 3,
+          "origin": "CHO"
+        },
+        {
+          "Effective destinations": 6.5981258506,
+          "Flights": 14181,
+          "HHI": 0.1515581883,
+          "Routes": 16,
+          "origin": "CHS"
+        },
+        {
+          "Effective destinations": 1.00287873,
+          "Flights": 1392,
+          "HHI": 0.9971295333,
+          "Routes": 3,
+          "origin": "CIC"
+        },
+        {
+          "Effective destinations": 4.057258395,
+          "Flights": 9377,
+          "HHI": 0.2464718543,
+          "Routes": 10,
+          "origin": "CID"
+        },
+        {
+          "Effective destinations": 1.0389405168,
+          "Flights": 2303,
+          "HHI": 0.9625190123,
+          "Routes": 2,
+          "origin": "CLD"
+        },
+        {
+          "Effective destinations": 38.1785692297,
+          "Flights": 65795,
+          "HHI": 0.026192705,
+          "Routes": 75,
+          "origin": "CLE"
+        },
+        {
+          "Effective destinations": 1.4489679135,
+          "Flights": 1367,
+          "HHI": 0.6901464075,
+          "Routes": 2,
+          "origin": "CLL"
+        },
+        {
+          "Effective destinations": 42.6736941174,
+          "Flights": 126045,
+          "HHI": 0.0234336403,
+          "Routes": 82,
+          "origin": "CLT"
+        },
+        {
+          "Effective destinations": 17.5618953205,
+          "Flights": 34157,
+          "HHI": 0.0569414623,
+          "Routes": 38,
+          "origin": "CMH"
+        },
+        {
+          "Effective destinations": 1.2992307347,
+          "Flights": 2774,
+          "HHI": 0.7696862253,
+          "Routes": 4,
+          "origin": "CMI"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 318,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "CMX"
+        },
+        {
+          "Effective destinations": 1.9301486577,
+          "Flights": 1188,
+          "HHI": 0.5180948089,
+          "Routes": 2,
+          "origin": "COD"
+        },
+        {
+          "Effective destinations": 8.0855135274,
+          "Flights": 16201,
+          "HHI": 0.1236779824,
+          "Routes": 22,
+          "origin": "COS"
+        },
+        {
+          "Effective destinations": 2.1646027963,
+          "Flights": 2709,
+          "HHI": 0.4619785218,
+          "Routes": 5,
+          "origin": "CPR"
+        },
+        {
+          "Effective destinations": 2.593013357,
+          "Flights": 5270,
+          "HHI": 0.3856516964,
+          "Routes": 4,
+          "origin": "CRP"
+        },
+        {
+          "Effective destinations": 3.6445845596,
+          "Flights": 3414,
+          "HHI": 0.274379695,
+          "Routes": 7,
+          "origin": "CRW"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1481,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "CSG"
+        },
+        {
+          "Effective destinations": 52.4319118675,
+          "Flights": 91265,
+          "HHI": 0.0190723543,
+          "Routes": 113,
+          "origin": "CVG"
+        },
+        {
+          "Effective destinations": 1.9762116425,
+          "Flights": 2563,
+          "HHI": 0.5060186766,
+          "Routes": 5,
+          "origin": "CWA"
+        },
+        {
+          "Effective destinations": 1.4716615268,
+          "Flights": 2957,
+          "HHI": 0.6795040719,
+          "Routes": 9,
+          "origin": "DAB"
+        },
+        {
+          "Effective destinations": 12.0402860401,
+          "Flights": 53928,
+          "HHI": 0.0830545052,
+          "Routes": 18,
+          "origin": "DAL"
+        },
+        {
+          "Effective destinations": 8.0860915487,
+          "Flights": 15791,
+          "HHI": 0.1236691415,
+          "Routes": 16,
+          "origin": "DAY"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1349,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "DBQ"
+        },
+        {
+          "Effective destinations": 18.0288532141,
+          "Flights": 86662,
+          "HHI": 0.0554666449,
+          "Routes": 52,
+          "origin": "DCA"
+        },
+        {
+          "Effective destinations": 60.7492928713,
+          "Flights": 241443,
+          "HHI": 0.016461097,
+          "Routes": 127,
+          "origin": "DEN"
+        },
+        {
+          "Effective destinations": 81.8382979837,
+          "Flights": 281281,
+          "HHI": 0.012219218,
+          "Routes": 134,
+          "origin": "DFW"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1397,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "DHN"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 116,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "DLG"
+        },
+        {
+          "Effective destinations": 1.8510619637,
+          "Flights": 2013,
+          "HHI": 0.5402304297,
+          "Routes": 2,
+          "origin": "DLH"
+        },
+        {
+          "Effective destinations": 1.9466890954,
+          "Flights": 3674,
+          "HHI": 0.5136927116,
+          "Routes": 4,
+          "origin": "DRO"
+        },
+        {
+          "Effective destinations": 7.9514549205,
+          "Flights": 16643,
+          "HHI": 0.1257631478,
+          "Routes": 21,
+          "origin": "DSM"
+        },
+        {
+          "Effective destinations": 66.6452329974,
+          "Flights": 161989,
+          "HHI": 0.0150048241,
+          "Routes": 118,
+          "origin": "DTW"
+        },
+        {
+          "Effective destinations": 3.0643189482,
+          "Flights": 3106,
+          "HHI": 0.326336787,
+          "Routes": 13,
+          "origin": "EGE"
+        },
+        {
+          "Effective destinations": 1.0038046787,
+          "Flights": 1580,
+          "HHI": 0.996209742,
+          "Routes": 2,
+          "origin": "EKO"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1336,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ELM"
+        },
+        {
+          "Effective destinations": 10.2399086149,
+          "Flights": 20731,
+          "HHI": 0.0976571215,
+          "Routes": 18,
+          "origin": "ELP"
+        },
+        {
+          "Effective destinations": 1.0014306144,
+          "Flights": 1399,
+          "HHI": 0.9985714293,
+          "Routes": 2,
+          "origin": "ERI"
+        },
+        {
+          "Effective destinations": 4.479417463,
+          "Flights": 5749,
+          "HHI": 0.2232433142,
+          "Routes": 10,
+          "origin": "EUG"
+        },
+        {
+          "Effective destinations": 4.3370413877,
+          "Flights": 5844,
+          "HHI": 0.2305719293,
+          "Routes": 7,
+          "origin": "EVV"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 791,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "EWN"
+        },
+        {
+          "Effective destinations": 44.6408635738,
+          "Flights": 138506,
+          "HHI": 0.0224010003,
+          "Routes": 92,
+          "origin": "EWR"
+        },
+        {
+          "Effective destinations": 1.0717759009,
+          "Flights": 1009,
+          "HHI": 0.9330308689,
+          "Routes": 2,
+          "origin": "EYW"
+        },
+        {
+          "Effective destinations": 2.4823079244,
+          "Flights": 4822,
+          "HHI": 0.4028509075,
+          "Routes": 6,
+          "origin": "FAI"
+        },
+        {
+          "Effective destinations": 3.0662540068,
+          "Flights": 4431,
+          "HHI": 0.3261308417,
+          "Routes": 7,
+          "origin": "FAR"
+        },
+        {
+          "Effective destinations": 6.2594649478,
+          "Flights": 14278,
+          "HHI": 0.1597580637,
+          "Routes": 14,
+          "origin": "FAT"
+        },
+        {
+          "Effective destinations": 1.087309951,
+          "Flights": 2267,
+          "HHI": 0.9197009547,
+          "Routes": 2,
+          "origin": "FAY"
+        },
+        {
+          "Effective destinations": 2.1592575589,
+          "Flights": 2762,
+          "HHI": 0.4631221486,
+          "Routes": 7,
+          "origin": "FCA"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1871,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "FLG"
+        },
+        {
+          "Effective destinations": 23.9176632564,
+          "Flights": 67177,
+          "HHI": 0.0418101045,
+          "Routes": 58,
+          "origin": "FLL"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 615,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "FLO"
+        },
+        {
+          "Effective destinations": 5.082417968,
+          "Flights": 8749,
+          "HHI": 0.1967567418,
+          "Routes": 12,
+          "origin": "FNT"
+        },
+        {
+          "Effective destinations": 3.686066485,
+          "Flights": 5828,
+          "HHI": 0.2712919054,
+          "Routes": 10,
+          "origin": "FSD"
+        },
+        {
+          "Effective destinations": 2.1763794614,
+          "Flights": 2937,
+          "HHI": 0.4594786974,
+          "Routes": 3,
+          "origin": "FSM"
+        },
+        {
+          "Effective destinations": 3.1936703142,
+          "Flights": 6144,
+          "HHI": 0.3131193585,
+          "Routes": 6,
+          "origin": "FWA"
+        },
+        {
+          "Effective destinations": 1.9135596481,
+          "Flights": 1046,
+          "HHI": 0.5225862706,
+          "Routes": 3,
+          "origin": "GCC"
+        },
+        {
+          "Effective destinations": 7.8066232947,
+          "Flights": 15560,
+          "HHI": 0.1280963564,
+          "Routes": 19,
+          "origin": "GEG"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1371,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "GFK"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 978,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "GGG"
+        },
+        {
+          "Effective destinations": 3.0928102784,
+          "Flights": 5152,
+          "HHI": 0.3233305344,
+          "Routes": 8,
+          "origin": "GJT"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 2064,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "GNV"
+        },
+        {
+          "Effective destinations": 3.9824637948,
+          "Flights": 8541,
+          "HHI": 0.251100839,
+          "Routes": 7,
+          "origin": "GPT"
+        },
+        {
+          "Effective destinations": 3.5601083801,
+          "Flights": 7930,
+          "HHI": 0.280890325,
+          "Routes": 11,
+          "origin": "GRB"
+        },
+        {
+          "Effective destinations": 1.917269639,
+          "Flights": 3733,
+          "HHI": 0.5215750459,
+          "Routes": 3,
+          "origin": "GRK"
+        },
+        {
+          "Effective destinations": 8.7387173685,
+          "Flights": 16616,
+          "HHI": 0.1144332695,
+          "Routes": 16,
+          "origin": "GRR"
+        },
+        {
+          "Effective destinations": 10.0281612166,
+          "Flights": 13558,
+          "HHI": 0.0997191787,
+          "Routes": 19,
+          "origin": "GSO"
+        },
+        {
+          "Effective destinations": 8.9857087552,
+          "Flights": 11856,
+          "HHI": 0.1112878268,
+          "Routes": 13,
+          "origin": "GSP"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 85,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "GST"
+        },
+        {
+          "Effective destinations": 2.4119559195,
+          "Flights": 2140,
+          "HHI": 0.4146012752,
+          "Routes": 5,
+          "origin": "GTF"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 964,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "GTR"
+        },
+        {
+          "Effective destinations": 1.3081135438,
+          "Flights": 959,
+          "HHI": 0.7644596333,
+          "Routes": 5,
+          "origin": "GUC"
+        },
+        {
+          "Effective destinations": 2.9267270294,
+          "Flights": 2398,
+          "HHI": 0.3416786021,
+          "Routes": 10,
+          "origin": "HDN"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 836,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "HHH"
+        },
+        {
+          "Effective destinations": 2.2351151786,
+          "Flights": 1986,
+          "HHI": 0.4474042365,
+          "Routes": 3,
+          "origin": "HLN"
+        },
+        {
+          "Effective destinations": 7.3052908306,
+          "Flights": 56276,
+          "HHI": 0.1368870895,
+          "Routes": 24,
+          "origin": "HNL"
+        },
+        {
+          "Effective destinations": 16.7346673308,
+          "Flights": 55933,
+          "HHI": 0.0597561924,
+          "Routes": 33,
+          "origin": "HOU"
+        },
+        {
+          "Effective destinations": 5.0170414157,
+          "Flights": 10715,
+          "HHI": 0.1993206588,
+          "Routes": 13,
+          "origin": "HPN"
+        },
+        {
+          "Effective destinations": 2.0692264978,
+          "Flights": 4421,
+          "HHI": 0.4832723731,
+          "Routes": 5,
+          "origin": "HRL"
+        },
+        {
+          "Effective destinations": 7.8468851832,
+          "Flights": 10791,
+          "HHI": 0.1274391018,
+          "Routes": 15,
+          "origin": "HSV"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 158,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "HTS"
+        },
+        {
+          "Effective destinations": 34.2003588986,
+          "Flights": 76031,
+          "HHI": 0.0292394592,
+          "Routes": 71,
+          "origin": "IAD"
+        },
+        {
+          "Effective destinations": 71.5472727563,
+          "Flights": 185172,
+          "HHI": 0.0139767731,
+          "Routes": 114,
+          "origin": "IAH"
+        },
+        {
+          "Effective destinations": 6.7030234871,
+          "Flights": 14050,
+          "HHI": 0.1491864085,
+          "Routes": 19,
+          "origin": "ICT"
+        },
+        {
+          "Effective destinations": 2.2567061159,
+          "Flights": 3103,
+          "HHI": 0.443123716,
+          "Routes": 3,
+          "origin": "IDA"
+        },
+        {
+          "Effective destinations": 2.0715649408,
+          "Flights": 3397,
+          "HHI": 0.4827268411,
+          "Routes": 4,
+          "origin": "ILM"
+        },
+        {
+          "Effective destinations": 22.7924772207,
+          "Flights": 42750,
+          "HHI": 0.0438741252,
+          "Routes": 40,
+          "origin": "IND"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 72,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "INL"
+        },
+        {
+          "Effective destinations": 1.8283831653,
+          "Flights": 989,
+          "HHI": 0.5469313101,
+          "Routes": 2,
+          "origin": "IPL"
+        },
+        {
+          "Effective destinations": 6.3740486658,
+          "Flights": 10183,
+          "HHI": 0.156886157,
+          "Routes": 9,
+          "origin": "ISP"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 132,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ITH"
+        },
+        {
+          "Effective destinations": 1.1833318111,
+          "Flights": 8051,
+          "HHI": 0.8450715096,
+          "Routes": 3,
+          "origin": "ITO"
+        },
+        {
+          "Effective destinations": 1.0041862796,
+          "Flights": 958,
+          "HHI": 0.9958311723,
+          "Routes": 3,
+          "origin": "IYK"
+        },
+        {
+          "Effective destinations": 3.1581254267,
+          "Flights": 3766,
+          "HHI": 0.3166435353,
+          "Routes": 9,
+          "origin": "JAC"
+        },
+        {
+          "Effective destinations": 7.3247106696,
+          "Flights": 12609,
+          "HHI": 0.1365241639,
+          "Routes": 13,
+          "origin": "JAN"
+        },
+        {
+          "Effective destinations": 16.0241671844,
+          "Flights": 32685,
+          "HHI": 0.0624057393,
+          "Routes": 35,
+          "origin": "JAX"
+        },
+        {
+          "Effective destinations": 34.2057986497,
+          "Flights": 118804,
+          "HHI": 0.0292348093,
+          "Routes": 68,
+          "origin": "JFK"
+        },
+        {
+          "Effective destinations": 4.9083128443,
+          "Flights": 4410,
+          "HHI": 0.2037359948,
+          "Routes": 7,
+          "origin": "JNU"
+        },
+        {
+          "Effective destinations": 1.9177130842,
+          "Flights": 12710,
+          "HHI": 0.5214544388,
+          "Routes": 12,
+          "origin": "KOA"
+        },
+        {
+          "Effective destinations": 2.7519985075,
+          "Flights": 2380,
+          "HHI": 0.3633722901,
+          "Routes": 4,
+          "origin": "KTN"
+        },
+        {
+          "Effective destinations": 2.7613342115,
+          "Flights": 3693,
+          "HHI": 0.3621437767,
+          "Routes": 4,
+          "origin": "LAN"
+        },
+        {
+          "Effective destinations": 37.222189997,
+          "Flights": 172876,
+          "HHI": 0.0268656949,
+          "Routes": 91,
+          "origin": "LAS"
+        },
+        {
+          "Effective destinations": 1.5464226225,
+          "Flights": 2369,
+          "HHI": 0.6466537578,
+          "Routes": 2,
+          "origin": "LAW"
+        },
+        {
+          "Effective destinations": 35.7367732846,
+          "Flights": 215608,
+          "HHI": 0.0279823808,
+          "Routes": 90,
+          "origin": "LAX"
+        },
+        {
+          "Effective destinations": 3.8367906982,
+          "Flights": 8249,
+          "HHI": 0.2606344934,
+          "Routes": 7,
+          "origin": "LBB"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1000,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "LCH"
+        },
+        {
+          "Effective destinations": 6.8528670408,
+          "Flights": 10344,
+          "HHI": 0.1459243254,
+          "Routes": 14,
+          "origin": "LEX"
+        },
+        {
+          "Effective destinations": 2.4571383656,
+          "Flights": 4879,
+          "HHI": 0.4069774881,
+          "Routes": 3,
+          "origin": "LFT"
+        },
+        {
+          "Effective destinations": 20.0496002195,
+          "Flights": 119135,
+          "HHI": 0.0498763062,
+          "Routes": 60,
+          "origin": "LGA"
+        },
+        {
+          "Effective destinations": 11.7792457381,
+          "Flights": 15443,
+          "HHI": 0.0848950792,
+          "Routes": 21,
+          "origin": "LGB"
+        },
+        {
+          "Effective destinations": 1.5789858106,
+          "Flights": 13184,
+          "HHI": 0.6333179141,
+          "Routes": 10,
+          "origin": "LIH"
+        },
+        {
+          "Effective destinations": 8.1630756464,
+          "Flights": 15369,
+          "HHI": 0.1225028461,
+          "Routes": 21,
+          "origin": "LIT"
+        },
+        {
+          "Effective destinations": 1.7721260409,
+          "Flights": 511,
+          "HHI": 0.564293948,
+          "Routes": 3,
+          "origin": "LMT"
+        },
+        {
+          "Effective destinations": 2.6116205812,
+          "Flights": 3037,
+          "HHI": 0.3829040126,
+          "Routes": 8,
+          "origin": "LNK"
+        },
+        {
+          "Effective destinations": 1.8091201275,
+          "Flights": 2115,
+          "HHI": 0.5527548916,
+          "Routes": 2,
+          "origin": "LRD"
+        },
+        {
+          "Effective destinations": 1.5133374266,
+          "Flights": 2005,
+          "HHI": 0.6607911642,
+          "Routes": 2,
+          "origin": "LSE"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 185,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "LWB"
+        },
+        {
+          "Effective destinations": 1.0061585507,
+          "Flights": 652,
+          "HHI": 0.9938791449,
+          "Routes": 3,
+          "origin": "LWS"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 625,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "LYH"
+        },
+        {
+          "Effective destinations": 4.9249117117,
+          "Flights": 6839,
+          "HHI": 0.2030493253,
+          "Routes": 7,
+          "origin": "MAF"
+        },
+        {
+          "Effective destinations": 2.1591410828,
+          "Flights": 2918,
+          "HHI": 0.463147132,
+          "Routes": 3,
+          "origin": "MBS"
+        },
+        {
+          "Effective destinations": 24.1513921151,
+          "Flights": 59370,
+          "HHI": 0.0414054807,
+          "Routes": 52,
+          "origin": "MCI"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 652,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "MCN"
+        },
+        {
+          "Effective destinations": 38.8031972938,
+          "Flights": 130872,
+          "HHI": 0.0257710722,
+          "Routes": 89,
+          "origin": "MCO"
+        },
+        {
+          "Effective destinations": 6.1548364842,
+          "Flights": 7594,
+          "HHI": 0.1624738533,
+          "Routes": 14,
+          "origin": "MDT"
+        },
+        {
+          "Effective destinations": 37.1338847949,
+          "Flights": 87619,
+          "HHI": 0.0269295821,
+          "Routes": 54,
+          "origin": "MDW"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 674,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "MEI"
+        },
+        {
+          "Effective destinations": 49.6711709435,
+          "Flights": 80966,
+          "HHI": 0.0201324024,
+          "Routes": 79,
+          "origin": "MEM"
+        },
+        {
+          "Effective destinations": 1.8457145733,
+          "Flights": 4116,
+          "HHI": 0.5417955812,
+          "Routes": 3,
+          "origin": "MFE"
+        },
+        {
+          "Effective destinations": 3.2730525324,
+          "Flights": 5652,
+          "HHI": 0.305525191,
+          "Routes": 12,
+          "origin": "MFR"
+        },
+        {
+          "Effective destinations": 1.95881848,
+          "Flights": 3851,
+          "HHI": 0.5105118265,
+          "Routes": 3,
+          "origin": "MGM"
+        },
+        {
+          "Effective destinations": 10.7067893032,
+          "Flights": 18588,
+          "HHI": 0.0933986811,
+          "Routes": 18,
+          "origin": "MHT"
+        },
+        {
+          "Effective destinations": 23.7762845365,
+          "Flights": 62559,
+          "HHI": 0.042058716,
+          "Routes": 48,
+          "origin": "MIA"
+        },
+        {
+          "Effective destinations": 24.222501657,
+          "Flights": 42700,
+          "HHI": 0.0412839274,
+          "Routes": 53,
+          "origin": "MKE"
+        },
+        {
+          "Effective destinations": 1.9211525739,
+          "Flights": 396,
+          "HHI": 0.5205208652,
+          "Routes": 3,
+          "origin": "MKG"
+        },
+        {
+          "Effective destinations": 1.001999998,
+          "Flights": 2002,
+          "HHI": 0.998003994,
+          "Routes": 2,
+          "origin": "MLB"
+        },
+        {
+          "Effective destinations": 4.7407132073,
+          "Flights": 8567,
+          "HHI": 0.2109387251,
+          "Routes": 9,
+          "origin": "MLI"
+        },
+        {
+          "Effective destinations": 2.8613691693,
+          "Flights": 2530,
+          "HHI": 0.3494830414,
+          "Routes": 3,
+          "origin": "MLU"
+        },
+        {
+          "Effective destinations": 3.9642362807,
+          "Flights": 6348,
+          "HHI": 0.2522553978,
+          "Routes": 5,
+          "origin": "MOB"
+        },
+        {
+          "Effective destinations": 1.7103739828,
+          "Flights": 2325,
+          "HHI": 0.5846674529,
+          "Routes": 5,
+          "origin": "MOD"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1085,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "MOT"
+        },
+        {
+          "Effective destinations": 2.9906026085,
+          "Flights": 991,
+          "HHI": 0.334380769,
+          "Routes": 3,
+          "origin": "MQT"
+        },
+        {
+          "Effective destinations": 3.8807708045,
+          "Flights": 7607,
+          "HHI": 0.2576807677,
+          "Routes": 9,
+          "origin": "MRY"
+        },
+        {
+          "Effective destinations": 5.8000812626,
+          "Flights": 13961,
+          "HHI": 0.1724113775,
+          "Routes": 17,
+          "origin": "MSN"
+        },
+        {
+          "Effective destinations": 2.2742151662,
+          "Flights": 3256,
+          "HHI": 0.4397121323,
+          "Routes": 6,
+          "origin": "MSO"
+        },
+        {
+          "Effective destinations": 48.5861790418,
+          "Flights": 130289,
+          "HHI": 0.0205819848,
+          "Routes": 126,
+          "origin": "MSP"
+        },
+        {
+          "Effective destinations": 18.0721218673,
+          "Flights": 39422,
+          "HHI": 0.0553338455,
+          "Routes": 41,
+          "origin": "MSY"
+        },
+        {
+          "Effective destinations": 2.1602831025,
+          "Flights": 2419,
+          "HHI": 0.4629022922,
+          "Routes": 8,
+          "origin": "MTJ"
+        },
+        {
+          "Effective destinations": 3.2389493151,
+          "Flights": 5335,
+          "HHI": 0.3087420959,
+          "Routes": 11,
+          "origin": "MYR"
+        },
+        {
+          "Effective destinations": 1.010186493,
+          "Flights": 1184,
+          "HHI": 0.9899162253,
+          "Routes": 2,
+          "origin": "OAJ"
+        },
+        {
+          "Effective destinations": 15.4858989156,
+          "Flights": 62535,
+          "HHI": 0.0645748759,
+          "Routes": 34,
+          "origin": "OAK"
+        },
+        {
+          "Effective destinations": 2.4609986922,
+          "Flights": 19940,
+          "HHI": 0.4063391026,
+          "Routes": 17,
+          "origin": "OGG"
+        },
+        {
+          "Effective destinations": 14.620753538,
+          "Flights": 25152,
+          "HHI": 0.0683959276,
+          "Routes": 30,
+          "origin": "OKC"
+        },
+        {
+          "Effective destinations": 13.2380553492,
+          "Flights": 27007,
+          "HHI": 0.075539796,
+          "Routes": 28,
+          "origin": "OMA"
+        },
+        {
+          "Effective destinations": 1.7953584521,
+          "Flights": 1090,
+          "HHI": 0.5569918357,
+          "Routes": 2,
+          "origin": "OME"
+        },
+        {
+          "Effective destinations": 12.8068977958,
+          "Flights": 35072,
+          "HHI": 0.0780829219,
+          "Routes": 33,
+          "origin": "ONT"
+        },
+        {
+          "Effective destinations": 81.6144080763,
+          "Flights": 350380,
+          "HHI": 0.0122527385,
+          "Routes": 149,
+          "origin": "ORD"
+        },
+        {
+          "Effective destinations": 12.4683448139,
+          "Flights": 16458,
+          "HHI": 0.0802031075,
+          "Routes": 26,
+          "origin": "ORF"
+        },
+        {
+          "Effective destinations": 1.7581685482,
+          "Flights": 515,
+          "HHI": 0.5687736827,
+          "Routes": 2,
+          "origin": "OTH"
+        },
+        {
+          "Effective destinations": 1.7980077628,
+          "Flights": 1086,
+          "HHI": 0.5561711249,
+          "Routes": 2,
+          "origin": "OTZ"
+        },
+        {
+          "Effective destinations": 1.0015491857,
+          "Flights": 1292,
+          "HHI": 0.9984532105,
+          "Routes": 2,
+          "origin": "OXR"
+        },
+        {
+          "Effective destinations": 13.6247116164,
+          "Flights": 27822,
+          "HHI": 0.0733960489,
+          "Routes": 25,
+          "origin": "PBI"
+        },
+        {
+          "Effective destinations": 24.3098912945,
+          "Flights": 57860,
+          "HHI": 0.0411355192,
+          "Routes": 45,
+          "origin": "PDX"
+        },
+        {
+          "Effective destinations": 1.9422513734,
+          "Flights": 3875,
+          "HHI": 0.5148664142,
+          "Routes": 4,
+          "origin": "PFN"
+        },
+        {
+          "Effective destinations": 2.2042621169,
+          "Flights": 6406,
+          "HHI": 0.4536665546,
+          "Routes": 6,
+          "origin": "PHF"
+        },
+        {
+          "Effective destinations": 28.7468590288,
+          "Flights": 100499,
+          "HHI": 0.0347864092,
+          "Routes": 61,
+          "origin": "PHL"
+        },
+        {
+          "Effective destinations": 44.7832806234,
+          "Flights": 199408,
+          "HHI": 0.022329762,
+          "Routes": 88,
+          "origin": "PHX"
+        },
+        {
+          "Effective destinations": 2.5883798158,
+          "Flights": 5581,
+          "HHI": 0.3863420638,
+          "Routes": 7,
+          "origin": "PIA"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1659,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "PIH"
+        },
+        {
+          "Effective destinations": 1.9230769231,
+          "Flights": 5,
+          "HHI": 0.52,
+          "Routes": 2,
+          "origin": "PIR"
+        },
+        {
+          "Effective destinations": 18.275545913,
+          "Flights": 41800,
+          "HHI": 0.0547179277,
+          "Routes": 34,
+          "origin": "PIT"
+        },
+        {
+          "Effective destinations": 1.0076044528,
+          "Flights": 264,
+          "HHI": 0.9924529385,
+          "Routes": 2,
+          "origin": "PLN"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 728,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "PMD"
+        },
+        {
+          "Effective destinations": 3.5059702322,
+          "Flights": 9497,
+          "HHI": 0.2852277497,
+          "Routes": 9,
+          "origin": "PNS"
+        },
+        {
+          "Effective destinations": 1.8749794183,
+          "Flights": 2541,
+          "HHI": 0.5333391877,
+          "Routes": 3,
+          "origin": "PSC"
+        },
+        {
+          "Effective destinations": 2.3512099951,
+          "Flights": 755,
+          "HHI": 0.4253129249,
+          "Routes": 4,
+          "origin": "PSE"
+        },
+        {
+          "Effective destinations": 1.9999962159,
+          "Flights": 727,
+          "HHI": 0.500000946,
+          "Routes": 2,
+          "origin": "PSG"
+        },
+        {
+          "Effective destinations": 8.0130875672,
+          "Flights": 11979,
+          "HHI": 0.1247958408,
+          "Routes": 16,
+          "origin": "PSP"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 2,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "PUB"
+        },
+        {
+          "Effective destinations": 11.9965295062,
+          "Flights": 22509,
+          "HHI": 0.083357441,
+          "Routes": 22,
+          "origin": "PVD"
+        },
+        {
+          "Effective destinations": 7.1734292453,
+          "Flights": 6897,
+          "HHI": 0.1394033406,
+          "Routes": 13,
+          "origin": "PWM"
+        },
+        {
+          "Effective destinations": 2.5761892015,
+          "Flights": 4161,
+          "HHI": 0.3881702475,
+          "Routes": 5,
+          "origin": "RAP"
+        },
+        {
+          "Effective destinations": 1.0023816593,
+          "Flights": 1682,
+          "HHI": 0.9976239995,
+          "Routes": 3,
+          "origin": "RDD"
+        },
+        {
+          "Effective destinations": 2.7353118282,
+          "Flights": 3434,
+          "HHI": 0.3655890307,
+          "Routes": 5,
+          "origin": "RDM"
+        },
+        {
+          "Effective destinations": 23.4162850355,
+          "Flights": 60179,
+          "HHI": 0.0427053223,
+          "Routes": 43,
+          "origin": "RDU"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 290,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "RFD"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 221,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "RHI"
+        },
+        {
+          "Effective destinations": 10.0460893821,
+          "Flights": 19977,
+          "HHI": 0.0995412207,
+          "Routes": 22,
+          "origin": "RIC"
+        },
+        {
+          "Effective destinations": 2.148577634,
+          "Flights": 954,
+          "HHI": 0.4654241877,
+          "Routes": 3,
+          "origin": "RKS"
+        },
+        {
+          "Effective destinations": 11.9017165388,
+          "Flights": 24286,
+          "HHI": 0.0840214936,
+          "Routes": 24,
+          "origin": "RNO"
+        },
+        {
+          "Effective destinations": 3.2031123779,
+          "Flights": 3720,
+          "HHI": 0.3121963522,
+          "Routes": 8,
+          "origin": "ROA"
+        },
+        {
+          "Effective destinations": 8.7682264119,
+          "Flights": 14264,
+          "HHI": 0.1140481499,
+          "Routes": 17,
+          "origin": "ROC"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 961,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "ROW"
+        },
+        {
+          "Effective destinations": 1.7873910068,
+          "Flights": 3353,
+          "HHI": 0.5594746735,
+          "Routes": 3,
+          "origin": "RST"
+        },
+        {
+          "Effective destinations": 16.4450762756,
+          "Flights": 27136,
+          "HHI": 0.0608084744,
+          "Routes": 35,
+          "origin": "RSW"
+        },
+        {
+          "Effective destinations": 19.6608418992,
+          "Flights": 93775,
+          "HHI": 0.0508625218,
+          "Routes": 54,
+          "origin": "SAN"
+        },
+        {
+          "Effective destinations": 17.3247896943,
+          "Flights": 45270,
+          "HHI": 0.0577207584,
+          "Routes": 43,
+          "origin": "SAT"
+        },
+        {
+          "Effective destinations": 7.6644491349,
+          "Flights": 13774,
+          "HHI": 0.1304725209,
+          "Routes": 16,
+          "origin": "SAV"
+        },
+        {
+          "Effective destinations": 4.5140243874,
+          "Flights": 12568,
+          "HHI": 0.2215318116,
+          "Routes": 10,
+          "origin": "SBA"
+        },
+        {
+          "Effective destinations": 3.1344186381,
+          "Flights": 5319,
+          "HHI": 0.3190384296,
+          "Routes": 5,
+          "origin": "SBN"
+        },
+        {
+          "Effective destinations": 3.0082048554,
+          "Flights": 5846,
+          "HHI": 0.3324241693,
+          "Routes": 8,
+          "origin": "SBP"
+        },
+        {
+          "Effective destinations": 1.9999962159,
+          "Flights": 727,
+          "HHI": 0.500000946,
+          "Routes": 2,
+          "origin": "SCC"
+        },
+        {
+          "Effective destinations": 1.5674627844,
+          "Flights": 645,
+          "HHI": 0.6379736795,
+          "Routes": 3,
+          "origin": "SCE"
+        },
+        {
+          "Effective destinations": 14.4488849136,
+          "Flights": 22458,
+          "HHI": 0.069209493,
+          "Routes": 28,
+          "origin": "SDF"
+        },
+        {
+          "Effective destinations": 29.3104327727,
+          "Flights": 109069,
+          "HHI": 0.0341175447,
+          "Routes": 56,
+          "origin": "SEA"
+        },
+        {
+          "Effective destinations": 31.1774528361,
+          "Flights": 140587,
+          "HHI": 0.0320744612,
+          "Routes": 74,
+          "origin": "SFO"
+        },
+        {
+          "Effective destinations": 5.0308505554,
+          "Flights": 10087,
+          "HHI": 0.1987735451,
+          "Routes": 11,
+          "origin": "SGF"
+        },
+        {
+          "Effective destinations": 1.5196917894,
+          "Flights": 3319,
+          "HHI": 0.6580281653,
+          "Routes": 6,
+          "origin": "SGU"
+        },
+        {
+          "Effective destinations": 3.5246896116,
+          "Flights": 8079,
+          "HHI": 0.2837129252,
+          "Routes": 6,
+          "origin": "SHV"
+        },
+        {
+          "Effective destinations": 2.4226316781,
+          "Flights": 1332,
+          "HHI": 0.4127742607,
+          "Routes": 3,
+          "origin": "SIT"
+        },
+        {
+          "Effective destinations": 13.7892809471,
+          "Flights": 57136,
+          "HHI": 0.0725200976,
+          "Routes": 30,
+          "origin": "SJC"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1316,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "SJT"
+        },
+        {
+          "Effective destinations": 11.7440482279,
+          "Flights": 21676,
+          "HHI": 0.0851495141,
+          "Routes": 23,
+          "origin": "SJU"
+        },
+        {
+          "Effective destinations": 47.3431188958,
+          "Flights": 139088,
+          "HHI": 0.0211223938,
+          "Routes": 114,
+          "origin": "SLC"
+        },
+        {
+          "Effective destinations": 1.0082643217,
+          "Flights": 486,
+          "HHI": 0.9918034175,
+          "Routes": 2,
+          "origin": "SLE"
+        },
+        {
+          "Effective destinations": 16.9040639221,
+          "Flights": 53056,
+          "HHI": 0.0591573721,
+          "Routes": 37,
+          "origin": "SMF"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1681,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "SMX"
+        },
+        {
+          "Effective destinations": 13.6297435308,
+          "Flights": 47376,
+          "HHI": 0.0733689521,
+          "Routes": 26,
+          "origin": "SNA"
+        },
+        {
+          "Effective destinations": 1.2578024614,
+          "Flights": 1225,
+          "HHI": 0.7950374011,
+          "Routes": 2,
+          "origin": "SPI"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1834,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "SPS"
+        },
+        {
+          "Effective destinations": 3.3822348444,
+          "Flights": 6432,
+          "HHI": 0.2956624971,
+          "Routes": 16,
+          "origin": "SRQ"
+        },
+        {
+          "Effective destinations": 29.5926435991,
+          "Flights": 62733,
+          "HHI": 0.0337921821,
+          "Routes": 50,
+          "origin": "STL"
+        },
+        {
+          "Effective destinations": 6.4133855924,
+          "Flights": 2972,
+          "HHI": 0.1559238854,
+          "Routes": 9,
+          "origin": "STT"
+        },
+        {
+          "Effective destinations": 1.5050909724,
+          "Flights": 436,
+          "HHI": 0.6644116657,
+          "Routes": 5,
+          "origin": "STX"
+        },
+        {
+          "Effective destinations": 1.000696864,
+          "Flights": 2871,
+          "HHI": 0.9993036213,
+          "Routes": 2,
+          "origin": "SUN"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 122,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "SUX"
+        },
+        {
+          "Effective destinations": 4.2505075347,
+          "Flights": 4249,
+          "HHI": 0.2352660222,
+          "Routes": 8,
+          "origin": "SWF"
+        },
+        {
+          "Effective destinations": 9.3586882207,
+          "Flights": 12032,
+          "HHI": 0.1068525819,
+          "Routes": 15,
+          "origin": "SYR"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 194,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "TEX"
+        },
+        {
+          "Effective destinations": 4.0858874993,
+          "Flights": 5912,
+          "HHI": 0.2447448688,
+          "Routes": 8,
+          "origin": "TLH"
+        },
+        {
+          "Effective destinations": 1.2119795163,
+          "Flights": 1478,
+          "HHI": 0.825096453,
+          "Routes": 3,
+          "origin": "TOL"
+        },
+        {
+          "Effective destinations": 32.9510119088,
+          "Flights": 78179,
+          "HHI": 0.0303480817,
+          "Routes": 62,
+          "origin": "TPA"
+        },
+        {
+          "Effective destinations": 1.3446181688,
+          "Flights": 2117,
+          "HHI": 0.7437055539,
+          "Routes": 4,
+          "origin": "TRI"
+        },
+        {
+          "Effective destinations": 13.7561399238,
+          "Flights": 23459,
+          "HHI": 0.0726948116,
+          "Routes": 31,
+          "origin": "TUL"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 10,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "TUP"
+        },
+        {
+          "Effective destinations": 12.5578515807,
+          "Flights": 26661,
+          "HHI": 0.0796314556,
+          "Routes": 30,
+          "origin": "TUS"
+        },
+        {
+          "Effective destinations": 2.4072943575,
+          "Flights": 4262,
+          "HHI": 0.4154041224,
+          "Routes": 7,
+          "origin": "TVC"
+        },
+        {
+          "Effective destinations": 1.003316133,
+          "Flights": 1813,
+          "HHI": 0.9966948274,
+          "Routes": 3,
+          "origin": "TWF"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1250,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "TXK"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 1585,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "TYR"
+        },
+        {
+          "Effective destinations": 9.5210573368,
+          "Flights": 14004,
+          "HHI": 0.1050303516,
+          "Routes": 16,
+          "origin": "TYS"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 938,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "VLD"
+        },
+        {
+          "Effective destinations": 3.2120439009,
+          "Flights": 6820,
+          "HHI": 0.311328248,
+          "Routes": 7,
+          "origin": "VPS"
+        },
+        {
+          "Effective destinations": 1.9999962159,
+          "Flights": 727,
+          "HHI": 0.500000946,
+          "Routes": 2,
+          "origin": "WRG"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 264,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "WYS"
+        },
+        {
+          "Effective destinations": 7.7001790136,
+          "Flights": 14112,
+          "HHI": 0.1298671107,
+          "Routes": 23,
+          "origin": "XNA"
+        },
+        {
+          "Effective destinations": 1.999996195,
+          "Flights": 725,
+          "HHI": 0.5000009512,
+          "Routes": 2,
+          "origin": "YAK"
+        },
+        {
+          "Effective destinations": 1.0,
+          "Flights": 340,
+          "HHI": 1.0,
+          "Routes": 1,
+          "origin": "YKM"
+        },
+        {
+          "Effective destinations": 2.8568646946,
+          "Flights": 3871,
+          "HHI": 0.3500340782,
+          "Routes": 6,
+          "origin": "YUM"
+        }
+      ],
+      "title": "Outbound coverage by airport"
+    }
+  ],
+  "takeaway": "ATL led this snapshot by flight count. Its 173 nonstop destinations had the same concentration as 95.9 equal-sized routes."
+}

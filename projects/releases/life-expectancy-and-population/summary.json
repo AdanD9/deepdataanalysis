@@ -1,0 +1,194 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "line",
+        "series": [
+          {
+            "name": "Population weighted",
+            "values": [
+              48.94424,
+              52.12189,
+              52.32438,
+              56.98431,
+              59.51478,
+              61.23726,
+              62.88176,
+              64.41635,
+              65.6459,
+              66.84934,
+              67.83904,
+              68.91909
+            ]
+          },
+          {
+            "name": "Country weighted",
+            "values": [
+              49.05762,
+              51.5074,
+              53.60925,
+              55.67829,
+              57.64739,
+              59.57016,
+              61.5332,
+              63.21261,
+              64.16034,
+              65.01468,
+              65.69492,
+              67.00742
+            ]
+          }
+        ],
+        "summary": "Equal country weights and population weights answer two different questions about the same sample.",
+        "unit": "",
+        "x": [
+          "1952",
+          "1957",
+          "1962",
+          "1967",
+          "1972",
+          "1977",
+          "1982",
+          "1987",
+          "1992",
+          "1997",
+          "2002",
+          "2007"
+        ],
+        "xLabel": "Year",
+        "yLabel": "Life expectancy (years)"
+      },
+      "title": "Life expectancy over time"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Years",
+            "values": [
+              22.48801,
+              -2.51316,
+              19.97486
+            ]
+          }
+        ],
+        "summary": "Across 142 countries, the population-weighted average rose by 20.0 years. Within-country gains contributed 22.5 years.",
+        "unit": "",
+        "x": [
+          "Within",
+          "Mix",
+          "Net"
+        ],
+        "xLabel": "Component",
+        "yLabel": "Change (years)"
+      },
+      "title": "Change decomposed"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Weighted change",
+            "values": [
+              15.76468,
+              15.12069,
+              26.50272,
+              12.98517,
+              11.89175
+            ]
+          }
+        ],
+        "summary": "Each region uses its own population weights in both endpoint years.",
+        "unit": "",
+        "x": [
+          "Africa",
+          "Americas",
+          "Asia",
+          "Europe",
+          "Oceania"
+        ],
+        "xLabel": "Continent",
+        "yLabel": "Change (years)"
+      },
+      "title": "Changes by continent"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Component",
+        "Years"
+      ],
+      "rows": [
+        {
+          "Component": "Within countries",
+          "Years": 22.4880134882
+        },
+        {
+          "Component": "Population mix",
+          "Years": -2.513157702
+        },
+        {
+          "Component": "Net change",
+          "Years": 19.9748557861
+        }
+      ],
+      "title": "Endpoints and weighting decomposition"
+    },
+    {
+      "columns": [
+        "Continent",
+        "Countries",
+        "1952 weighted",
+        "2007 weighted",
+        "Change"
+      ],
+      "rows": [
+        {
+          "1952 weighted": 38.799727975,
+          "2007 weighted": 54.5644105756,
+          "Change": 15.7646826005,
+          "Continent": "Africa",
+          "Countries": 52
+        },
+        {
+          "1952 weighted": 60.2359897329,
+          "2007 weighted": 75.3566822274,
+          "Change": 15.1206924945,
+          "Continent": "Americas",
+          "Countries": 25
+        },
+        {
+          "1952 weighted": 42.9411433816,
+          "2007 weighted": 69.4438630421,
+          "Change": 26.5027196605,
+          "Continent": "Asia",
+          "Countries": 33
+        },
+        {
+          "1952 weighted": 64.9053961792,
+          "2007 weighted": 77.8905708107,
+          "Change": 12.9851746315,
+          "Continent": "Europe",
+          "Countries": 30
+        },
+        {
+          "1952 weighted": 69.1704018414,
+          "2007 weighted": 81.0621540097,
+          "Change": 11.8917521683,
+          "Continent": "Oceania",
+          "Countries": 2
+        }
+      ],
+      "title": "Changes by continent"
+    }
+  ],
+  "takeaway": "Across 142 countries, the population-weighted average rose by 20.0 years. Within-country gains contributed 22.5 years."
+}

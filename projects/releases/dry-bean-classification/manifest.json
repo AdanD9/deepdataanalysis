@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 123,
+      "sha256": "ab102d9672e42e7ee21d6f14ff985830cbb985431bc46d16c67c954eceff08fc"
+    },
+    "summary.json": {
+      "bytes": 6347,
+      "sha256": "0ff2c7c0d5b80abdf8e573662664b01cf4b47717bda0bdccf8d0cd4de44e111a"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 4738776,
+      "file": "dry-bean.zip",
+      "sha256": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+      "url": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "dry-bean-classification",
+  "run_id": "b38ef08b6ea7e84b",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

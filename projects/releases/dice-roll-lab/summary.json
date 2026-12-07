@@ -1,0 +1,16 @@
+{
+  "asset_count": 10,
+  "entry": "mini-projects/dice-roll-lab/index.html",
+  "files": [
+    "index.html",
+    "math/dice-roll-lab.html",
+    "math/math.css",
+    "math/plots.js",
+    "mini-projects/assets/site.css",
+    "mini-projects/dice-roll-lab/dice-math.js",
+    "mini-projects/dice-roll-lab/dice-table.css",
+    "mini-projects/dice-roll-lab/dice-table.js",
+    "mini-projects/dice-roll-lab/dice.js",
+    "mini-projects/dice-roll-lab/index.html"
+  ]
+}

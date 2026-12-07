@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1792,
+      "sha256": "aa3883e1b68e5847700d2d02af5c60b1911f0be6a0a5731c157348fee0570fcc"
+    },
+    "model.json": {
+      "bytes": 362,
+      "sha256": "1c7f77b7f67286bcdff57466e7392a3a98d9e8fe03111e7d5d5dd981bc8ada3a"
+    },
+    "results.csv": {
+      "bytes": 234,
+      "sha256": "1d2729b6508d125563eb513cb0272d3c38977c530a55f3e851926a5b0099ab4e"
+    },
+    "sample-input.csv": {
+      "bytes": 119,
+      "sha256": "9603d3e0f812c0cb0a678ac47576f957c4fde91d34cd105155cb16dc065a7092"
+    },
+    "summary.json": {
+      "bytes": 4434,
+      "sha256": "621466fba36ceb5fd3b56b0751e87fbf7e93373eb67fb41290333d0caa3860e4"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 12245,
+      "file": "historical-stocks.csv",
+      "sha256": "f9953ac6693e587476b4ebf2f0b00d9bb95371ca8c39da4cc6155077b3e417cd",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/stocks.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "equity-volatility",
+  "run_id": "52f3d614112c8440",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

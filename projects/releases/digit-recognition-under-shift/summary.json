@@ -1,0 +1,336 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Logistic",
+            "values": [
+              96.88889,
+              44.22222,
+              92.22222
+            ]
+          },
+          {
+            "name": "RBF SVM",
+            "values": [
+              99.11111,
+              53.11111,
+              97.77778
+            ]
+          },
+          {
+            "name": "RBF SVM + shifts",
+            "values": [
+              98.66667,
+              99.55556,
+              96.66667
+            ]
+          }
+        ],
+        "summary": "A one-pixel shift lowered RBF SVM accuracy by 46.0 percentage points. Adding shifted copies to training raised accuracy on those shifted test images to 99.6%.",
+        "unit": "%",
+        "x": [
+          "Clean",
+          "Shifted right",
+          "Pixel noise"
+        ],
+        "xLabel": "Test image variant",
+        "yLabel": "Accuracy (%)"
+      },
+      "title": "Accuracy by test condition"
+    },
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Logistic",
+            "values": [
+              97.77778,
+              91.30435,
+              100.0,
+              100.0,
+              100.0,
+              95.65217,
+              97.77778,
+              100.0,
+              93.02326,
+              93.33333
+            ]
+          },
+          {
+            "name": "RBF SVM",
+            "values": [
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              97.82609,
+              100.0,
+              100.0,
+              95.34884,
+              97.77778
+            ]
+          },
+          {
+            "name": "RBF SVM + shifts",
+            "values": [
+              97.77778,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              97.82609,
+              100.0,
+              100.0,
+              93.02326,
+              97.77778
+            ]
+          }
+        ],
+        "summary": "Clean test images are grouped by their actual digit.",
+        "unit": "%",
+        "x": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "xLabel": "True digit",
+        "yLabel": "Recall (%)"
+      },
+      "title": "Clean recall by digit"
+    },
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Logistic",
+            "values": [
+              0.0,
+              41.30435,
+              72.72727,
+              71.73913,
+              80.0,
+              15.21739,
+              4.44444,
+              95.55556,
+              9.30233,
+              51.11111
+            ]
+          },
+          {
+            "name": "RBF SVM",
+            "values": [
+              0.0,
+              97.82609,
+              84.09091,
+              63.04348,
+              57.77778,
+              10.86957,
+              42.22222,
+              91.11111,
+              23.25581,
+              60.0
+            ]
+          },
+          {
+            "name": "RBF SVM + shifts",
+            "values": [
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              97.82609,
+              100.0,
+              100.0,
+              97.67442,
+              100.0
+            ]
+          }
+        ],
+        "summary": "Shifted right test images are grouped by their actual digit.",
+        "unit": "%",
+        "x": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "xLabel": "True digit",
+        "yLabel": "Recall (%)"
+      },
+      "title": "Shifted recall by digit"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "Test images",
+        "Accuracy",
+        "Macro F1"
+      ],
+      "rows": [
+        {
+          "Accuracy": 0.9688888889,
+          "Macro F1": 0.9687746225,
+          "Model": "Logistic",
+          "Test images": "Clean"
+        },
+        {
+          "Accuracy": 0.4422222222,
+          "Macro F1": 0.3843511301,
+          "Model": "Logistic",
+          "Test images": "Shifted right"
+        },
+        {
+          "Accuracy": 0.9222222222,
+          "Macro F1": 0.9214537378,
+          "Model": "Logistic",
+          "Test images": "Pixel noise"
+        },
+        {
+          "Accuracy": 0.9911111111,
+          "Macro F1": 0.9910713636,
+          "Model": "RBF SVM",
+          "Test images": "Clean"
+        },
+        {
+          "Accuracy": 0.5311111111,
+          "Macro F1": 0.4893529813,
+          "Model": "RBF SVM",
+          "Test images": "Shifted right"
+        },
+        {
+          "Accuracy": 0.9777777778,
+          "Macro F1": 0.9776979122,
+          "Model": "RBF SVM",
+          "Test images": "Pixel noise"
+        },
+        {
+          "Accuracy": 0.9866666667,
+          "Macro F1": 0.9865400928,
+          "Model": "RBF SVM + shifts",
+          "Test images": "Clean"
+        },
+        {
+          "Accuracy": 0.9955555556,
+          "Macro F1": 0.9955504584,
+          "Model": "RBF SVM + shifts",
+          "Test images": "Shifted right"
+        },
+        {
+          "Accuracy": 0.9666666667,
+          "Macro F1": 0.9665131638,
+          "Model": "RBF SVM + shifts",
+          "Test images": "Pixel noise"
+        }
+      ],
+      "title": "Same 450 test images under three conditions"
+    },
+    {
+      "columns": [
+        "Digit",
+        "Logistic · shifted recall (%)",
+        "RBF SVM · shifted recall (%)",
+        "RBF SVM + shifts · shifted recall (%)"
+      ],
+      "rows": [
+        {
+          "Digit": 0,
+          "Logistic · shifted recall (%)": 0.0,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 0.0
+        },
+        {
+          "Digit": 1,
+          "Logistic · shifted recall (%)": 41.3043478261,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 97.8260869565
+        },
+        {
+          "Digit": 2,
+          "Logistic · shifted recall (%)": 72.7272727273,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 84.0909090909
+        },
+        {
+          "Digit": 3,
+          "Logistic · shifted recall (%)": 71.7391304348,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 63.0434782609
+        },
+        {
+          "Digit": 4,
+          "Logistic · shifted recall (%)": 80.0,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 57.7777777778
+        },
+        {
+          "Digit": 5,
+          "Logistic · shifted recall (%)": 15.2173913043,
+          "RBF SVM + shifts · shifted recall (%)": 97.8260869565,
+          "RBF SVM · shifted recall (%)": 10.8695652174
+        },
+        {
+          "Digit": 6,
+          "Logistic · shifted recall (%)": 4.4444444444,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 42.2222222222
+        },
+        {
+          "Digit": 7,
+          "Logistic · shifted recall (%)": 95.5555555556,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 91.1111111111
+        },
+        {
+          "Digit": 8,
+          "Logistic · shifted recall (%)": 9.3023255814,
+          "RBF SVM + shifts · shifted recall (%)": 97.6744186047,
+          "RBF SVM · shifted recall (%)": 23.2558139535
+        },
+        {
+          "Digit": 9,
+          "Logistic · shifted recall (%)": 51.1111111111,
+          "RBF SVM + shifts · shifted recall (%)": 100.0,
+          "RBF SVM · shifted recall (%)": 60.0
+        }
+      ],
+      "title": "Recall after the shift"
+    }
+  ],
+  "takeaway": "A one-pixel shift lowered RBF SVM accuracy by 46.0 percentage points. Adding shifted copies to training raised accuracy on those shifted test images to 99.6%."
+}

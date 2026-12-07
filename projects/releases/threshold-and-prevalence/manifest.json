@@ -1,0 +1,35 @@
+{
+  "files": {
+    "browser.zip": {
+      "bytes": 15420,
+      "sha256": "2577692d0e7d99baa4661eb9e74dec2da8e1c80d9f63efaedd1dd9efb6147911"
+    },
+    "summary.json": {
+      "bytes": 211,
+      "sha256": "f04b2c5649cd91f0ab437f13fc2cba45c5933228dc36f4640caa927ad730facc"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "math/threshold-and-prevalence.html",
+      "sha256": "abf0afa3ac00e9bc92aacce19335a39605044d6c09f0149fab2262ce0a5bdd3e"
+    },
+    {
+      "file": "math/math.css",
+      "sha256": "b27f91ef9937bd7ce5c0acf9450b39974bcda032ca15a16af97aa19b4ae9e221"
+    },
+    {
+      "file": "math/plots.js",
+      "sha256": "522b233cc0e3c5f367447dfe3a89bc62afb53e56617e69dd1460b5f1319caded"
+    },
+    {
+      "file": "math/data.js",
+      "sha256": "cdebe361f7d4d5412f1f61de75978f3332544c347fd64badc4617afd84821698"
+    }
+  ],
+  "kind": "browser",
+  "project": "threshold-and-prevalence",
+  "run_id": "6412791bfbcfd29c",
+  "runtime": {}
+}

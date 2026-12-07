@@ -1,0 +1,85 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Paired mean gain",
+            "values": [
+              136.1875,
+              174.0,
+              229.5,
+              197.66667
+            ]
+          }
+        ],
+        "summary": "Diet 3 had the highest observed 21-day mean gain, 229.5 g among chicks with both weights.",
+        "unit": "",
+        "x": [
+          "Diet 1",
+          "Diet 2",
+          "Diet 3",
+          "Diet 4"
+        ],
+        "xLabel": "Feed",
+        "yLabel": "Mean day-21 weight gain (g)"
+      },
+      "title": "Day-zero to day-21 weight change"
+    }
+  ],
+  "counts": {
+    "chicks": 50,
+    "complete_pairs": 45
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Feed",
+        "Enrolled",
+        "Paired endpoints",
+        "Mean gain (g)",
+        "95% low",
+        "95% high"
+      ],
+      "rows": [
+        {
+          "95% high": 166.2546875,
+          "95% low": 109.0625,
+          "Enrolled": 20,
+          "Feed": "Diet 1",
+          "Mean gain (g)": 136.1875,
+          "Paired endpoints": 16
+        },
+        {
+          "95% high": 220.705,
+          "95% low": 127.0975,
+          "Enrolled": 10,
+          "Feed": "Diet 2",
+          "Mean gain (g)": 174.0,
+          "Paired endpoints": 10
+        },
+        {
+          "95% high": 270.3075,
+          "95% low": 186.4975,
+          "Enrolled": 10,
+          "Feed": "Diet 3",
+          "Mean gain (g)": 229.5,
+          "Paired endpoints": 10
+        },
+        {
+          "95% high": 225.8916666667,
+          "95% low": 172.8888888889,
+          "Enrolled": 10,
+          "Feed": "Diet 4",
+          "Mean gain (g)": 197.6666666667,
+          "Paired endpoints": 9
+        }
+      ],
+      "title": "Day-zero to day-21 weight change"
+    }
+  ],
+  "takeaway": "Diet 3 had the highest observed 21-day mean gain, 229.5 g among chicks with both weights."
+}

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 638,
+      "sha256": "0e4d06b160e4c069c00f4e3a9591bd4c7be8139db423062f889435553244cdfb"
+    },
+    "summary.json": {
+      "bytes": 2651,
+      "sha256": "1dd5762887b836712cec93f65a625acc47c1e0670f49e1178650fac0fb3e53c2"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 1207180,
+      "file": "football-results.json",
+      "sha256": "89db986ec1fe0c2ef88cc56f6c7bfb22a4928735c4d6fc0055fc2745af316f3a",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/football.json"
+    }
+  ],
+  "kind": "batch",
+  "project": "football-home-advantage",
+  "run_id": "f51c4ec569441b51",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

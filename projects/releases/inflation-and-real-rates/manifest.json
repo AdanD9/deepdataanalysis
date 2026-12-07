@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 262,
+      "sha256": "82e158eed8c90b76d5d2d68f2576d38cab7e3827f7396915dc917025fb87a025"
+    },
+    "summary.json": {
+      "bytes": 1906,
+      "sha256": "9778d962f77b68802f097dfc5b5d51b2bd21ff8ebc234bbd180521774d046392"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 17829,
+      "file": "us-macrodata.csv",
+      "sha256": "d93c0d3a7a77ef83c3af14e46032bb1d02ae3a512b22ab94159a8ca226fcf708",
+      "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/6aa79f6eea597b547b5aa57cb642aaf188186a05/statsmodels/datasets/macrodata/macrodata.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "inflation-and-real-rates",
+  "run_id": "c77dffebd5839828",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

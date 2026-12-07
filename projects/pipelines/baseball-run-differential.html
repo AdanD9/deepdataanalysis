@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How close do runs scored and allowed get to a team’s actual win total?">
+  <title>What Run Differential Explains About Wins | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../sports/">Sports</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#225b86">
+    <header class="case-header">
+      <h1>What Run Differential Explains About Wins</h1>
+      <p>How close do runs scored and allowed get to a team’s actual win total?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>SABR Lahman Baseball Database</p></li>
+        <li><h3>Prepare</h3><p>Keep AL and NL team-seasons with at least 100 games. Derive win share from wins and losses and pair it with the season’s runs for and against.</p></li>
+        <li><h3>Evaluate</h3><p>Choose an exponent on 1980–2014 data. Compare a league midpoint, the classic exponent of two, and the fitted exponent on seasons since 2015.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">The fitted exponent was 1.90. On 210 later team-seasons its typical error was 3.3 wins per 162 games.</p><ul class="results-list"><li>Fit team seasons <strong>988</strong></li><li>Test team seasons <strong>210</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="What Run Differential Explains About Wins chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/baseball-run-differential.webp" alt="Season reconstruction error" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Wins per 162 games","values":[10.84083,3.47483,3.33962]}],"summary":"The fitted exponent was 1.90. On 210 later team-seasons its typical error was 3.3 wins per 162 games.","unit":"","x":["League midpoint","Classic exponent 2","Fit exponent"],"xLabel":"Method","yLabel":"Mean absolute win error"}]</script>
+      <p class="key-note">The large-error table shows teams whose record diverged most from the estimate. Both sides use full-season data, so this is a season reconstruction.</p>
+      <details open><summary>Season reconstruction error</summary>
+<div class="evidence-table" role="region" aria-label="Season reconstruction error" tabindex="0">
+        <table><thead><tr><th scope="col">Method</th><th scope="col">MAE (pp)</th><th scope="col">Wins per 162</th></tr></thead>
+        <tbody>
+          <tr><td>League midpoint</td><td>6.692</td><td>10.841</td></tr>
+          <tr><td>Classic exponent 2</td><td>2.145</td><td>3.475</td></tr>
+          <tr><td>Fit exponent</td><td>2.061</td><td>3.34</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Largest held-out gaps</summary>
+<div class="evidence-table" role="region" aria-label="Largest held-out gaps" tabindex="0">
+        <table><thead><tr><th scope="col">yearID</th><th scope="col">teamID</th><th scope="col">R</th><th scope="col">RA</th><th scope="col">Actual win %</th><th scope="col">Estimated win %</th><th scope="col">Actual minus estimated (pp)</th></tr></thead>
+        <tbody>
+          <tr><td>2,021</td><td>SEA</td><td>697</td><td>748</td><td>55.556</td><td>46.651</td><td>8.905</td></tr>
+          <tr><td>2,016</td><td>TEX</td><td>765</td><td>757</td><td>58.642</td><td>50.499</td><td>8.143</td></tr>
+          <tr><td>2,017</td><td>SDN</td><td>604</td><td>816</td><td>43.827</td><td>36.087</td><td>7.74</td></tr>
+          <tr><td>2,018</td><td>SEA</td><td>677</td><td>711</td><td>54.938</td><td>47.674</td><td>7.264</td></tr>
+          <tr><td>2,018</td><td>LAN</td><td>804</td><td>610</td><td>56.442</td><td>62.824</td><td>-6.382</td></tr>
+          <tr><td>2,016</td><td>PHI</td><td>610</td><td>796</td><td>43.827</td><td>37.621</td><td>6.206</td></tr>
+          <tr><td>2,017</td><td>NYA</td><td>858</td><td>660</td><td>56.173</td><td>62.21</td><td>-6.038</td></tr>
+          <tr><td>2,015</td><td>TOR</td><td>891</td><td>670</td><td>57.407</td><td>63.219</td><td>-5.812</td></tr>
+          <tr><td>2,015</td><td>OAK</td><td>694</td><td>729</td><td>41.975</td><td>47.665</td><td>-5.689</td></tr>
+          <tr><td>2,022</td><td>TEX</td><td>707</td><td>743</td><td>41.975</td><td>47.643</td><td>-5.667</td></tr>
+          <tr><td>2,016</td><td>TBA</td><td>672</td><td>713</td><td>41.975</td><td>47.19</td><td>-5.215</td></tr>
+          <tr><td>2,021</td><td>TOR</td><td>846</td><td>663</td><td>56.173</td><td>61.375</td><td>-5.202</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Expected win share from run totals</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>w</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>R</mi><mi>&#x003B3;</mi></msup></mrow><mrow><msup><mi>R</mi><mi>&#x003B3;</mi></msup><mo>&#x0002B;</mo><mi>R</mi><msup><mi>A</mi><mi>&#x003B3;</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat w=\frac{R^\gamma}{R^\gamma+RA^\gamma}</annotation></semantics></math></div>
+      <p>The exponent controls how quickly a difference in run scoring translates into a gap in expected wins.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run baseball-run-differential --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/baseball-run-differential/release.zip" download>Download release bundle</a><a href="../releases/baseball-run-differential/summary.json">Evidence JSON</a><a href="../releases/baseball-run-differential/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/baseball-run-differential/manifest.json">Release manifest</a> <code>5affd019ff721934</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Teams.csv">lahman-teams.csv</a></td><td>714,740 bytes</td><td><code>9d1c390df5d2a422…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

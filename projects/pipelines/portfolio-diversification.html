@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Did weights chosen on earlier data reduce volatility in the later period?">
+  <title>Diversification Under Historical Stress | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../finance/">Finance</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#196452">
+    <header class="case-header">
+      <h1>Diversification Under Historical Stress</h1>
+      <p>Did weights chosen on earlier data reduce volatility in the later period?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Vega historical stocks</p></li>
+        <li><h3>Prepare</h3><p>Align complete monthly returns for all five tickers. Estimate covariance from the first 65% of months, then freeze an equal-weight and a long-only minimum-variance mix.</p></li>
+        <li><h3>Evaluate</h3><p>Require weights to sum to one and cap any position at 60%. Replay monthly rebalancing on the later observations and measure realized volatility and drawdown.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Across 24 later months, equal-weight volatility was 28.3% annualized and the training-period minimum-variance mix was 22.0%.</p><ul class="results-list"><li>Fit months <strong>43</strong></li><li>Held-out months <strong>24</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Diversification Under Historical Stress chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/portfolio-diversification.webp" alt="Drawdown by month" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"line","series":[{"name":"Equal weight","values":[0.0,0.0,-8.57368,-10.30958,-8.10333,-19.60602,-31.47095,-42.20765,-40.2967,-37.05091,-36.40747,-29.65362,-21.22467,-18.4749,-14.36942,-8.50678,-7.08246,0.0,0.0,0.0,0.0,-8.84043,-7.57776,-3.26746]},{"name":"Minimum variance","values":[0.0,0.0,-6.67289,-4.84608,-5.48541,-9.23885,-25.98067,-34.27877,-33.66552,-32.36729,-33.10068,-27.7626,-21.80119,-18.88866,-15.95514,-9.43898,-7.24758,-4.71515,-1.24263,0.0,0.0,-7.37365,-4.30213,-4.48827]}],"summary":"Across 24 later months, equal-weight volatility was 28.3% annualized and the training-period minimum-variance mix was 22.0%.","unit":"%","x":["Apr 08","May 08","Jun 08","Jul 08","Aug 08","Sep 08","Oct 08","Nov 08","Dec 08","Jan 09","Feb 09","Mar 09","Apr 09","May 09","Jun 09","Jul 09","Aug 09","Sep 09","Oct 09","Nov 09","Dec 09","Jan 10","Feb 10","Mar 10"],"xLabel":"Test month","yLabel":"Decline from peak (%)"}]</script>
+      <p class="key-note">The drawdown view shows when each mix fell below its previous peak. Results are gross of trading costs and use this fixed historical universe.</p>
+      <details open><summary>Holdout risk</summary>
+<div class="evidence-table" role="region" aria-label="Holdout risk" tabindex="0">
+        <table><thead><tr><th scope="col">Allocation</th><th scope="col">Annualized volatility (%)</th><th scope="col">Worst drawdown (%)</th><th scope="col">Total change (%)</th></tr></thead>
+        <tbody>
+          <tr><td>Equal weight</td><td>28.327</td><td>-42.208</td><td>40.081</td></tr>
+          <tr><td>Minimum variance</td><td>22.023</td><td>-34.279</td><td>13.931</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Frozen allocation weights</summary>
+<div class="evidence-table" role="region" aria-label="Frozen allocation weights" tabindex="0">
+        <table><thead><tr><th scope="col">Ticker</th><th scope="col">Equal weight</th><th scope="col">Minimum variance</th></tr></thead>
+        <tbody>
+          <tr><td>AAPL</td><td>0.2</td><td>0</td></tr>
+          <tr><td>AMZN</td><td>0.2</td><td>0</td></tr>
+          <tr><td>GOOG</td><td>0.2</td><td>0.065</td></tr>
+          <tr><td>IBM</td><td>0.2</td><td>0.6</td></tr>
+          <tr><td>MSFT</td><td>0.2</td><td>0.335</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Variance of a fixed allocation</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>&#x003C3;</mi><mi>p</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><msup><mi>w</mi><mo>&#x022A4;</mo></msup><mi>&#x003A3;</mi><mi>w</mi><mo>&#x0002C;</mo><mspace width="1em" /><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_p^2=w^\top\Sigma w,\quad \sum_i w_i=1</annotation></semantics></math></div>
+      <p>Weights interact through the covariance matrix. A mix can have lower variance even if some holdings are volatile.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run portfolio-diversification --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/portfolio-diversification/release.zip" download>Download release bundle</a><a href="../releases/portfolio-diversification/summary.json">Evidence JSON</a><a href="../releases/portfolio-diversification/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/stocks/">Vega historical stocks</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/portfolio-diversification/manifest.json">Release manifest</a> <code>9b475402bcae057d</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/stocks.csv">historical-stocks.csv</a></td><td>12,245 bytes</td><td><code>f9953ac6693e5874…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

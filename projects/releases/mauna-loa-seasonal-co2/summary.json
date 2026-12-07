@@ -1,0 +1,265 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          310,
+          375
+        ],
+        "kind": "line",
+        "series": [
+          {
+            "name": "Mauna Loa",
+            "values": [
+              319.97833,
+              321.39708,
+              322.15042,
+              322.99708,
+              324.5575,
+              325.67083,
+              326.26,
+              327.43333,
+              329.6425,
+              330.19417,
+              331.0775,
+              332.11333,
+              333.88167,
+              335.48458,
+              336.80875,
+              338.61542,
+              339.91292,
+              341.06917,
+              342.73417,
+              344.3975,
+              345.82625,
+              347.06958,
+              348.91125,
+              351.44958,
+              352.87375,
+              354.14083,
+              355.55042,
+              356.33958,
+              356.99917,
+              358.86083,
+              360.83208,
+              362.59167,
+              363.70042,
+              366.61417,
+              368.225,
+              369.36083,
+              370.85375
+            ]
+          }
+        ],
+        "summary": "The annual mean increased by 50.9 ppm from 1965 to 2001. The average seasonal peak-to-trough swing was 5.6 ppm.",
+        "unit": "",
+        "x": [
+          "1965",
+          "1966",
+          "1967",
+          "1968",
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976",
+          "1977",
+          "1978",
+          "1979",
+          "1980",
+          "1981",
+          "1982",
+          "1983",
+          "1984",
+          "1985",
+          "1986",
+          "1987",
+          "1988",
+          "1989",
+          "1990",
+          "1991",
+          "1992",
+          "1993",
+          "1994",
+          "1995",
+          "1996",
+          "1997",
+          "1998",
+          "1999",
+          "2000",
+          "2001"
+        ],
+        "xLabel": "Year",
+        "yLabel": "Annual mean CO₂ (ppm)"
+      },
+      "title": "Annual levels"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "line",
+        "series": [
+          {
+            "name": "Seasonal anomaly",
+            "values": [
+              -0.63812,
+              0.13053,
+              1.05945,
+              2.27012,
+              2.76539,
+              2.21931,
+              0.78458,
+              -1.18758,
+              -2.83461,
+              -2.79947,
+              -1.52798,
+              -0.24163
+            ]
+          }
+        ],
+        "summary": "Subtracting each year's mean makes the monthly cycle visible.",
+        "unit": "",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "xLabel": "Month",
+        "yLabel": "Mean departure from annual level (ppm)"
+      },
+      "title": "Seasonal cycle"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Trend",
+            "values": [
+              1.13319,
+              1.48639,
+              1.43957,
+              1.71885
+            ]
+          }
+        ],
+        "summary": "Each rate is a separate least-squares fit to annual means within that window.",
+        "unit": "",
+        "x": [
+          "1965–1974",
+          "1975–1984",
+          "1985–1994",
+          "1995–2001"
+        ],
+        "xLabel": "Fit window",
+        "yLabel": "Trend (ppm/year)"
+      },
+      "title": "Trend by fit window"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Years",
+        "Annual observations",
+        "Trend (ppm/year)"
+      ],
+      "rows": [
+        {
+          "Annual observations": 10,
+          "Trend (ppm/year)": 1.1331944444,
+          "Years": "1965–1974"
+        },
+        {
+          "Annual observations": 10,
+          "Trend (ppm/year)": 1.4863939394,
+          "Years": "1975–1984"
+        },
+        {
+          "Annual observations": 10,
+          "Trend (ppm/year)": 1.4395732323,
+          "Years": "1985–1994"
+        },
+        {
+          "Annual observations": 7,
+          "Trend (ppm/year)": 1.7188541667,
+          "Years": "1995–2001"
+        }
+      ],
+      "title": "Annual trend by fit window"
+    },
+    {
+      "columns": [
+        "Month",
+        "Anomaly"
+      ],
+      "rows": [
+        {
+          "Anomaly": -0.6381193694,
+          "Month": "Jan"
+        },
+        {
+          "Anomaly": 0.1305292793,
+          "Month": "Feb"
+        },
+        {
+          "Anomaly": 1.0594481982,
+          "Month": "Mar"
+        },
+        {
+          "Anomaly": 2.2701238739,
+          "Month": "Apr"
+        },
+        {
+          "Anomaly": 2.7653941441,
+          "Month": "May"
+        },
+        {
+          "Anomaly": 2.2193130631,
+          "Month": "Jun"
+        },
+        {
+          "Anomaly": 0.7845833333,
+          "Month": "Jul"
+        },
+        {
+          "Anomaly": -1.1875788288,
+          "Month": "Aug"
+        },
+        {
+          "Anomaly": -2.8346058559,
+          "Month": "Sep"
+        },
+        {
+          "Anomaly": -2.7994707207,
+          "Month": "Oct"
+        },
+        {
+          "Anomaly": -1.5279842342,
+          "Month": "Nov"
+        },
+        {
+          "Anomaly": -0.2416328829,
+          "Month": "Dec"
+        }
+      ],
+      "title": "Average seasonal cycle"
+    }
+  ],
+  "takeaway": "The annual mean increased by 50.9 ppm from 1965 to 2001. The average seasonal peak-to-trough swing was 5.6 ppm."
+}

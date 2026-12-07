@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 2017,
+      "sha256": "327926d7d4ca97a12571ab4acbb85626455a4471b139cb996f49263280aa6101"
+    },
+    "model.json": {
+      "bytes": 513,
+      "sha256": "82a268be8eb3f3c5744dc2eb0c559722d89f183cdc2c4a787038227e4840aec6"
+    },
+    "results.csv": {
+      "bytes": 248,
+      "sha256": "82a3a70dde2feb769166745cbd5935906a5c8f5e25c44e1da1e7d1cd2278c7e0"
+    },
+    "sample-input.csv": {
+      "bytes": 80,
+      "sha256": "31ecfe92c64fcbfa46374350c7843f7a5e922ad3e75a42eade9360ff4154906b"
+    },
+    "summary.json": {
+      "bytes": 4068,
+      "sha256": "f97597574473c90fb37478941160eff6afd356aab294507efe4aca7f2845f22a"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 232590,
+      "file": "doctor-visits.csv",
+      "sha256": "156452d7b7e2d5c8758517f33c19dd15443f5ab180bdefabae6da94413bd0bad",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/DoctorVisits.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "doctor-visit-demand",
+  "run_id": "ad2d08bd60df906c",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

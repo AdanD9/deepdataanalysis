@@ -1,0 +1,165 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "MAE",
+            "values": [
+              2.42438,
+              1.17086,
+              1.23128
+            ]
+          }
+        ],
+        "summary": "Time holdout from 2013 used 2,325 held-out rows. Ridge gave the lowest MAE (1.171 K/9). The baseline scored 2.424 K/9.",
+        "unit": "",
+        "x": [
+          "Training median",
+          "Ridge",
+          "Boosted trees"
+        ],
+        "xLabel": "Model",
+        "yLabel": "MAE"
+      },
+      "title": "Held-out comparison"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Mean observed",
+            "values": [
+              6.19424,
+              7.80527,
+              9.09424,
+              11.35583
+            ]
+          },
+          {
+            "name": "Mean prediction",
+            "values": [
+              6.72356,
+              7.66639,
+              8.27238,
+              9.49469
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "",
+        "x": [
+          "Group 1",
+          "Group 2",
+          "Group 3",
+          "Group 4"
+        ],
+        "xLabel": "Test outcomes from low to high",
+        "yLabel": "Mean outcome"
+      },
+      "title": "Released model errors by test outcome band"
+    }
+  ],
+  "counts": {
+    "fit_rows": 6549,
+    "test_rows": 2325
+  },
+  "model": {
+    "fields": [
+      {
+        "name": "SO_per_nine",
+        "type": "number"
+      },
+      {
+        "name": "BB_per_nine",
+        "type": "number"
+      },
+      {
+        "name": "HR_per_nine",
+        "type": "number"
+      },
+      {
+        "name": "IPouts",
+        "type": "number"
+      }
+    ],
+    "model": "Ridge",
+    "task": "regression"
+  },
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "MAE",
+        "RMSE",
+        "Mean signed error"
+      ],
+      "rows": [
+        {
+          "MAE": 2.4243789633,
+          "Mean signed error": -2.2318814769,
+          "Model": "Training median",
+          "RMSE": 3.033521043
+        },
+        {
+          "MAE": 1.1708599453,
+          "Mean signed error": -0.5726672435,
+          "Model": "Ridge",
+          "RMSE": 1.5250593894
+        },
+        {
+          "MAE": 1.2312764258,
+          "Mean signed error": -0.6188352828,
+          "Model": "Boosted trees",
+          "RMSE": 1.6056948265
+        }
+      ],
+      "title": "Holdout model comparison"
+    },
+    {
+      "columns": [
+        "Observed band",
+        "Rows",
+        "Mean observed",
+        "Mean prediction",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "MAE": 0.8520351318,
+          "Mean observed": 6.1942382161,
+          "Mean prediction": 6.7235585477,
+          "Observed band": "Group 1",
+          "Rows": 582
+        },
+        {
+          "MAE": 0.7902940111,
+          "Mean observed": 7.8052731182,
+          "Mean prediction": 7.6663906932,
+          "Observed band": "Group 2",
+          "Rows": 581
+        },
+        {
+          "MAE": 1.0914746666,
+          "Mean observed": 9.094241358,
+          "Mean prediction": 8.2723797337,
+          "Observed band": "Group 3",
+          "Rows": 581
+        },
+        {
+          "MAE": 1.9501847235,
+          "Mean observed": 11.3558332491,
+          "Mean prediction": 9.4946912841,
+          "Observed band": "Group 4",
+          "Rows": 581
+        }
+      ],
+      "title": "Released model errors by test outcome band"
+    }
+  ],
+  "takeaway": "Time holdout from 2013 used 2,325 held-out rows. Ridge gave the lowest MAE (1.171 K/9). The baseline scored 2.424 K/9."
+}

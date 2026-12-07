@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 131,
+      "sha256": "543b2ecbadcde9cc100328bc255e5a5cc212a112741073cf26fabd1a66f10f42"
+    },
+    "summary.json": {
+      "bytes": 11383,
+      "sha256": "970cf0e73c5fb1032567caf10fe2ce62d169a1a19a1794cacc42d15f82695c06"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 5508,
+      "file": "el-nino.csv",
+      "sha256": "b647be00e0fd264be9764e317e6b963f35030014ecca2b21b204521716e463ad",
+      "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/6aa79f6eea597b547b5aa57cb642aaf188186a05/statsmodels/datasets/elnino/elnino.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "el-nino-anomaly",
+  "run_id": "706b71f9667cf2dd",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

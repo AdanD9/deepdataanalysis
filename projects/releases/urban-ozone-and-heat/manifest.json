@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1466,
+      "sha256": "393913ad6b0a050674ae9ee5c2afce980c1e813ebd9b67dc14962dc6d0969e54"
+    },
+    "model.json": {
+      "bytes": 283,
+      "sha256": "0f47766ff46887aeb709f8077cd2dda148c2f518095793a5ed745f1271ce36d6"
+    },
+    "results.csv": {
+      "bytes": 237,
+      "sha256": "f0df1eda20fb7afc9d916f797d0109340d532f1627a1cfde748b164066efaa72"
+    },
+    "sample-input.csv": {
+      "bytes": 47,
+      "sha256": "2f4e9b4867e7c88423688e8bab987af30e77d61c1ef3df83670c870ac4790675"
+    },
+    "summary.json": {
+      "bytes": 4054,
+      "sha256": "db88571c15e70fd4b7717d53e014700c109d86d2709d06c471454887c225f5b3"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 3315,
+      "file": "air-quality.csv",
+      "sha256": "65d2c4afd976c169af9bb0bd97e9e78e1e8a185f1b52e2e3153e30f90c7fb5f8",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/airquality.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "urban-ozone-and-heat",
+  "run_id": "f55416135fc871c0",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

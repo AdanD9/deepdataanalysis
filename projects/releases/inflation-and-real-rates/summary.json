@@ -1,0 +1,78 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Nominal",
+            "values": [
+              3.23902,
+              4.37329,
+              7.53724
+            ]
+          },
+          {
+            "name": "Real proxy",
+            "values": [
+              2.04743,
+              1.38435,
+              0.60819
+            ]
+          }
+        ],
+        "summary": "In the highest inflation band, 43.4% of quarters had a negative inflation-adjusted rate proxy.",
+        "unit": "",
+        "x": [
+          "Under 2%",
+          "2–4%",
+          "Over 4%"
+        ],
+        "xLabel": "Inflation band",
+        "yLabel": "Mean rate (%)"
+      },
+      "title": "Rates by realized inflation regime"
+    }
+  ],
+  "counts": {
+    "quarters": 199
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Inflation band",
+        "Quarters",
+        "Nominal mean (%)",
+        "Real proxy mean (%)",
+        "Negative proxy (%)"
+      ],
+      "rows": [
+        {
+          "Inflation band": "Under 2%",
+          "Negative proxy (%)": 0.0,
+          "Nominal mean (%)": 3.2390243902,
+          "Quarters": 41,
+          "Real proxy mean (%)": 2.0474257897
+        },
+        {
+          "Inflation band": "2–4%",
+          "Negative proxy (%)": 19.512195122,
+          "Nominal mean (%)": 4.3732926829,
+          "Quarters": 82,
+          "Real proxy mean (%)": 1.3843462932
+        },
+        {
+          "Inflation band": "Over 4%",
+          "Negative proxy (%)": 43.4210526316,
+          "Nominal mean (%)": 7.5372368421,
+          "Quarters": 76,
+          "Real proxy mean (%)": 0.6081860927
+        }
+      ],
+      "title": "Rates by realized inflation regime"
+    }
+  ],
+  "takeaway": "In the highest inflation band, 43.4% of quarters had a negative inflation-adjusted rate proxy."
+}

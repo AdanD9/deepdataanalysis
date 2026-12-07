@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 117,
+      "sha256": "15f66505e8fb57f99a4ff52ca1772f0462e9588ab342d5397ffced15dbc2bd91"
+    },
+    "summary.json": {
+      "bytes": 4541,
+      "sha256": "4d1137f84981bbb2cbca953b98eede7ca266912093281b84cb9ab5fc60d9b8e3"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 81932,
+      "file": "gapminder.tsv",
+      "sha256": "f74275b4a2f4a7c8e3a09a752f9d6e43d1759d78d5cbfdebaaa3e1a6efc68f78",
+      "url": "https://raw.githubusercontent.com/jennybc/gapminder/391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c/inst/extdata/gapminder.tsv"
+    }
+  ],
+  "kind": "batch",
+  "project": "life-expectancy-and-population",
+  "run_id": "1bc8a893cd9f16c7",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

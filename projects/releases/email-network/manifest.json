@@ -1,0 +1,38 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 363,
+      "sha256": "b9a2c1d48b1ec3df8539fcfc4675ae3e958361d2742666cc8a090e553a4dc3df"
+    },
+    "summary.json": {
+      "bytes": 4123,
+      "sha256": "7a3664b14e8e8d1fd791841ac48b944703f201b6b7f671d752c7a56320fdd114"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 79754,
+      "file": "email-Eu-core.txt.gz",
+      "sha256": "4b47acdb80197b085fe63c819c357ae488131ee904ed93d1b219a68b0f9e245f",
+      "url": "https://snap.stanford.edu/data/email-Eu-core.txt.gz"
+    },
+    {
+      "bytes": 2663,
+      "file": "email-Eu-core-department-labels.txt.gz",
+      "sha256": "e5abe5b4581a480032a63adcf2576c161785f45692642c6ebb0b1276f0f33669",
+      "url": "https://snap.stanford.edu/data/email-Eu-core-department-labels.txt.gz"
+    }
+  ],
+  "kind": "batch",
+  "project": "email-network",
+  "run_id": "1bcac796613364d5",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

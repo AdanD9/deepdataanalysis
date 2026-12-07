@@ -1,0 +1,210 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Training median",
+            "values": [
+              0.66998,
+              0.64343,
+              0.66998,
+              0.64343
+            ]
+          },
+          {
+            "name": "Ridge",
+            "values": [
+              0.55786,
+              0.58992,
+              0.91967,
+              0.58001
+            ]
+          },
+          {
+            "name": "Boosted trees",
+            "values": [
+              0.55255,
+              0.63896,
+              1.27972,
+              0.54685
+            ]
+          }
+        ],
+        "summary": "On the same white-wine test set, red-trained boosting changed MAE by +0.092 rating points versus white-trained boosting.",
+        "unit": "",
+        "x": [
+          "Red → Red",
+          "Red → White",
+          "White → Red",
+          "White → White"
+        ],
+        "xLabel": "Training → test",
+        "yLabel": "MAE (rating points)"
+      },
+      "title": "Absolute error"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Training median",
+            "values": [
+              0.24318,
+              0.16106,
+              0.24318,
+              0.16106
+            ]
+          },
+          {
+            "name": "Ridge",
+            "values": [
+              -0.10145,
+              -0.09151,
+              -0.81987,
+              0.01368
+            ]
+          },
+          {
+            "name": "Boosted trees",
+            "values": [
+              -0.11117,
+              -0.03303,
+              -1.22192,
+              0.02806
+            ]
+          }
+        ],
+        "summary": "Positive bars mean predicted ratings were higher than observed ratings on average.",
+        "unit": "",
+        "x": [
+          "Red → Red",
+          "Red → White",
+          "White → Red",
+          "White → White"
+        ],
+        "xLabel": "Training → test",
+        "yLabel": "Signed error (rating points)"
+      },
+      "title": "Signed error"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Training → test",
+        "Test color",
+        "Test samples",
+        "Model",
+        "MAE",
+        "Signed error"
+      ],
+      "rows": [
+        {
+          "MAE": 0.6699751861,
+          "Model": "Training median",
+          "Signed error": 0.2431761787,
+          "Test color": "Red",
+          "Test samples": 403,
+          "Training → test": "Red → Red"
+        },
+        {
+          "MAE": 0.5578645432,
+          "Model": "Ridge",
+          "Signed error": -0.1014514107,
+          "Test color": "Red",
+          "Test samples": 403,
+          "Training → test": "Red → Red"
+        },
+        {
+          "MAE": 0.5525493553,
+          "Model": "Boosted trees",
+          "Signed error": -0.111168978,
+          "Test color": "Red",
+          "Test samples": 403,
+          "Training → test": "Red → Red"
+        },
+        {
+          "MAE": 0.6434294872,
+          "Model": "Training median",
+          "Signed error": 0.1610576923,
+          "Test color": "White",
+          "Test samples": 1248,
+          "Training → test": "Red → White"
+        },
+        {
+          "MAE": 0.5899200444,
+          "Model": "Ridge",
+          "Signed error": -0.0915097135,
+          "Test color": "White",
+          "Test samples": 1248,
+          "Training → test": "Red → White"
+        },
+        {
+          "MAE": 0.6389577584,
+          "Model": "Boosted trees",
+          "Signed error": -0.0330252416,
+          "Test color": "White",
+          "Test samples": 1248,
+          "Training → test": "Red → White"
+        },
+        {
+          "MAE": 0.6699751861,
+          "Model": "Training median",
+          "Signed error": 0.2431761787,
+          "Test color": "Red",
+          "Test samples": 403,
+          "Training → test": "White → Red"
+        },
+        {
+          "MAE": 0.9196722593,
+          "Model": "Ridge",
+          "Signed error": -0.8198691292,
+          "Test color": "Red",
+          "Test samples": 403,
+          "Training → test": "White → Red"
+        },
+        {
+          "MAE": 1.2797183976,
+          "Model": "Boosted trees",
+          "Signed error": -1.2219223657,
+          "Test color": "Red",
+          "Test samples": 403,
+          "Training → test": "White → Red"
+        },
+        {
+          "MAE": 0.6434294872,
+          "Model": "Training median",
+          "Signed error": 0.1610576923,
+          "Test color": "White",
+          "Test samples": 1248,
+          "Training → test": "White → White"
+        },
+        {
+          "MAE": 0.5800104272,
+          "Model": "Ridge",
+          "Signed error": 0.0136756929,
+          "Test color": "White",
+          "Test samples": 1248,
+          "Training → test": "White → White"
+        },
+        {
+          "MAE": 0.5468516741,
+          "Model": "Boosted trees",
+          "Signed error": 0.0280605378,
+          "Test color": "White",
+          "Test samples": 1248,
+          "Training → test": "White → White"
+        }
+      ],
+      "title": "Within-color and cross-color tests"
+    }
+  ],
+  "takeaway": "On the same white-wine test set, red-trained boosting changed MAE by +0.092 rating points versus white-trained boosting."
+}

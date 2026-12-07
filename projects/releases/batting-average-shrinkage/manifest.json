@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 273,
+      "sha256": "0aa7cbc332a3651f86585f053db4bdc42941fbfed9d9685bac3f15f36c8b5fad"
+    },
+    "summary.json": {
+      "bytes": 4369,
+      "sha256": "eb607cc3dd2aa2169b529204f07dc4e22527cda30931cf61fda30e961be3a083"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 8659566,
+      "file": "lahman-batting.csv",
+      "sha256": "a4083e2d4bacf411c352686fd7c0696eaa4bc8719b718db5e9c45ac90fd95b35",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Batting.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "batting-average-shrinkage",
+  "run_id": "a368131a41de92e6",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 225,
+      "sha256": "f79b2ed780f67b7559e251e2512bca9ef8328b69df38173834b084c199a3b308"
+    },
+    "summary.json": {
+      "bytes": 2261,
+      "sha256": "7507068dcea9c2d7621d72d53d77f6b52826d133c4af43ed92be15f4f044d3f2"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 5626,
+      "file": "birth-weight.csv",
+      "sha256": "29e8aa49c536dc72f9cbabd5658a9fd39cb5c0bd43dde4cb870f775f3fd259be",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/MASS/birthwt.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "prenatal-birth-weight",
+  "run_id": "6e4e4001dc1b7ba3",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

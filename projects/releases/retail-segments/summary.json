@@ -1,0 +1,257 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          1
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Average precision",
+            "values": [
+              0.56195,
+              0.68603,
+              0.70399,
+              0.7621
+            ]
+          }
+        ],
+        "summary": "More historical invoices ranked first by average precision (0.762) on later repeat purchases.",
+        "unit": "",
+        "x": [
+          "Random",
+          "Segment",
+          "Recency",
+          "Invoice count"
+        ],
+        "xLabel": "Ranking rule",
+        "yLabel": "Held-out average precision"
+      },
+      "title": "Ranking performance"
+    }
+  ],
+  "counts": {
+    "customer_profiles": 3317
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Clusters",
+        "Silhouette",
+        "Median ARI",
+        "Minimum ARI"
+      ],
+      "rows": [
+        {
+          "Clusters": 2,
+          "Median ARI": 0.9824592903,
+          "Minimum ARI": 0.9638218285,
+          "Silhouette": 0.4490493635
+        },
+        {
+          "Clusters": 3,
+          "Median ARI": 0.953820668,
+          "Minimum ARI": 0.8906264121,
+          "Silhouette": 0.3486624699
+        },
+        {
+          "Clusters": 4,
+          "Median ARI": 0.95764018,
+          "Minimum ARI": 0.8432373686,
+          "Silhouette": 0.3587637977
+        },
+        {
+          "Clusters": 5,
+          "Median ARI": 0.8853481235,
+          "Minimum ARI": 0.7905471118,
+          "Silhouette": 0.3161718653
+        },
+        {
+          "Clusters": 6,
+          "Median ARI": 0.8236917301,
+          "Minimum ARI": 0.4914762068,
+          "Silhouette": 0.2861831711
+        }
+      ],
+      "title": "Candidate cluster counts"
+    },
+    {
+      "columns": [
+        "Segment",
+        "Customers",
+        "Median recency (days)",
+        "Median invoices",
+        "Median gross (£)",
+        "Mean future gross (£)",
+        "Repeat (%)",
+        "95% low",
+        "95% high"
+      ],
+      "rows": [
+        {
+          "95% high": 44.9922524145,
+          "95% low": 40.8137548543,
+          "Customers": 2152,
+          "Mean future gross (£)": 266.0325748141,
+          "Median gross (£)": 320.275,
+          "Median invoices": 1.0,
+          "Median recency (days)": 114.0,
+          "Repeat (%)": 42.8903345725,
+          "Segment": 1
+        },
+        {
+          "95% high": 82.9329412231,
+          "95% low": 78.4098446599,
+          "Customers": 1165,
+          "Mean future gross (£)": 1697.145776824,
+          "Median gross (£)": 1760.96,
+          "Median invoices": 5.0,
+          "Median recency (days)": 23.0,
+          "Repeat (%)": 80.7725321888,
+          "Segment": 2
+        }
+      ],
+      "title": "Segment profiles and outcomes"
+    },
+    {
+      "columns": [
+        "Recency band",
+        "Customers",
+        "Repeat (%)"
+      ],
+      "rows": [
+        {
+          "Customers": 852,
+          "Recency band": {
+            "closed": "right",
+            "closed_left": false,
+            "closed_right": true,
+            "is_empty": false,
+            "left": 0.999,
+            "length": 27.001,
+            "mid": 14.4995,
+            "open_left": true,
+            "open_right": false,
+            "right": 28.0
+          },
+          "Repeat (%)": 75.5868544601
+        },
+        {
+          "Customers": 809,
+          "Recency band": {
+            "closed": "right",
+            "closed_left": false,
+            "closed_right": true,
+            "is_empty": false,
+            "left": 28.0,
+            "length": 45.0,
+            "mid": 50.5,
+            "open_left": true,
+            "open_right": false,
+            "right": 73.0
+          },
+          "Repeat (%)": 63.782447466
+        },
+        {
+          "Customers": 841,
+          "Recency band": {
+            "closed": "right",
+            "closed_left": false,
+            "closed_right": true,
+            "is_empty": false,
+            "left": 73.0,
+            "length": 74.0,
+            "mid": 110.0,
+            "open_left": true,
+            "open_right": false,
+            "right": 147.0
+          },
+          "Repeat (%)": 50.6539833532
+        },
+        {
+          "Customers": 815,
+          "Recency band": {
+            "closed": "right",
+            "closed_left": false,
+            "closed_right": true,
+            "is_empty": false,
+            "left": 147.0,
+            "length": 127.0,
+            "mid": 210.5,
+            "open_left": true,
+            "open_right": false,
+            "right": 274.0
+          },
+          "Repeat (%)": 34.1104294479
+        }
+      ],
+      "title": "Recency comparison"
+    },
+    {
+      "columns": [
+        "Ranking",
+        "Average precision",
+        "ROC AUC"
+      ],
+      "rows": [
+        {
+          "Average precision": 0.5619535725,
+          "ROC AUC": 0.5,
+          "Ranking": "Random ranking"
+        },
+        {
+          "Average precision": 0.6860261134,
+          "ROC AUC": 0.6753322636,
+          "Ranking": "Segment by historical spend"
+        },
+        {
+          "Average precision": 0.7039899232,
+          "ROC AUC": 0.6837651271,
+          "Ranking": "More recent purchase"
+        },
+        {
+          "Average precision": 0.7620998484,
+          "ROC AUC": 0.7210012435,
+          "Ranking": "More historical invoices"
+        }
+      ],
+      "title": "Ranking metrics"
+    },
+    {
+      "columns": [
+        "Segment",
+        "Customers",
+        "Buyers",
+        "Follow-up gross",
+        "Customers share (%)",
+        "Buyers share (%)",
+        "Follow-up gross share (%)"
+      ],
+      "rows": [
+        {
+          "Buyers": 923,
+          "Buyers share (%)": 49.517167382,
+          "Customers": 2152,
+          "Customers share (%)": 64.8779017184,
+          "Follow-up gross": 572502.101,
+          "Follow-up gross share (%)": 22.4539075535,
+          "Segment": 1
+        },
+        {
+          "Buyers": 941,
+          "Buyers share (%)": 50.482832618,
+          "Customers": 1165,
+          "Customers share (%)": 35.1220982816,
+          "Follow-up gross": 1977174.83,
+          "Follow-up gross share (%)": 77.5460924465,
+          "Segment": 2
+        }
+      ],
+      "title": "Follow-up activity by segment"
+    }
+  ],
+  "takeaway": "More historical invoices ranked first by average precision (0.762) on later repeat purchases."
+}

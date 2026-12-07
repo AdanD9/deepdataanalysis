@@ -1,0 +1,185 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Wins per 162 games",
+            "values": [
+              10.84083,
+              3.47483,
+              3.33962
+            ]
+          }
+        ],
+        "summary": "The fitted exponent was 1.90. On 210 later team-seasons its typical error was 3.3 wins per 162 games.",
+        "unit": "",
+        "x": [
+          "League midpoint",
+          "Classic exponent 2",
+          "Fit exponent"
+        ],
+        "xLabel": "Method",
+        "yLabel": "Mean absolute win error"
+      },
+      "title": "Season reconstruction error"
+    }
+  ],
+  "counts": {
+    "fit_team_seasons": 988,
+    "test_team_seasons": 210
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Method",
+        "MAE (pp)",
+        "Wins per 162"
+      ],
+      "rows": [
+        {
+          "MAE (pp)": 6.6918726828,
+          "Method": "League midpoint",
+          "Wins per 162": 10.8408337461
+        },
+        {
+          "MAE (pp)": 2.144955091,
+          "Method": "Classic exponent 2",
+          "Wins per 162": 3.4748272475
+        },
+        {
+          "MAE (pp)": 2.0614961591,
+          "Method": "Fit exponent",
+          "Wins per 162": 3.3396237777
+        }
+      ],
+      "title": "Season reconstruction error"
+    },
+    {
+      "columns": [
+        "yearID",
+        "teamID",
+        "R",
+        "RA",
+        "Actual win %",
+        "Estimated win %",
+        "Actual minus estimated (pp)"
+      ],
+      "rows": [
+        {
+          "Actual minus estimated (pp)": 8.9048668418,
+          "Actual win %": 55.5555555556,
+          "Estimated win %": 46.6506887138,
+          "R": 697.0,
+          "RA": 748.0,
+          "teamID": "SEA",
+          "yearID": 2021
+        },
+        {
+          "Actual minus estimated (pp)": 8.142644341,
+          "Actual win %": 58.6419753086,
+          "Estimated win %": 50.4993309676,
+          "R": 765.0,
+          "RA": 757.0,
+          "teamID": "TEX",
+          "yearID": 2016
+        },
+        {
+          "Actual minus estimated (pp)": 7.7403035952,
+          "Actual win %": 43.8271604938,
+          "Estimated win %": 36.0868568986,
+          "R": 604.0,
+          "RA": 816.0,
+          "teamID": "SDN",
+          "yearID": 2017
+        },
+        {
+          "Actual minus estimated (pp)": 7.264146739,
+          "Actual win %": 54.9382716049,
+          "Estimated win %": 47.6741248659,
+          "R": 677.0,
+          "RA": 711.0,
+          "teamID": "SEA",
+          "yearID": 2018
+        },
+        {
+          "Actual minus estimated (pp)": -6.382114482,
+          "Actual win %": 56.4417177914,
+          "Estimated win %": 62.8238322734,
+          "R": 804.0,
+          "RA": 610.0,
+          "teamID": "LAN",
+          "yearID": 2018
+        },
+        {
+          "Actual minus estimated (pp)": 6.2061642331,
+          "Actual win %": 43.8271604938,
+          "Estimated win %": 37.6209962607,
+          "R": 610.0,
+          "RA": 796.0,
+          "teamID": "PHI",
+          "yearID": 2016
+        },
+        {
+          "Actual minus estimated (pp)": -6.0376509247,
+          "Actual win %": 56.1728395062,
+          "Estimated win %": 62.2104904309,
+          "R": 858.0,
+          "RA": 660.0,
+          "teamID": "NYA",
+          "yearID": 2017
+        },
+        {
+          "Actual minus estimated (pp)": -5.8116687977,
+          "Actual win %": 57.4074074074,
+          "Estimated win %": 63.2190762051,
+          "R": 891.0,
+          "RA": 670.0,
+          "teamID": "TOR",
+          "yearID": 2015
+        },
+        {
+          "Actual minus estimated (pp)": -5.6893077343,
+          "Actual win %": 41.975308642,
+          "Estimated win %": 47.6646163763,
+          "R": 694.0,
+          "RA": 729.0,
+          "teamID": "OAK",
+          "yearID": 2015
+        },
+        {
+          "Actual minus estimated (pp)": -5.667334882,
+          "Actual win %": 41.975308642,
+          "Estimated win %": 47.642643524,
+          "R": 707.0,
+          "RA": 743.0,
+          "teamID": "TEX",
+          "yearID": 2022
+        },
+        {
+          "Actual minus estimated (pp)": -5.2145595055,
+          "Actual win %": 41.975308642,
+          "Estimated win %": 47.1898681475,
+          "R": 672.0,
+          "RA": 713.0,
+          "teamID": "TBA",
+          "yearID": 2016
+        },
+        {
+          "Actual minus estimated (pp)": -5.202431952,
+          "Actual win %": 56.1728395062,
+          "Estimated win %": 61.3752714582,
+          "R": 846.0,
+          "RA": 663.0,
+          "teamID": "TOR",
+          "yearID": 2021
+        }
+      ],
+      "title": "Largest held-out gaps"
+    }
+  ],
+  "takeaway": "The fitted exponent was 1.90. On 210 later team-seasons its typical error was 3.3 wins per 162 games."
+}

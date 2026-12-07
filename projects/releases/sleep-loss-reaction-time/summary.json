@@ -1,0 +1,291 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "line",
+        "series": [
+          {
+            "name": "Mean paired change (ms)",
+            "values": [
+              0.0,
+              7.84395,
+              8.71009,
+              26.34021,
+              31.99762,
+              51.86665,
+              55.52645,
+              62.09878,
+              79.9777,
+              94.19942
+            ]
+          },
+          {
+            "name": "95% low",
+            "values": [
+              0.0,
+              -1.75355,
+              -4.35093,
+              10.75767,
+              14.86047,
+              29.89592,
+              29.58588,
+              42.40658,
+              54.62946,
+              68.19979
+            ]
+          },
+          {
+            "name": "95% high",
+            "values": [
+              0.0,
+              20.14415,
+              25.12528,
+              45.4771,
+              51.80168,
+              76.1206,
+              86.33281,
+              82.23763,
+              106.38757,
+              121.60304
+            ]
+          }
+        ],
+        "summary": "Across 18 people with all measurements, mean reaction time rose by 94.2 ms from day 0 to day 9.",
+        "unit": "",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "xLabel": "Study day",
+        "yLabel": "Increase from day zero (ms)"
+      },
+      "title": "Paired change"
+    }
+  ],
+  "counts": {
+    "measurements": 180,
+    "participants": 18
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Day",
+        "Mean paired change (ms)",
+        "95% low",
+        "95% high"
+      ],
+      "rows": [
+        {
+          "95% high": 0.0,
+          "95% low": 0.0,
+          "Day": 0,
+          "Mean paired change (ms)": 0.0
+        },
+        {
+          "95% high": 20.1441533333,
+          "95% low": -1.7535519444,
+          "Day": 1,
+          "Mean paired change (ms)": 7.84395
+        },
+        {
+          "95% high": 25.1252831944,
+          "95% low": -4.3509295833,
+          "Day": 2,
+          "Mean paired change (ms)": 8.7100944444
+        },
+        {
+          "95% high": 45.4771004167,
+          "95% low": 10.7576713889,
+          "Day": 3,
+          "Mean paired change (ms)": 26.3402055556
+        },
+        {
+          "95% high": 51.8016841667,
+          "95% low": 14.8604713889,
+          "Day": 4,
+          "Mean paired change (ms)": 31.9976166667
+        },
+        {
+          "95% high": 76.1206023611,
+          "95% low": 29.8959236111,
+          "Day": 5,
+          "Mean paired change (ms)": 51.86665
+        },
+        {
+          "95% high": 86.33280625,
+          "95% low": 29.5858823611,
+          "Day": 6,
+          "Mean paired change (ms)": 55.52645
+        },
+        {
+          "95% high": 82.2376279167,
+          "95% low": 42.4065780556,
+          "Day": 7,
+          "Mean paired change (ms)": 62.0987777778
+        },
+        {
+          "95% high": 106.3875719444,
+          "95% low": 54.6294625,
+          "Day": 8,
+          "Mean paired change (ms)": 79.9777
+        },
+        {
+          "95% high": 121.6030440278,
+          "95% low": 68.1997905556,
+          "Day": 9,
+          "Mean paired change (ms)": 94.1994166667
+        }
+      ],
+      "title": "Paired change and participant bootstrap"
+    },
+    {
+      "columns": [
+        "Subject",
+        "Day 0 (ms)",
+        "Day 4 (ms)",
+        "Day 9 (ms)",
+        "Day 9 change (ms)"
+      ],
+      "rows": [
+        {
+          "Day 0 (ms)": 249.56,
+          "Day 4 (ms)": 356.8519,
+          "Day 9 (ms)": 466.3535,
+          "Day 9 change (ms)": 216.7935,
+          "Subject": 308
+        },
+        {
+          "Day 0 (ms)": 222.7339,
+          "Day 4 (ms)": 207.7161,
+          "Day 9 (ms)": 237.3142,
+          "Day 9 change (ms)": 14.5803,
+          "Subject": 309
+        },
+        {
+          "Day 0 (ms)": 199.0539,
+          "Day 4 (ms)": 229.3074,
+          "Day 9 (ms)": 247.5153,
+          "Day 9 change (ms)": 48.4614,
+          "Subject": 310
+        },
+        {
+          "Day 0 (ms)": 321.5426,
+          "Day 4 (ms)": 285.7973,
+          "Day 9 (ms)": 354.0487,
+          "Day 9 change (ms)": 32.5061,
+          "Subject": 330
+        },
+        {
+          "Day 0 (ms)": 287.6079,
+          "Day 4 (ms)": 316.2773,
+          "Day 9 (ms)": 371.5811,
+          "Day 9 change (ms)": 83.9732,
+          "Subject": 331
+        },
+        {
+          "Day 0 (ms)": 234.8606,
+          "Day 4 (ms)": 317.4629,
+          "Day 9 (ms)": 253.8644,
+          "Day 9 change (ms)": 19.0038,
+          "Subject": 332
+        },
+        {
+          "Day 0 (ms)": 283.8424,
+          "Day 4 (ms)": 297.171,
+          "Day 9 (ms)": 362.0428,
+          "Day 9 change (ms)": 78.2004,
+          "Subject": 333
+        },
+        {
+          "Day 0 (ms)": 265.4731,
+          "Day 4 (ms)": 279.0244,
+          "Day 9 (ms)": 377.299,
+          "Day 9 change (ms)": 111.8259,
+          "Subject": 334
+        },
+        {
+          "Day 0 (ms)": 241.6083,
+          "Day 4 (ms)": 251.4519,
+          "Day 9 (ms)": 237.2466,
+          "Day 9 change (ms)": -4.3617,
+          "Subject": 335
+        },
+        {
+          "Day 0 (ms)": 312.3666,
+          "Day 4 (ms)": 365.7324,
+          "Day 9 (ms)": 458.9167,
+          "Day 9 change (ms)": 146.5501,
+          "Subject": 337
+        },
+        {
+          "Day 0 (ms)": 236.1032,
+          "Day 4 (ms)": 250.7103,
+          "Day 9 (ms)": 351.6451,
+          "Day 9 change (ms)": 115.5419,
+          "Subject": 349
+        },
+        {
+          "Day 0 (ms)": 256.2968,
+          "Day 4 (ms)": 268.9165,
+          "Day 9 (ms)": 389.0527,
+          "Day 9 change (ms)": 132.7559,
+          "Subject": 350
+        },
+        {
+          "Day 0 (ms)": 250.5265,
+          "Day 4 (ms)": 271.8274,
+          "Day 9 (ms)": 347.5655,
+          "Day 9 change (ms)": 97.039,
+          "Subject": 351
+        },
+        {
+          "Day 0 (ms)": 221.6771,
+          "Day 4 (ms)": 348.7402,
+          "Day 9 (ms)": 388.5417,
+          "Day 9 change (ms)": 166.8646,
+          "Subject": 352
+        },
+        {
+          "Day 0 (ms)": 271.9235,
+          "Day 4 (ms)": 314.8222,
+          "Day 9 (ms)": 366.5131,
+          "Day 9 change (ms)": 94.5896,
+          "Subject": 369
+        },
+        {
+          "Day 0 (ms)": 225.264,
+          "Day 4 (ms)": 267.5373,
+          "Day 9 (ms)": 372.2288,
+          "Day 9 change (ms)": 146.9648,
+          "Subject": 370
+        },
+        {
+          "Day 0 (ms)": 269.8804,
+          "Day 4 (ms)": 279.1705,
+          "Day 9 (ms)": 369.4692,
+          "Day 9 change (ms)": 99.5888,
+          "Subject": 371
+        },
+        {
+          "Day 0 (ms)": 269.4117,
+          "Day 4 (ms)": 287.1726,
+          "Day 9 (ms)": 364.1236,
+          "Day 9 change (ms)": 94.7119,
+          "Subject": 372
+        }
+      ],
+      "title": "Selected participant checkpoints"
+    }
+  ],
+  "takeaway": "Across 18 people with all measurements, mean reaction time rose by 94.2 ms from day 0 to day 9."
+}

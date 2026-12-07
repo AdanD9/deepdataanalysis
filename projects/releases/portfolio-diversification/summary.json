@@ -1,0 +1,167 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "line",
+        "series": [
+          {
+            "name": "Equal weight",
+            "values": [
+              0.0,
+              0.0,
+              -8.57368,
+              -10.30958,
+              -8.10333,
+              -19.60602,
+              -31.47095,
+              -42.20765,
+              -40.2967,
+              -37.05091,
+              -36.40747,
+              -29.65362,
+              -21.22467,
+              -18.4749,
+              -14.36942,
+              -8.50678,
+              -7.08246,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -8.84043,
+              -7.57776,
+              -3.26746
+            ]
+          },
+          {
+            "name": "Minimum variance",
+            "values": [
+              0.0,
+              0.0,
+              -6.67289,
+              -4.84608,
+              -5.48541,
+              -9.23885,
+              -25.98067,
+              -34.27877,
+              -33.66552,
+              -32.36729,
+              -33.10068,
+              -27.7626,
+              -21.80119,
+              -18.88866,
+              -15.95514,
+              -9.43898,
+              -7.24758,
+              -4.71515,
+              -1.24263,
+              0.0,
+              0.0,
+              -7.37365,
+              -4.30213,
+              -4.48827
+            ]
+          }
+        ],
+        "summary": "Across 24 later months, equal-weight volatility was 28.3% annualized and the training-period minimum-variance mix was 22.0%.",
+        "unit": "%",
+        "x": [
+          "Apr 08",
+          "May 08",
+          "Jun 08",
+          "Jul 08",
+          "Aug 08",
+          "Sep 08",
+          "Oct 08",
+          "Nov 08",
+          "Dec 08",
+          "Jan 09",
+          "Feb 09",
+          "Mar 09",
+          "Apr 09",
+          "May 09",
+          "Jun 09",
+          "Jul 09",
+          "Aug 09",
+          "Sep 09",
+          "Oct 09",
+          "Nov 09",
+          "Dec 09",
+          "Jan 10",
+          "Feb 10",
+          "Mar 10"
+        ],
+        "xLabel": "Test month",
+        "yLabel": "Decline from peak (%)"
+      },
+      "title": "Drawdown by month"
+    }
+  ],
+  "counts": {
+    "fit_months": 43,
+    "test_months": 24
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Allocation",
+        "Annualized volatility (%)",
+        "Worst drawdown (%)",
+        "Total change (%)"
+      ],
+      "rows": [
+        {
+          "Allocation": "Equal weight",
+          "Annualized volatility (%)": 28.327155365,
+          "Total change (%)": 40.0810871488,
+          "Worst drawdown (%)": -42.207650885
+        },
+        {
+          "Allocation": "Minimum variance",
+          "Annualized volatility (%)": 22.0226605767,
+          "Total change (%)": 13.9307229723,
+          "Worst drawdown (%)": -34.2787745149
+        }
+      ],
+      "title": "Holdout risk"
+    },
+    {
+      "columns": [
+        "Ticker",
+        "Equal weight",
+        "Minimum variance"
+      ],
+      "rows": [
+        {
+          "Equal weight": 0.2,
+          "Minimum variance": 0.0,
+          "Ticker": "AAPL"
+        },
+        {
+          "Equal weight": 0.2,
+          "Minimum variance": 0.0,
+          "Ticker": "AMZN"
+        },
+        {
+          "Equal weight": 0.2,
+          "Minimum variance": 0.0652169993,
+          "Ticker": "GOOG"
+        },
+        {
+          "Equal weight": 0.2,
+          "Minimum variance": 0.6,
+          "Ticker": "IBM"
+        },
+        {
+          "Equal weight": 0.2,
+          "Minimum variance": 0.3347830007,
+          "Ticker": "MSFT"
+        }
+      ],
+      "title": "Frozen allocation weights"
+    }
+  ],
+  "takeaway": "Across 24 later months, equal-weight volatility was 28.3% annualized and the training-period minimum-variance mix was 22.0%."
+}

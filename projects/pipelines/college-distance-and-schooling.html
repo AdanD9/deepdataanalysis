@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How do schooling outcomes and prediction error vary with distance to a college?">
+  <title>College Distance and Years of Education | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#694f89">
+    <header class="case-header">
+      <h1>College Distance and Years of Education</h1>
+      <p>How do schooling outcomes and prediction error vary with distance to a college?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>AER CollegeDistance</p></li>
+        <li><h3>Prepare</h3><p>Preserve distance in its original units of tens of miles. Use test scores, tuition, labor-market variables, and family background as features.</p></li>
+        <li><h3>Evaluate</h3><p>Hold a quarter of student records out and compare baseline, ridge, and boosting. Report observed attainment and released-model error by distance band.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted ridge pipeline and its feature schema for batch scoring.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Seeded row holdout (42) used 1,185 held-out rows. Ridge gave the lowest MAE (1.268 years). The baseline scored 1.601 years.</p><ul class="results-list"><li>Fit rows <strong>3,554</strong></li><li>Held-out rows <strong>1,185</strong></li></ul>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Released model errors by test outcome band</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="College Distance and Years of Education chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/college-distance-and-schooling.webp" alt="Held-out comparison" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"MAE","values":[1.60084,1.26768,1.29065]}],"summary":"Seeded row holdout (42) used 1,185 held-out rows. Ridge gave the lowest MAE (1.268 years). The baseline scored 1.601 years.","unit":"","x":["Training median","Ridge","Boosted trees"],"xLabel":"Model","yLabel":"MAE"},{"bounds":null,"kind":"bars","series":[{"name":"Mean observed","values":[12.23425,15.27126,17.18056]},{"name":"Mean prediction","values":[13.37768,14.19835,14.70277]}],"summary":"","unit":"","x":["Group 1","Group 2","Group 3"],"xLabel":"Test outcomes from low to high","yLabel":"Mean outcome"}]</script>
+      <p class="key-note">A distance group can have different attainment and different prediction error. The outputs show both without treating distance as randomly assigned.</p>
+      <details open><summary>Holdout model comparison</summary>
+<div class="evidence-table" role="region" aria-label="Holdout model comparison" tabindex="0">
+        <table><thead><tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">Mean signed error</th></tr></thead>
+        <tbody>
+          <tr><td>Training median</td><td>1.601</td><td>1.975</td><td>-0.801</td></tr>
+          <tr><td>Ridge</td><td>1.268</td><td>1.523</td><td>-0.00053</td></tr>
+          <tr><td>Boosted trees</td><td>1.291</td><td>1.593</td><td>-0.004</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Released model errors by test outcome band</summary>
+<div class="evidence-table" role="region" aria-label="Released model errors by test outcome band" tabindex="0">
+        <table><thead><tr><th scope="col">Observed band</th><th scope="col">Rows</th><th scope="col">Mean observed</th><th scope="col">Mean prediction</th><th scope="col">MAE</th></tr></thead>
+        <tbody>
+          <tr><td>Group 1</td><td>619</td><td>12.234</td><td>13.378</td><td>1.181</td></tr>
+          <tr><td>Group 2</td><td>494</td><td>15.271</td><td>14.198</td><td>1.2</td></tr>
+          <tr><td>Group 3</td><td>72</td><td>17.181</td><td>14.703</td><td>2.478</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Released model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+        <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">MAE</th></tr></thead>
+        <tbody>
+          <tr><td>10–20 miles</td><td>213</td><td>1.385</td></tr>
+          <tr><td>20–50 miles</td><td>246</td><td>1.197</td></tr>
+          <tr><td>&gt;50 miles</td><td>76</td><td>1.228</td></tr>
+          <tr><td>≤10 miles</td><td>650</td><td>1.26</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Observed educational attainment by distance</summary>
+<div class="evidence-table" role="region" aria-label="Observed educational attainment by distance" tabindex="0">
+        <table><thead><tr><th scope="col">Distance</th><th scope="col">Students</th><th scope="col">Average education (years)</th></tr></thead>
+        <tbody>
+          <tr><td>≤10 miles</td><td>2,598</td><td>13.931</td></tr>
+          <tr><td>10–20 miles</td><td>861</td><td>13.919</td></tr>
+          <tr><td>20–50 miles</td><td>990</td><td>13.519</td></tr>
+          <tr><td>&gt;50 miles</td><td>290</td><td>13.359</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Absolute forecast error</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
+      <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run college-distance-and-schooling --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/college-distance-and-schooling/release.zip" download>Download release bundle</a><a href="../releases/college-distance-and-schooling/summary.json">Evidence JSON</a><a href="../releases/college-distance-and-schooling/results.csv" download>Results CSV</a></div>
+      <details><summary>Score a new CSV with the released model</summary>
+        <p>The bundle includes a sample input, the fitted ridge model, and its schema. Scoring writes one prediction per input row, a numeric estimate in the outcome’s units.</p>
+        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
+        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
+        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
+        <tbody>
+          <tr><td>score</td><td>number</td></tr>
+          <tr><td>distance</td><td>number</td></tr>
+          <tr><td>tuition</td><td>number</td></tr>
+          <tr><td>unemp</td><td>number</td></tr>
+          <tr><td>wage</td><td>number</td></tr>
+          <tr><td>fcollege</td><td>text</td></tr>
+          <tr><td>mcollege</td><td>text</td></tr>
+          <tr><td>income</td><td>text</td></tr>
+          <tr><td>urban</td><td>text</td></tr>
+          <tr><td>region</td><td>text</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/AER/CollegeDistance.html">AER CollegeDistance</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/college-distance-and-schooling/manifest.json">Release manifest</a> <code>2ed1742569554958</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CollegeDistance.csv">college-access.csv</a></td><td>589,996 bytes</td><td><code>7e41d11d682572b3…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

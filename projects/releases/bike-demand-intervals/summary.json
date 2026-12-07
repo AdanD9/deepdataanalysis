@@ -1,0 +1,293 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Calibrated quantiles",
+            "values": [
+              87.35157,
+              86.56302,
+              95.51365,
+              97.79412,
+              55.88972
+            ]
+          },
+          {
+            "name": "Fixed-width split",
+            "values": [
+              92.15281,
+              91.72682,
+              98.04941,
+              97.79412,
+              69.42356
+            ]
+          },
+          {
+            "name": "Raw quantiles",
+            "values": [
+              55.29169,
+              55.69128,
+              60.9883,
+              50.0,
+              33.33333
+            ]
+          }
+        ],
+        "summary": "The fixed-width band covered 69.4% of rush-hour evaluation counts against a 90% nominal target.",
+        "unit": "%",
+        "x": [
+          "All hours",
+          "Dry",
+          "Other hours",
+          "Precipitation",
+          "Weekday rush"
+        ],
+        "xLabel": "Operating hour group",
+        "yLabel": "Coverage (%)"
+      },
+      "title": "Interval coverage"
+    }
+  ],
+  "counts": {
+    "test_hours": 1937
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Split",
+        "Start",
+        "End",
+        "Operating hours"
+      ],
+      "rows": [
+        {
+          "End": "2018-06-30T00:00:00.000",
+          "Operating hours": 5040,
+          "Split": "Fit",
+          "Start": "2017-12-01T00:00:00.000"
+        },
+        {
+          "End": "2018-08-31T00:00:00.000",
+          "Operating hours": 1488,
+          "Split": "Calibrate",
+          "Start": "2018-07-01T00:00:00.000"
+        },
+        {
+          "End": "2018-11-30T00:00:00.000",
+          "Operating hours": 1937,
+          "Split": "Evaluate",
+          "Start": "2018-09-01T00:00:00.000"
+        }
+      ],
+      "title": "Time windows"
+    },
+    {
+      "columns": [
+        "Model",
+        "MAE",
+        "RMSE"
+      ],
+      "rows": [
+        {
+          "MAE": 573.3482188952,
+          "Model": "Weekday/hour median",
+          "RMSE": 723.1147622227
+        },
+        {
+          "MAE": 240.0496595096,
+          "Model": "Boosted median",
+          "RMSE": 329.5259521425
+        }
+      ],
+      "title": "Point forecast metrics"
+    },
+    {
+      "columns": [
+        "Subset",
+        "Hours",
+        "Interval",
+        "Coverage (%)",
+        "Width",
+        "Interval score"
+      ],
+      "rows": [
+        {
+          "Coverage (%)": 55.2916881776,
+          "Hours": 1937,
+          "Interval": "Raw quantiles",
+          "Interval score": 2231.7167044385,
+          "Subset": "All hours",
+          "Width": 601.5534920286
+        },
+        {
+          "Coverage (%)": 92.1528136293,
+          "Hours": 1937,
+          "Interval": "Fixed-width split",
+          "Interval score": 1452.2255633733,
+          "Subset": "All hours",
+          "Width": 1057.1606891232
+        },
+        {
+          "Coverage (%)": 87.3515745999,
+          "Hours": 1937,
+          "Interval": "Calibrated quantiles",
+          "Interval score": 1530.9948555118,
+          "Subset": "All hours",
+          "Width": 1011.5611147961
+        },
+        {
+          "Coverage (%)": 55.6912826208,
+          "Hours": 1801,
+          "Interval": "Raw quantiles",
+          "Interval score": 2310.7914958423,
+          "Subset": "Dry",
+          "Width": 616.6618604346
+        },
+        {
+          "Coverage (%)": 91.7268184342,
+          "Hours": 1801,
+          "Interval": "Fixed-width split",
+          "Interval score": 1497.7825920305,
+          "Subset": "Dry",
+          "Width": 1078.6501708678
+        },
+        {
+          "Coverage (%)": 86.5630205441,
+          "Hours": 1801,
+          "Interval": "Calibrated quantiles",
+          "Interval score": 1585.4711181226,
+          "Subset": "Dry",
+          "Width": 1035.7641757106
+        },
+        {
+          "Coverage (%)": 50.0,
+          "Hours": 136,
+          "Interval": "Raw quantiles",
+          "Interval score": 1184.5571506278,
+          "Subset": "Precipitation",
+          "Width": 401.4787015935
+        },
+        {
+          "Coverage (%)": 97.7941176471,
+          "Hours": 136,
+          "Interval": "Fixed-width split",
+          "Interval score": 848.929911817,
+          "Subset": "Precipitation",
+          "Width": 772.5830669023
+        },
+        {
+          "Coverage (%)": 97.7941176471,
+          "Hours": 136,
+          "Interval": "Calibrated quantiles",
+          "Interval score": 809.5849366729,
+          "Subset": "Precipitation",
+          "Width": 691.0485213615
+        },
+        {
+          "Coverage (%)": 33.3333333333,
+          "Hours": 399,
+          "Interval": "Raw quantiles",
+          "Interval score": 5650.3457971993,
+          "Subset": "Weekday rush",
+          "Width": 843.0974946931
+        },
+        {
+          "Coverage (%)": 69.4235588972,
+          "Hours": 399,
+          "Interval": "Fixed-width split",
+          "Interval score": 2747.9436411907,
+          "Subset": "Weekday rush",
+          "Width": 1145.4491162969
+        },
+        {
+          "Coverage (%)": 55.8897243108,
+          "Hours": 399,
+          "Interval": "Calibrated quantiles",
+          "Interval score": 3621.9084770066,
+          "Subset": "Weekday rush",
+          "Width": 1271.4064425168
+        },
+        {
+          "Coverage (%)": 60.9882964889,
+          "Hours": 1538,
+          "Interval": "Raw quantiles",
+          "Interval score": 1344.8291829745,
+          "Subset": "Other hours",
+          "Width": 538.8902559668
+        },
+        {
+          "Coverage (%)": 98.0494148244,
+          "Hours": 1538,
+          "Interval": "Fixed-width split",
+          "Interval score": 1116.0802362932,
+          "Subset": "Other hours",
+          "Width": 1034.2562141932
+        },
+        {
+          "Coverage (%)": 95.5136540962,
+          "Hours": 1538,
+          "Interval": "Calibrated quantiles",
+          "Interval score": 988.5536754231,
+          "Subset": "Other hours",
+          "Width": 944.1500057189
+        }
+      ],
+      "title": "Interval diagnostics"
+    },
+    {
+      "columns": [
+        "Subset",
+        "Band",
+        "Below lower (%)",
+        "Above upper (%)"
+      ],
+      "rows": [
+        {
+          "Above upper (%)": 39.2359318534,
+          "Band": "Raw quantiles",
+          "Below lower (%)": 5.472379969,
+          "Subset": "All hours"
+        },
+        {
+          "Above upper (%)": 6.5049044915,
+          "Band": "Fixed-width split",
+          "Below lower (%)": 1.3422818792,
+          "Subset": "All hours"
+        },
+        {
+          "Above upper (%)": 12.2354155911,
+          "Band": "Calibrated quantiles",
+          "Below lower (%)": 0.413009809,
+          "Subset": "All hours"
+        },
+        {
+          "Above upper (%)": 63.1578947368,
+          "Band": "Raw quantiles",
+          "Below lower (%)": 3.5087719298,
+          "Subset": "Weekday rush"
+        },
+        {
+          "Above upper (%)": 28.0701754386,
+          "Band": "Fixed-width split",
+          "Below lower (%)": 2.5062656642,
+          "Subset": "Weekday rush"
+        },
+        {
+          "Above upper (%)": 43.8596491228,
+          "Band": "Calibrated quantiles",
+          "Below lower (%)": 0.2506265664,
+          "Subset": "Weekday rush"
+        }
+      ],
+      "title": "Directional interval misses"
+    }
+  ],
+  "takeaway": "The fixed-width band covered 69.4% of rush-hour evaluation counts against a 90% nominal target."
+}

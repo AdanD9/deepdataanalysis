@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 119,
+      "sha256": "5afcdff9f74a98a967592944c755b3058bee7ad6d609a9898584ab62946e2b89"
+    },
+    "summary.json": {
+      "bytes": 7163,
+      "sha256": "bac816fa23b8f6d0fcd247176e40a7a2eb0e598e008f81a8e40174f828a88c28"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 1023843,
+      "file": "bank.zip",
+      "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+      "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "bank-marketing-drift",
+  "run_id": "b4bba9572587c0b5",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

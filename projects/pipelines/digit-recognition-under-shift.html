@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Does shifting the same test images expose a failure that training augmentation can repair?">
+  <title>Digit Recognition Under a One-Pixel Shift | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../computing/">Computing &amp; Data Tools</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#494e8c">
+    <header class="case-header">
+      <h1>Digit Recognition Under a One-Pixel Shift</h1>
+      <p>Does shifting the same test images expose a failure that training augmentation can repair?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/digit-recognition-under-shift.html">Read the original study</a><a href="../../math/digit-recognition-under-shift.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Scikit-learn handwritten digits</p></li>
+        <li><h3>Prepare</h3><p>Use a shared stratified split of handwritten 8×8 digits. Shift or perturb only copies of the test images and keep the original labels.</p></li>
+        <li><h3>Evaluate</h3><p>Compare clean-trained logistic and RBF SVM fits with a second RBF model that sees shifted training copies. Read per-digit recall on the same holdout.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">A one-pixel shift lowered RBF SVM accuracy by 46.0 percentage points. Adding shifted copies to training raised accuracy on those shifted test images to 99.6%.</p>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Accuracy by test condition</option><option value="1">Clean recall by digit</option><option value="2">Shifted recall by digit</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="Digit Recognition Under a One-Pixel Shift chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/digit-recognition-under-shift.webp" alt="Accuracy by test condition" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":[0,100],"kind":"bars","series":[{"name":"Logistic","values":[96.88889,44.22222,92.22222]},{"name":"RBF SVM","values":[99.11111,53.11111,97.77778]},{"name":"RBF SVM + shifts","values":[98.66667,99.55556,96.66667]}],"summary":"A one-pixel shift lowered RBF SVM accuracy by 46.0 percentage points. Adding shifted copies to training raised accuracy on those shifted test images to 99.6%.","unit":"%","x":["Clean","Shifted right","Pixel noise"],"xLabel":"Test image variant","yLabel":"Accuracy (%)"},{"bounds":[0,100],"kind":"bars","series":[{"name":"Logistic","values":[97.77778,91.30435,100.0,100.0,100.0,95.65217,97.77778,100.0,93.02326,93.33333]},{"name":"RBF SVM","values":[100.0,100.0,100.0,100.0,100.0,97.82609,100.0,100.0,95.34884,97.77778]},{"name":"RBF SVM + shifts","values":[97.77778,100.0,100.0,100.0,100.0,97.82609,100.0,100.0,93.02326,97.77778]}],"summary":"Clean test images are grouped by their actual digit.","unit":"%","x":["0","1","2","3","4","5","6","7","8","9"],"xLabel":"True digit","yLabel":"Recall (%)"},{"bounds":[0,100],"kind":"bars","series":[{"name":"Logistic","values":[0.0,41.30435,72.72727,71.73913,80.0,15.21739,4.44444,95.55556,9.30233,51.11111]},{"name":"RBF SVM","values":[0.0,97.82609,84.09091,63.04348,57.77778,10.86957,42.22222,91.11111,23.25581,60.0]},{"name":"RBF SVM + shifts","values":[100.0,100.0,100.0,100.0,100.0,97.82609,100.0,100.0,97.67442,100.0]}],"summary":"Shifted right test images are grouped by their actual digit.","unit":"%","x":["0","1","2","3","4","5","6","7","8","9"],"xLabel":"True digit","yLabel":"Recall (%)"}]</script>
+      <p class="key-note">The side-by-side pixel guide shows the edit directly. The clean and noisy results let you check whether the targeted repair changed other conditions.</p>
+      <details open><summary>Same 450 test images under three conditions</summary>
+<div class="evidence-table" role="region" aria-label="Same 450 test images under three conditions" tabindex="0">
+        <table><thead><tr><th scope="col">Model</th><th scope="col">Test images</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic</td><td>Clean</td><td>0.969</td><td>0.969</td></tr>
+          <tr><td>Logistic</td><td>Shifted right</td><td>0.442</td><td>0.384</td></tr>
+          <tr><td>Logistic</td><td>Pixel noise</td><td>0.922</td><td>0.921</td></tr>
+          <tr><td>RBF SVM</td><td>Clean</td><td>0.991</td><td>0.991</td></tr>
+          <tr><td>RBF SVM</td><td>Shifted right</td><td>0.531</td><td>0.489</td></tr>
+          <tr><td>RBF SVM</td><td>Pixel noise</td><td>0.978</td><td>0.978</td></tr>
+          <tr><td>RBF SVM + shifts</td><td>Clean</td><td>0.987</td><td>0.987</td></tr>
+          <tr><td>RBF SVM + shifts</td><td>Shifted right</td><td>0.996</td><td>0.996</td></tr>
+          <tr><td>RBF SVM + shifts</td><td>Pixel noise</td><td>0.967</td><td>0.967</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Recall after the shift</summary>
+<div class="evidence-table" role="region" aria-label="Recall after the shift" tabindex="0">
+        <table><thead><tr><th scope="col">Digit</th><th scope="col">Logistic · shifted recall (%)</th><th scope="col">RBF SVM · shifted recall (%)</th><th scope="col">RBF SVM + shifts · shifted recall (%)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>100</td></tr>
+          <tr><td>1</td><td>41.304</td><td>97.826</td><td>100</td></tr>
+          <tr><td>2</td><td>72.727</td><td>84.091</td><td>100</td></tr>
+          <tr><td>3</td><td>71.739</td><td>63.043</td><td>100</td></tr>
+          <tr><td>4</td><td>80</td><td>57.778</td><td>100</td></tr>
+          <tr><td>5</td><td>15.217</td><td>10.87</td><td>97.826</td></tr>
+          <tr><td>6</td><td>4.444</td><td>42.222</td><td>100</td></tr>
+          <tr><td>7</td><td>95.556</td><td>91.111</td><td>100</td></tr>
+          <tr><td>8</td><td>9.302</td><td>23.256</td><td>97.674</td></tr>
+          <tr><td>9</td><td>51.111</td><td>60</td><td>100</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Recall among true members of a class</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Recall</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}</annotation></semantics></math></div>
+      <p>Recall answers what fraction of the actual class the model found.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run digit-recognition-under-shift --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/digit-recognition-under-shift/release.zip" download>Download release bundle</a><a href="../releases/digit-recognition-under-shift/summary.json">Evidence JSON</a><a href="../releases/digit-recognition-under-shift/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">Scikit-learn handwritten digits</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/digit-recognition-under-shift/manifest.json">Release manifest</a> <code>6acc1a4a8def3e3f</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">sklearn:digits</a></td><td>1,797 records</td><td><code>0bc3dfcb24db67a8…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

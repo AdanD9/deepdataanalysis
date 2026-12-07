@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How did a neural network and logistic regression compare on the same held-out images?">
+  <title>Breast Cancer Classification | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../health/">Health &amp; Medicine</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#26727a">
+    <header class="case-header">
+      <h1>Breast Cancer Classification</h1>
+      <p>How did a neural network and logistic regression compare on the same held-out images?</p>
+      <div class="case-actions"><a class="primary-action" href="../../index.html#breastCancerModal">Read the original study</a><a href="../../math/breast-cancer-classification.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Wisconsin Diagnostic Breast Cancer, UCI</p></li>
+        <li><h3>Prepare</h3><p>Use 30 numeric nucleus measurements and recode malignant as positive. Standardize inside each fit and preserve the stratified split.</p></li>
+        <li><h3>Evaluate</h3><p>Cross-validate the neural network on the training cohort and compare both models on the same 114 cases. Audit sensitivity across score thresholds.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">At the 0.50 cutoff the neural network found 40 of 42 malignant cases, and averaged 98.0% accuracy in training cross-validation.</p><ul class="results-list"><li>Fit rows <strong>455</strong></li><li>Held-out rows <strong>114</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Breast Cancer Classification chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/breast-cancer-classification.webp" alt="Threshold curves" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":[0,100],"kind":"line","series":[{"name":"Malignant recall","values":[100.0,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,97.61905,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,95.2381,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,92.85714,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,90.47619,88.09524,85.71429,85.71429,85.71429,4.7619]},{"name":"Benign specificity","values":[0.0,90.27778,91.66667,95.83333,95.83333,95.83333,95.83333,95.83333,97.22222,97.22222,97.22222,98.61111,98.61111,98.61111,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0]}],"summary":"At the 0.50 cutoff the neural network found 40 of 42 malignant cases, and averaged 98.0% accuracy in training cross-validation.","unit":"%","x":["0%","1%","2%","3%","4%","5%","6%","7%","8%","9%","10%","11%","12%","13%","14%","15%","16%","17%","18%","19%","20%","21%","22%","23%","24%","25%","26%","27%","28%","29%","30%","31%","32%","33%","34%","35%","36%","37%","38%","39%","40%","41%","42%","43%","44%","45%","46%","47%","48%","49%","50%","51%","52%","53%","54%","55%","56%","57%","58%","59%","60%","61%","62%","63%","64%","65%","66%","67%","68%","69%","70%","71%","72%","73%","74%","75%","76%","77%","78%","79%","80%","81%","82%","83%","84%","85%","86%","87%","88%","89%","90%","91%","92%","93%","94%","95%","96%","97%","98%","99%","100%"],"xLabel":"Score threshold","yLabel":"Rate (%)"}]</script>
+      <p class="key-note">Read error counts alongside ROC AUC. Two scorers can rank cases similarly and produce different decisions at a fixed cutoff.</p>
+      <details open><summary>Shared holdout comparison</summary>
+<div class="evidence-table" role="region" aria-label="Shared holdout comparison" tabindex="0">
+        <table><thead><tr><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">Detected malignant</th><th scope="col">Missed malignant</th><th scope="col">False alerts</th><th scope="col">Correct benign</th><th scope="col">ROC AUC</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic regression</td><td>110</td><td>39</td><td>3</td><td>1</td><td>71</td><td>0.996</td></tr>
+          <tr><td>Neural network</td><td>112</td><td>40</td><td>2</td><td>0</td><td>72</td><td>0.995</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Threshold curves</summary>
+<div class="evidence-table" role="region" aria-label="Threshold curves" tabindex="0">
+        <table><thead><tr><th scope="col">Threshold (%)</th><th scope="col">Malignant recall (%)</th><th scope="col">Benign specificity (%)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>100</td><td>0</td></tr>
+          <tr><td>1</td><td>97.619</td><td>90.278</td></tr>
+          <tr><td>2</td><td>97.619</td><td>91.667</td></tr>
+          <tr><td>3</td><td>97.619</td><td>95.833</td></tr>
+          <tr><td>4</td><td>97.619</td><td>95.833</td></tr>
+          <tr><td>5</td><td>97.619</td><td>95.833</td></tr>
+          <tr><td>6</td><td>97.619</td><td>95.833</td></tr>
+          <tr><td>7</td><td>97.619</td><td>95.833</td></tr>
+          <tr><td>8</td><td>97.619</td><td>97.222</td></tr>
+          <tr><td>9</td><td>97.619</td><td>97.222</td></tr>
+          <tr><td>10</td><td>97.619</td><td>97.222</td></tr>
+          <tr><td>11</td><td>97.619</td><td>98.611</td></tr>
+          <tr><td>12</td><td>97.619</td><td>98.611</td></tr>
+          <tr><td>13</td><td>97.619</td><td>98.611</td></tr>
+          <tr><td>14</td><td>97.619</td><td>100</td></tr>
+        </tbody></table>
+      </div><p class="key-note"><a href="../releases/breast-cancer-classification/summary.json">Download all 101 rows as JSON</a></p>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Recall among true members of a class</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Recall</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}</annotation></semantics></math></div>
+      <p>Recall answers what fraction of the actual class the model found.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run breast-cancer-classification --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/breast-cancer-classification/release.zip" download>Download release bundle</a><a href="../releases/breast-cancer-classification/summary.json">Evidence JSON</a><a href="../releases/breast-cancer-classification/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">Wisconsin Diagnostic Breast Cancer, UCI</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/breast-cancer-classification/manifest.json">Release manifest</a> <code>e1e8c9fb09af5261</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">sklearn:breast_cancer</a></td><td>569 records</td><td><code>77fb37ca3b3c0009…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

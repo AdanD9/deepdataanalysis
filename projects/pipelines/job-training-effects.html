@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can an observational comparison recover the earnings difference seen in a randomized job-training study?">
+  <title>Can Survey Controls Recover a Training Effect? | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#694f89">
+    <header class="case-header">
+      <h1>Can Survey Controls Recover a Training Effect?</h1>
+      <p>Can an observational comparison recover the earnings difference seen in a randomized job-training study?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/job-training-effects.html">Read the original study</a><a href="../../math/job-training-effects.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>National Supported Work and CPS3 data</p></li>
+        <li><h3>Prepare</h3><p>Keep the 185 treated participants fixed and build separate comparisons with randomized controls and a CPS3 survey sample.</p></li>
+        <li><h3>Evaluate</h3><p>Cross-fit outcome and propensity models before weighting. Compare estimates, balance, effective sample size, and sensitivity to extreme weights.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">The randomized comparison was 1,794 dollars, and the unadjusted survey comparison was -635 dollars.</p><ul class="results-list"><li>Randomized controls <strong>260</strong></li><li>Survey controls <strong>429</strong></li><li>Treated <strong>185</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Can Survey Controls Recover a Training Effect? chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/job-training-effects.webp" alt="Earnings contrasts" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Estimate","values":[1794.3424,-635.02621,1496.13734,1100.48334]}],"summary":"The randomized comparison was 1,794 dollars, and the unadjusted survey comparison was -635 dollars.","unit":"","x":["Randomized benchmark","CPS3 unadjusted","CPS3 outcome regression","CPS3 augmented weighting"],"xLabel":"Comparison","yLabel":"Earnings contrast (dollars)"}]</script>
+      <p class="key-note">The randomized result anchors the comparison and the weight diagnostics show how strongly the observational estimate depends on a handful of controls.</p>
+      <details open><summary>Earnings contrasts</summary>
+<div class="evidence-table" role="region" aria-label="Earnings contrasts" tabindex="0">
+        <table><thead><tr><th scope="col">Estimator</th><th scope="col">Contrast ($)</th><th scope="col">95% low ($)</th><th scope="col">95% high ($)</th></tr></thead>
+        <tbody>
+          <tr><td>Randomized benchmark</td><td>1,794.342</td><td>479.839</td><td>3,108.846</td></tr>
+          <tr><td>CPS3 unadjusted</td><td>-635.026</td><td>-1,961.911</td><td>691.858</td></tr>
+          <tr><td>CPS3 outcome regression</td><td>1,496.137</td><td>—</td><td>—</td></tr>
+          <tr><td>CPS3 augmented weighting</td><td>1,100.483</td><td>-611.58</td><td>2,812.547</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Weight cap sensitivity</summary>
+<div class="evidence-table" role="region" aria-label="Weight cap sensitivity" tabindex="0">
+        <table><thead><tr><th scope="col">Propensity cap</th><th scope="col">Adjusted contrast ($)</th><th scope="col">Controls affected</th><th scope="col">Effective control n</th><th scope="col">Weight on top 10 (%)</th><th scope="col">Largest absolute SMD</th></tr></thead>
+        <tbody>
+          <tr><td>0.5</td><td>1,302.43</td><td>50</td><td>145.5</td><td>9.633</td><td>0.337</td></tr>
+          <tr><td>0.65</td><td>1,192.073</td><td>34</td><td>111.952</td><td>13.436</td><td>0.152</td></tr>
+          <tr><td>0.8</td><td>1,033.042</td><td>12</td><td>78.112</td><td>20.763</td><td>0.1</td></tr>
+          <tr><td>0.99</td><td>1,100.483</td><td>0</td><td>69.938</td><td>25.963</td><td>0.105</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Covariate balance</summary>
+<div class="evidence-table" role="region" aria-label="Covariate balance" tabindex="0">
+        <table><thead><tr><th scope="col">Covariate</th><th scope="col">Unweighted SMD</th><th scope="col">Weighted SMD</th></tr></thead>
+        <tbody>
+          <tr><td>Age</td><td>-0.242</td><td>0.105</td></tr>
+          <tr><td>Education</td><td>0.045</td><td>-0.044</td></tr>
+          <tr><td>Black</td><td>1.668</td><td>-0.034</td></tr>
+          <tr><td>Hispanic</td><td>-0.277</td><td>0.021</td></tr>
+          <tr><td>Married</td><td>-0.719</td><td>0.076</td></tr>
+          <tr><td>No degree</td><td>0.235</td><td>0.038</td></tr>
+          <tr><td>1974 earnings</td><td>-0.596</td><td>0.037</td></tr>
+          <tr><td>1975 earnings</td><td>-0.287</td><td>0.103</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Effective sample size for weighted controls</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>n</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>w</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff}}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}</annotation></semantics></math></div>
+      <p>When a few records carry a lot of weight, the effective sample is much smaller than the headcount.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run job-training-effects --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/job-training-effects/release.zip" download>Download release bundle</a><a href="../releases/job-training-effects/summary.json">Evidence JSON</a><a href="../releases/job-training-effects/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://users.nber.org/~rdehejia/nswdata2.html">National Supported Work and CPS3 data</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/job-training-effects/manifest.json">Release manifest</a> <code>f31d3296801152e5</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://users.nber.org/~rdehejia/data/nswre74_treated.txt">nswre74_treated.txt</a></td><td>29,785 bytes</td><td><code>e7b742fe0ff07a0f…</code></td></tr>
+          <tr><td><a href="https://users.nber.org/~rdehejia/data/nswre74_control.txt">nswre74_control.txt</a></td><td>41,860 bytes</td><td><code>a1364cea459d953d…</code></td></tr>
+          <tr><td><a href="https://users.nber.org/~rdehejia/data/cps3_controls.txt">cps3_controls.txt</a></td><td>69,069 bytes</td><td><code>d4a5568cab4a3e64…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

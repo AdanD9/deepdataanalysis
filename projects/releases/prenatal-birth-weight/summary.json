@@ -1,0 +1,93 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Nonsmoking",
+            "values": [
+              3055.69565,
+              2990.92308,
+              3139.9
+            ]
+          },
+          {
+            "name": "Smoking",
+            "values": [
+              2771.91892,
+              2688.4,
+              2901.51724
+            ]
+          }
+        ],
+        "summary": "The adjusted difference associated with recorded smoking was -239 g in this historical cohort.",
+        "unit": "",
+        "x": [
+          "All records",
+          "Under 130 lb",
+          "130 lb or above"
+        ],
+        "xLabel": "Recorded maternal weight",
+        "yLabel": "Mean birth weight (g)"
+      },
+      "title": "Birth-weight differences by maternal weight"
+    }
+  ],
+  "counts": {
+    "births": 189
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Recorded maternal weight",
+        "N nonsmoking",
+        "N smoking",
+        "Mean nonsmoking",
+        "Mean smoking"
+      ],
+      "rows": [
+        {
+          "Mean nonsmoking": 3055.6956521739,
+          "Mean smoking": 2771.9189189189,
+          "N nonsmoking": 115,
+          "N smoking": 74,
+          "Recorded maternal weight": "All records"
+        },
+        {
+          "Mean nonsmoking": 2990.9230769231,
+          "Mean smoking": 2688.4,
+          "N nonsmoking": 65,
+          "N smoking": 45,
+          "Recorded maternal weight": "Under 130 lb"
+        },
+        {
+          "Mean nonsmoking": 3139.9,
+          "Mean smoking": 2901.5172413793,
+          "N nonsmoking": 50,
+          "N smoking": 29,
+          "Recorded maternal weight": "130 lb or above"
+        }
+      ],
+      "title": "Birth-weight differences by maternal weight"
+    },
+    {
+      "columns": [
+        "Coefficient (g)",
+        "95% low",
+        "95% high"
+      ],
+      "rows": [
+        {
+          "95% high": -46.3104294766,
+          "95% low": -457.7038157859,
+          "Coefficient (g)": -239.4504989279
+        }
+      ],
+      "title": "Adjusted association"
+    }
+  ],
+  "takeaway": "The adjusted difference associated with recorded smoking was -239 g in this historical cohort."
+}

@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1992,
+      "sha256": "ca6ae1e2aec28f2598262b85475613f9d2be7d47ef84b8a99b2896014eb602ab"
+    },
+    "model.json": {
+      "bytes": 695,
+      "sha256": "a0722031e2979431ec0845a6c55385d3da8b7b39cd1318bf8f51414b22905c8d"
+    },
+    "results.csv": {
+      "bytes": 240,
+      "sha256": "f8250dcf5d0e29af45052627d601c5491f3e3d1f0d6e72c3060989bae8ab6091"
+    },
+    "sample-input.csv": {
+      "bytes": 131,
+      "sha256": "e5a606c56e7ba240efb932a5fb525288746571b1c2f2e44afaeec483d442f96a"
+    },
+    "summary.json": {
+      "bytes": 4585,
+      "sha256": "03e5bb143132639f969a8b5f36ef6bf32f5304d238e303cba2e2ce3c9b65127c"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 18123,
+      "file": "carseat-sales.csv",
+      "sha256": "c5f5f08e2837f7df76caaf0f71e90c018ede45215e7826a609c6578b47cd5464",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/ISLR/Carseats.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "in-store-sales-drivers",
+  "run_id": "2b15614d50b3199a",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

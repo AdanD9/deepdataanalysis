@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 190,
+      "sha256": "89b8469c28d0e8f8cc0d2cf85f9fbafb35e525860ff98a384636e5a25057d192"
+    },
+    "summary.json": {
+      "bytes": 5415,
+      "sha256": "72822b8ddc0d5ccd6365fc49a719ddaa45cd146b9a8b60cb074fc5179cb59446"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 23715478,
+      "file": "online-retail.zip",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+      "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "seasonal-retail-demand",
+  "run_id": "907b4a6dd924cbd1",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1528,
+      "sha256": "e76c3192e0b22a79b875d1a6130134199f28d169b39352a1169b8377e3fa4d15"
+    },
+    "model.json": {
+      "bytes": 347,
+      "sha256": "4705e49dbc8f3edb5c1ebe8c95a2e3403f2c4bff8e5a4c29363a2033d13b922d"
+    },
+    "results.csv": {
+      "bytes": 240,
+      "sha256": "0b261912e02457f881ba775d1374064928096c3091f6101e0df7a97110ed639d"
+    },
+    "sample-input.csv": {
+      "bytes": 103,
+      "sha256": "23850e660ff63366ba4bdd63f9adbc2ff026891d3671e3fceaef75e9dae46016"
+    },
+    "summary.json": {
+      "bytes": 3720,
+      "sha256": "94091a747199e48479cc12049639d7361a32cf30f6b1f73290cc1e9dc8501164"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 5389524,
+      "file": "lahman-pitching.csv",
+      "sha256": "6c45460dabbe2384b6ede22958c03f4881c0a7f249f30f02be92ce23a24d3ba8",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Pitching.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "pitcher-strikeout-forecast",
+  "run_id": "89a9a906adfbbdc8",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

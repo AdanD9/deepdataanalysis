@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 771,
+      "sha256": "1295a9bb9b28bd82a8869cc267f037ac1b156afb1b13d8897add9126baed2446"
+    },
+    "summary.json": {
+      "bytes": 4455,
+      "sha256": "430c6772dc658686ed89928fe1c874a1556b0803f4dd7aaf2800243c9e45464f"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 23715478,
+      "file": "online-retail.zip",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+      "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "market-basket-affinity",
+  "run_id": "6aee36159d0da895",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

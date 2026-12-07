@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How closely does email graph structure match departments, and which links can simple scores recover?">
+  <title>What Can an Email Network Reveal? | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../computing/">Computing &amp; Data Tools</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#494e8c">
+    <header class="case-header">
+      <h1>What Can an Email Network Reveal?</h1>
+      <p>How closely does email graph structure match departments, and which links can simple scores recover?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/email-network.html">Read the original study</a><a href="../../math/email-network.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Stanford SNAP email-Eu-core</p></li>
+        <li><h3>Prepare</h3><p>Collapse reciprocal edges, remove self-links, and retain labeled people including isolated nodes.</p></li>
+        <li><h3>Evaluate</h3><p>Compare community label agreement and recover withheld links with random versus two-hop candidate nonedges.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Adamic–Adar led the two-hop comparison with mean average precision of 0.878.</p><ul class="results-list"><li>Network edges <strong>16,064</strong></li><li>Network nodes <strong>1,005</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="What Can an Email Network Reveal? chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/email-network.webp" alt="Two-hop link recovery" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":[0,1],"kind":"bars","series":[{"name":"Average precision","values":[0.85547,0.84108,0.87796,0.73995]},{"name":"ROC AUC","values":[0.85066,0.82157,0.86391,0.71576]}],"summary":"Adamic–Adar led the two-hop comparison with mean average precision of 0.878.","unit":"","x":["Common neighbors","Jaccard","Adamic–Adar","Degree product"],"xLabel":"Score","yLabel":"Mean ranking metric"}]</script>
+      <p class="key-note">The harder candidate pool helps show which scores distinguish plausible connections from convenient negatives.</p>
+      <details open><summary>Community agreement</summary>
+<div class="evidence-table" role="region" aria-label="Community agreement" tabindex="0">
+        <table><thead><tr><th scope="col">Resolution</th><th scope="col">Communities</th><th scope="col">Modularity (resolution 1)</th><th scope="col">Department AMI</th><th scope="col">Permuted-label AMI</th></tr></thead>
+        <tbody>
+          <tr><td>0.5</td><td>22</td><td>0.255</td><td>0.296</td><td>0.00026</td></tr>
+          <tr><td>1</td><td>27</td><td>0.415</td><td>0.557</td><td>-0.00059</td></tr>
+          <tr><td>1.5</td><td>33</td><td>0.401</td><td>0.619</td><td>0.002</td></tr>
+          <tr><td>2</td><td>43</td><td>0.382</td><td>0.649</td><td>0.003</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Link ranking evaluations</summary>
+<div class="evidence-table" role="region" aria-label="Link ranking evaluations" tabindex="0">
+        <table><thead><tr><th scope="col">Negatives</th><th scope="col">Method</th><th scope="col">Mean AP</th><th scope="col">SD of AP</th><th scope="col">Mean ROC AUC</th></tr></thead>
+        <tbody>
+          <tr><td>Uniform nonedges</td><td>Common neighbors</td><td>0.93</td><td>0.002</td><td>0.937</td></tr>
+          <tr><td>Uniform nonedges</td><td>Jaccard</td><td>0.923</td><td>0.001</td><td>0.926</td></tr>
+          <tr><td>Uniform nonedges</td><td>Adamic–Adar</td><td>0.941</td><td>0.002</td><td>0.942</td></tr>
+          <tr><td>Uniform nonedges</td><td>Degree product</td><td>0.862</td><td>0.004</td><td>0.866</td></tr>
+          <tr><td>Two-hop nonedges</td><td>Common neighbors</td><td>0.855</td><td>0.003</td><td>0.851</td></tr>
+          <tr><td>Two-hop nonedges</td><td>Jaccard</td><td>0.841</td><td>0.006</td><td>0.822</td></tr>
+          <tr><td>Two-hop nonedges</td><td>Adamic–Adar</td><td>0.878</td><td>0.003</td><td>0.864</td></tr>
+          <tr><td>Two-hop nonedges</td><td>Degree product</td><td>0.74</td><td>0.005</td><td>0.716</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Average precision</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>AP</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{AP}=\sum_j(R_j-R_{j-1})P_j</annotation></semantics></math></div>
+      <p>Precision is averaged over increments in recall as the ranked candidates are considered.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run email-network --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/email-network/release.zip" download>Download release bundle</a><a href="../releases/email-network/summary.json">Evidence JSON</a><a href="../releases/email-network/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://snap.stanford.edu/data/email-Eu-core.html">Stanford SNAP email-Eu-core</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/email-network/manifest.json">Release manifest</a> <code>1bcac796613364d5</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://snap.stanford.edu/data/email-Eu-core.txt.gz">email-Eu-core.txt.gz</a></td><td>79,754 bytes</td><td><code>4b47acdb80197b08…</code></td></tr>
+          <tr><td><a href="https://snap.stanford.edu/data/email-Eu-core-department-labels.txt.gz">email-Eu-core-department-labels.txt.gz</a></td><td>2,663 bytes</td><td><code>e5abe5b4581a4800…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,890 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "line",
+        "series": [
+          {
+            "name": "Malignant recall",
+            "values": [
+              100.0,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              97.61905,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              95.2381,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              92.85714,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              90.47619,
+              88.09524,
+              85.71429,
+              85.71429,
+              85.71429,
+              4.7619
+            ]
+          },
+          {
+            "name": "Benign specificity",
+            "values": [
+              0.0,
+              90.27778,
+              91.66667,
+              95.83333,
+              95.83333,
+              95.83333,
+              95.83333,
+              95.83333,
+              97.22222,
+              97.22222,
+              97.22222,
+              98.61111,
+              98.61111,
+              98.61111,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0,
+              100.0
+            ]
+          }
+        ],
+        "summary": "At the 0.50 cutoff the neural network found 40 of 42 malignant cases, and averaged 98.0% accuracy in training cross-validation.",
+        "unit": "%",
+        "x": [
+          "0%",
+          "1%",
+          "2%",
+          "3%",
+          "4%",
+          "5%",
+          "6%",
+          "7%",
+          "8%",
+          "9%",
+          "10%",
+          "11%",
+          "12%",
+          "13%",
+          "14%",
+          "15%",
+          "16%",
+          "17%",
+          "18%",
+          "19%",
+          "20%",
+          "21%",
+          "22%",
+          "23%",
+          "24%",
+          "25%",
+          "26%",
+          "27%",
+          "28%",
+          "29%",
+          "30%",
+          "31%",
+          "32%",
+          "33%",
+          "34%",
+          "35%",
+          "36%",
+          "37%",
+          "38%",
+          "39%",
+          "40%",
+          "41%",
+          "42%",
+          "43%",
+          "44%",
+          "45%",
+          "46%",
+          "47%",
+          "48%",
+          "49%",
+          "50%",
+          "51%",
+          "52%",
+          "53%",
+          "54%",
+          "55%",
+          "56%",
+          "57%",
+          "58%",
+          "59%",
+          "60%",
+          "61%",
+          "62%",
+          "63%",
+          "64%",
+          "65%",
+          "66%",
+          "67%",
+          "68%",
+          "69%",
+          "70%",
+          "71%",
+          "72%",
+          "73%",
+          "74%",
+          "75%",
+          "76%",
+          "77%",
+          "78%",
+          "79%",
+          "80%",
+          "81%",
+          "82%",
+          "83%",
+          "84%",
+          "85%",
+          "86%",
+          "87%",
+          "88%",
+          "89%",
+          "90%",
+          "91%",
+          "92%",
+          "93%",
+          "94%",
+          "95%",
+          "96%",
+          "97%",
+          "98%",
+          "99%",
+          "100%"
+        ],
+        "xLabel": "Score threshold",
+        "yLabel": "Rate (%)"
+      },
+      "title": "Threshold curves"
+    }
+  ],
+  "counts": {
+    "fit_rows": 455,
+    "test_rows": 114
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "Correct",
+        "Detected malignant",
+        "Missed malignant",
+        "False alerts",
+        "Correct benign",
+        "ROC AUC"
+      ],
+      "rows": [
+        {
+          "Correct": 110,
+          "Correct benign": 71,
+          "Detected malignant": 39,
+          "False alerts": 1,
+          "Missed malignant": 3,
+          "Model": "Logistic regression",
+          "ROC AUC": 0.996031746
+        },
+        {
+          "Correct": 112,
+          "Correct benign": 72,
+          "Detected malignant": 40,
+          "False alerts": 0,
+          "Missed malignant": 2,
+          "Model": "Neural network",
+          "ROC AUC": 0.9950396825
+        }
+      ],
+      "title": "Shared holdout comparison"
+    },
+    {
+      "columns": [
+        "Threshold (%)",
+        "Malignant recall (%)",
+        "Benign specificity (%)"
+      ],
+      "rows": [
+        {
+          "Benign specificity (%)": 0.0,
+          "Malignant recall (%)": 100.0,
+          "Threshold (%)": 0
+        },
+        {
+          "Benign specificity (%)": 90.2777777778,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 1
+        },
+        {
+          "Benign specificity (%)": 91.6666666667,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 2
+        },
+        {
+          "Benign specificity (%)": 95.8333333333,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 3
+        },
+        {
+          "Benign specificity (%)": 95.8333333333,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 4
+        },
+        {
+          "Benign specificity (%)": 95.8333333333,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 5
+        },
+        {
+          "Benign specificity (%)": 95.8333333333,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 6
+        },
+        {
+          "Benign specificity (%)": 95.8333333333,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 7
+        },
+        {
+          "Benign specificity (%)": 97.2222222222,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 8
+        },
+        {
+          "Benign specificity (%)": 97.2222222222,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 9
+        },
+        {
+          "Benign specificity (%)": 97.2222222222,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 10
+        },
+        {
+          "Benign specificity (%)": 98.6111111111,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 11
+        },
+        {
+          "Benign specificity (%)": 98.6111111111,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 12
+        },
+        {
+          "Benign specificity (%)": 98.6111111111,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 13
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 14
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 15
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 16
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 17
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 18
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 19
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 20
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 21
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 22
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 23
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 24
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 25
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 26
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 27
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 28
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 29
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 30
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 31
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 32
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 33
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 34
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 35
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 36
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 37
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 38
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 39
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 97.619047619,
+          "Threshold (%)": 40
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 41
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 42
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 43
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 44
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 45
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 46
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 47
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 48
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 49
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 50
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 51
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 52
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 53
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 95.2380952381,
+          "Threshold (%)": 54
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 55
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 56
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 57
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 58
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 59
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 60
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 61
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 62
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 63
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 64
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 65
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 66
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 67
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 68
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 92.8571428571,
+          "Threshold (%)": 69
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 70
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 71
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 72
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 73
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 74
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 75
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 76
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 77
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 78
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 79
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 80
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 81
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 82
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 83
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 84
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 85
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 86
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 87
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 88
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 89
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 90
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 91
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 92
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 93
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 94
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 90.4761904762,
+          "Threshold (%)": 95
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 88.0952380952,
+          "Threshold (%)": 96
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 85.7142857143,
+          "Threshold (%)": 97
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 85.7142857143,
+          "Threshold (%)": 98
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 85.7142857143,
+          "Threshold (%)": 99
+        },
+        {
+          "Benign specificity (%)": 100.0,
+          "Malignant recall (%)": 4.7619047619,
+          "Threshold (%)": 100
+        }
+      ],
+      "title": "Threshold curves"
+    }
+  ],
+  "takeaway": "At the 0.50 cutoff the neural network found 40 of 42 malignant cases, and averaged 98.0% accuracy in training cross-validation."
+}

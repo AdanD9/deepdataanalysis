@@ -1,0 +1,163 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Slope",
+            "values": [
+              496.85566,
+              407.05401,
+              328.3169,
+              345.73394,
+              546.22502
+            ]
+          }
+        ],
+        "summary": "The pooled slope was 497 grams per 10 mm; centering by species gave 407.",
+        "unit": "",
+        "x": [
+          "Pooled",
+          "Within species",
+          "Adelie",
+          "Chinstrap",
+          "Gentoo"
+        ],
+        "xLabel": "How penguins are grouped",
+        "yLabel": "Grams per 10 mm"
+      },
+      "title": "Flipper-to-mass slopes"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Mean mass",
+            "values": [
+              3700.66225,
+              3733.08824,
+              5076.01626
+            ]
+          }
+        ],
+        "summary": "Species differ in typical body mass, which helps explain the pooled relationship.",
+        "unit": "",
+        "x": [
+          "Adelie",
+          "Chinstrap",
+          "Gentoo"
+        ],
+        "xLabel": "Species",
+        "yLabel": "Average body mass (g)"
+      },
+      "title": "Mean body mass"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Mean length",
+            "values": [
+              189.95364,
+              195.82353,
+              217.18699
+            ]
+          }
+        ],
+        "summary": "The pooled model mixes these differences between species with differences within them.",
+        "unit": "",
+        "x": [
+          "Adelie",
+          "Chinstrap",
+          "Gentoo"
+        ],
+        "xLabel": "Species",
+        "yLabel": "Average flipper length (mm)"
+      },
+      "title": "Mean flipper length"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Comparison",
+        "Penguins",
+        "Grams per 10 mm",
+        "Bootstrap low",
+        "Bootstrap high"
+      ],
+      "rows": [
+        {
+          "Bootstrap high": 523.9059380099,
+          "Bootstrap low": 468.2119988527,
+          "Comparison": "Pooled",
+          "Grams per 10 mm": 496.855664061,
+          "Penguins": 342
+        },
+        {
+          "Bootstrap high": 464.327220004,
+          "Bootstrap low": 351.8807093332,
+          "Comparison": "Within species",
+          "Grams per 10 mm": 407.0540077728,
+          "Penguins": 342
+        },
+        {
+          "Bootstrap high": 422.401175381,
+          "Bootstrap low": 244.0351384525,
+          "Comparison": "Adelie",
+          "Grams per 10 mm": 328.3168975115,
+          "Penguins": 151
+        },
+        {
+          "Bootstrap high": 447.5246169937,
+          "Bootstrap low": 245.7489314819,
+          "Comparison": "Chinstrap",
+          "Grams per 10 mm": 345.7339386198,
+          "Penguins": 68
+        },
+        {
+          "Bootstrap high": 636.1726570642,
+          "Bootstrap low": 468.7955964594,
+          "Comparison": "Gentoo",
+          "Grams per 10 mm": 546.2250188567,
+          "Penguins": 123
+        }
+      ],
+      "title": "Flipper-length slopes with within-species bootstrap intervals"
+    },
+    {
+      "columns": [
+        "species",
+        "flipper_length_mm",
+        "body_mass_g"
+      ],
+      "rows": [
+        {
+          "body_mass_g": 3700.6622516556,
+          "flipper_length_mm": 189.9536423841,
+          "species": "Adelie"
+        },
+        {
+          "body_mass_g": 3733.0882352941,
+          "flipper_length_mm": 195.8235294118,
+          "species": "Chinstrap"
+        },
+        {
+          "body_mass_g": 5076.0162601626,
+          "flipper_length_mm": 217.1869918699,
+          "species": "Gentoo"
+        }
+      ],
+      "title": "Average measurements by species"
+    }
+  ],
+  "takeaway": "The pooled slope was 497 grams per 10 mm; centering by species gave 407."
+}

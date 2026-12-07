@@ -11,6 +11,8 @@
   const legend = document.querySelector("#plot-legend");
   const result = document.querySelector("#plot-result");
   const table = document.querySelector("#plot-table table");
+  const chartSource = document.querySelector("#case-charts");
+  const caseCharts = chartSource ? JSON.parse(chartSource.textContent) : null;
   const colors = ["#255786", "#ab4b31", "#187568", "#6e547e"];
   const numbers = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });
   const rollsPerStep = [25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000];
@@ -184,6 +186,7 @@
   function model() {
     const choice = view?.value;
     const value = Number(setting?.value);
+    if (caseCharts) return caseCharts[choice ?? "0"];
     switch (page) {
       case "breast": return breast(value);
       case "bank": return bank(choice, value);
@@ -355,6 +358,7 @@
   }
 
   for (const control of [view, setting, extraSetting].filter(Boolean)) control.addEventListener("input", update);
+  if (caseCharts) canvas.closest(".plot-panel").hidden = false;
   update();
   new ResizeObserver(() => draw(current)).observe(canvas);
 })();

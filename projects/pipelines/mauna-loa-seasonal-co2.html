@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How large is the repeating seasonal cycle compared with the multidecade increase?">
+  <title>The Seasonal Pulse in Mauna Loa CO₂ | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../climate-energy/">Climate &amp; Energy</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#466631">
+    <header class="case-header">
+      <h1>The Seasonal Pulse in Mauna Loa CO₂</h1>
+      <p>How large is the repeating seasonal cycle compared with the multidecade increase?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/mauna-loa-seasonal-co2.html">Read the original study</a><a href="../../math/mauna-loa-seasonal-co2.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Scripps Mauna Loa series via Statsmodels</p></li>
+        <li><h3>Prepare</h3><p>Collapse weekly records to monthly means and keep the historic window of complete years used by the study.</p></li>
+        <li><h3>Evaluate</h3><p>Give every month equal weight in its annual baseline, then compare month-specific departures and trend estimates across fit windows.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">The annual mean increased by 50.9 ppm from 1965 to 2001. The average seasonal peak-to-trough swing was 5.6 ppm.</p>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Annual levels</option><option value="1">Seasonal cycle</option><option value="2">Trend by fit window</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="The Seasonal Pulse in Mauna Loa CO₂ chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/mauna-loa-seasonal-co2.webp" alt="Annual levels" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":[310,375],"kind":"line","series":[{"name":"Mauna Loa","values":[319.97833,321.39708,322.15042,322.99708,324.5575,325.67083,326.26,327.43333,329.6425,330.19417,331.0775,332.11333,333.88167,335.48458,336.80875,338.61542,339.91292,341.06917,342.73417,344.3975,345.82625,347.06958,348.91125,351.44958,352.87375,354.14083,355.55042,356.33958,356.99917,358.86083,360.83208,362.59167,363.70042,366.61417,368.225,369.36083,370.85375]}],"summary":"The annual mean increased by 50.9 ppm from 1965 to 2001. The average seasonal peak-to-trough swing was 5.6 ppm.","unit":"","x":["1965","1966","1967","1968","1969","1970","1971","1972","1973","1974","1975","1976","1977","1978","1979","1980","1981","1982","1983","1984","1985","1986","1987","1988","1989","1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001"],"xLabel":"Year","yLabel":"Annual mean CO₂ (ppm)"},{"bounds":null,"kind":"line","series":[{"name":"Seasonal anomaly","values":[-0.63812,0.13053,1.05945,2.27012,2.76539,2.21931,0.78458,-1.18758,-2.83461,-2.79947,-1.52798,-0.24163]}],"summary":"Subtracting each year's mean makes the monthly cycle visible.","unit":"","x":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"xLabel":"Month","yLabel":"Mean departure from annual level (ppm)"},{"bounds":null,"kind":"bars","series":[{"name":"Trend","values":[1.13319,1.48639,1.43957,1.71885]}],"summary":"Each rate is a separate least-squares fit to annual means within that window.","unit":"","x":["1965–1974","1975–1984","1985–1994","1995–2001"],"xLabel":"Fit window","yLabel":"Trend (ppm/year)"}]</script>
+      <p class="key-note">The seasonal departure removes each year’s overall level. Compare its swing in ppm with the change in the annual series.</p>
+      <details open><summary>Annual trend by fit window</summary>
+<div class="evidence-table" role="region" aria-label="Annual trend by fit window" tabindex="0">
+        <table><thead><tr><th scope="col">Years</th><th scope="col">Annual observations</th><th scope="col">Trend (ppm/year)</th></tr></thead>
+        <tbody>
+          <tr><td>1965–1974</td><td>10</td><td>1.133</td></tr>
+          <tr><td>1975–1984</td><td>10</td><td>1.486</td></tr>
+          <tr><td>1985–1994</td><td>10</td><td>1.44</td></tr>
+          <tr><td>1995–2001</td><td>7</td><td>1.719</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Average seasonal cycle</summary>
+<div class="evidence-table" role="region" aria-label="Average seasonal cycle" tabindex="0">
+        <table><thead><tr><th scope="col">Month</th><th scope="col">Anomaly</th></tr></thead>
+        <tbody>
+          <tr><td>Jan</td><td>-0.638</td></tr>
+          <tr><td>Feb</td><td>0.131</td></tr>
+          <tr><td>Mar</td><td>1.059</td></tr>
+          <tr><td>Apr</td><td>2.27</td></tr>
+          <tr><td>May</td><td>2.765</td></tr>
+          <tr><td>Jun</td><td>2.219</td></tr>
+          <tr><td>Jul</td><td>0.785</td></tr>
+          <tr><td>Aug</td><td>-1.188</td></tr>
+          <tr><td>Sep</td><td>-2.835</td></tr>
+          <tr><td>Oct</td><td>-2.799</td></tr>
+          <tr><td>Nov</td><td>-1.528</td></tr>
+          <tr><td>Dec</td><td>-0.242</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Departure from an annual baseline</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mrow><mi>y</mi><mi>m</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>C</mi><mrow><mi>y</mi><mi>m</mi></mrow></msub><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12</mn></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><msup><mi>m</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>12</mn></mrow></munderover><msub><mi>C</mi><mrow><mi>y</mi><msup><mi>m</mi><mi>&#x02032;</mi></msup></mrow></msub></mrow><annotation encoding="application/x-tex">a_{ym}=C_{ym}-\frac{1}{12}\sum_{m&#x27;=1}^{12}C_{ym&#x27;}</annotation></semantics></math></div>
+      <p>Removing the year’s average makes the typical rise and fall within a year easier to compare.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run mauna-loa-seasonal-co2 --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/mauna-loa-seasonal-co2/release.zip" download>Download release bundle</a><a href="../releases/mauna-loa-seasonal-co2/summary.json">Evidence JSON</a><a href="../releases/mauna-loa-seasonal-co2/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://www.statsmodels.org/stable/datasets/generated/co2.html">Scripps Mauna Loa series via Statsmodels</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/mauna-loa-seasonal-co2/manifest.json">Release manifest</a> <code>0f47b8aaaad3e80e</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/statsmodels/statsmodels/6aa79f6eea597b547b5aa57cb642aaf188186a05/statsmodels/datasets/co2/co2.csv">mauna-loa.csv</a></td><td>33,974 bytes</td><td><code>16695fa2786e5341…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

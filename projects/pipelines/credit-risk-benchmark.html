@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How well do simple and nonlinear models distinguish outcomes in a historical credit sample?">
+  <title>Credit Risk on Historical Loans | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../finance/">Finance</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#196452">
+    <header class="case-header">
+      <h1>Credit Risk on Historical Loans</h1>
+      <p>How well do simple and nonlinear models distinguish outcomes in a historical credit sample?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>UCI South German Credit</p></li>
+        <li><h3>Prepare</h3><p>Decode the 1973–75 source columns. Use the account, credit history, purpose, savings, duration, coded amount, and installment band fields.</p></li>
+        <li><h3>Evaluate</h3><p>Split into 750 fit and 250 held-out loans, comparing the sample prevalence, logistic regression, and boosted trees. Audit error by loan duration.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted logistic pipeline and its feature schema for batch scoring.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Seeded row holdout (42) used 250 held-out rows. Logistic gave the lowest Brier (0.178). The baseline scored 0.210.</p><ul class="results-list"><li>Fit rows <strong>750</strong></li><li>Held-out rows <strong>250</strong></li></ul>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Calibration of released logistic model</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="Credit Risk on Historical Loans chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/credit-risk-benchmark.webp" alt="Held-out comparison" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Brier","values":[0.21,0.17753,0.22144]}],"summary":"Seeded row holdout (42) used 250 held-out rows. Logistic gave the lowest Brier (0.178). The baseline scored 0.210.","unit":"","x":["Prevalence","Logistic","Boosted trees"],"xLabel":"Model","yLabel":"Brier"},{"bounds":[0,100],"kind":"bars","series":[{"name":"Predicted (%)","values":[10.10073,30.87711,48.68413,67.36863,88.42934]},{"name":"Observed (%)","values":[16.66667,26.66667,41.86047,61.53846,85.71429]}],"summary":"","unit":"%","x":["0–20%","20–40%","40–60%","60–80%","80–100%"],"xLabel":"Released model score band","yLabel":"Positive cases (%)"}]</script>
+      <p class="key-note">The source oversampled adverse outcomes. Read calibration against this sample and treat the exported logistic model as a research benchmark.</p>
+      <details open><summary>Holdout model comparison</summary>
+<div class="evidence-table" role="region" aria-label="Holdout model comparison" tabindex="0">
+        <table><thead><tr><th scope="col">Model</th><th scope="col">ROC AUC</th><th scope="col">Average precision</th><th scope="col">Brier</th><th scope="col">Log loss</th></tr></thead>
+        <tbody>
+          <tr><td>Prevalence</td><td>0.5</td><td>0.3</td><td>0.21</td><td>0.611</td></tr>
+          <tr><td>Logistic</td><td>0.74</td><td>0.581</td><td>0.178</td><td>0.54</td></tr>
+          <tr><td>Boosted trees</td><td>0.712</td><td>0.534</td><td>0.221</td><td>0.811</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Calibration of released logistic model</summary>
+<div class="evidence-table" role="region" aria-label="Calibration of released logistic model" tabindex="0">
+        <table><thead><tr><th scope="col">Score band</th><th scope="col">Rows</th><th scope="col">Observed (%)</th><th scope="col">Predicted (%)</th></tr></thead>
+        <tbody>
+          <tr><td>0–20%</td><td>114</td><td>16.667</td><td>10.101</td></tr>
+          <tr><td>20–40%</td><td>60</td><td>26.667</td><td>30.877</td></tr>
+          <tr><td>40–60%</td><td>43</td><td>41.86</td><td>48.684</td></tr>
+          <tr><td>60–80%</td><td>26</td><td>61.538</td><td>67.369</td></tr>
+          <tr><td>80–100%</td><td>7</td><td>85.714</td><td>88.429</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Released model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+        <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">Brier</th></tr></thead>
+        <tbody>
+          <tr><td>24 months or more</td><td>100</td><td>0.205</td></tr>
+          <tr><td>Under 24 months</td><td>150</td><td>0.159</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Probability error</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Brier</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\operatorname{Brier}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2</annotation></semantics></math></div>
+      <p>The binary label is zero or one. Confident predictions in the wrong direction incur larger errors.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run credit-risk-benchmark --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/credit-risk-benchmark/release.zip" download>Download release bundle</a><a href="../releases/credit-risk-benchmark/summary.json">Evidence JSON</a><a href="../releases/credit-risk-benchmark/results.csv" download>Results CSV</a></div>
+      <details><summary>Score a new CSV with the released model</summary>
+        <p>The bundle includes a sample input, the fitted logistic model, and its schema. Scoring writes one prediction per input row, a probability for the positive class.</p>
+        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
+        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
+        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
+        <tbody>
+          <tr><td>duration_months</td><td>number</td></tr>
+          <tr><td>coded_amount</td><td>number</td></tr>
+          <tr><td>installment_band</td><td>number</td></tr>
+          <tr><td>checking_code</td><td>text</td></tr>
+          <tr><td>credit_history_code</td><td>text</td></tr>
+          <tr><td>purpose_code</td><td>text</td></tr>
+          <tr><td>savings_code</td><td>text</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/573/south%2Bgerman%2Bcredit%2Bupdate">UCI South German Credit</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/credit-risk-benchmark/manifest.json">Release manifest</a> <code>da58546b083acfc9</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://archive.ics.uci.edu/static/public/573/south+german+credit+update.zip">credit-risk.zip</a></td><td>13,130 bytes</td><td><code>0b40d40eb7321693…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

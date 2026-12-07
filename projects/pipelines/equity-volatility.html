@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can past price movement improve on a baseline for next-month absolute returns?">
+  <title>Can Past Volatility Predict the Next Month? | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../finance/">Finance</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#196452">
+    <header class="case-header">
+      <h1>Can Past Volatility Predict the Next Month?</h1>
+      <p>Can past price movement improve on a baseline for next-month absolute returns?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Vega historical stocks</p></li>
+        <li><h3>Prepare</h3><p>Align five monthly price series on common months. Calculate absolute returns in percentage points and lag each feature before using it.</p></li>
+        <li><h3>Evaluate</h3><p>Keep the last quarter of distinct months together in the holdout and compare a training median, ridge, and boosted trees. Break released model error down by ticker.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest. Export the fitted ridge pipeline and its feature schema for batch scoring.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Time holdout from 2008-12 used 80 held-out rows. Training median gave the lowest MAE (3.912 pp). The released ridge model scored 4.378 pp.</p><ul class="results-list"><li>Fit rows <strong>225</strong></li><li>Held-out rows <strong>80</strong></li></ul>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Held-out comparison</option><option value="1">Released model errors by test outcome band</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="Can Past Volatility Predict the Next Month? chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/equity-volatility.webp" alt="Held-out comparison" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"MAE","values":[3.91198,4.37821,5.30143]}],"summary":"Time holdout from 2008-12 used 80 held-out rows. Training median gave the lowest MAE (3.912 pp). The released ridge model scored 4.378 pp.","unit":"","x":["Training median","Ridge","Boosted trees"],"xLabel":"Model","yLabel":"MAE"},{"bounds":null,"kind":"bars","series":[{"name":"Mean observed","values":[1.52737,4.71893,7.49276,14.40148]},{"name":"Mean prediction","values":[7.28862,7.45352,8.97362,8.51253]}],"summary":"","unit":"","x":["Group 1","Group 2","Group 3","Group 4"],"xLabel":"Test outcomes from low to high","yLabel":"Mean outcome"}]</script>
+      <p class="key-note">The target describes the size of a move. The held-out table shows whether complexity adds value during this specific historical period.</p>
+      <details open><summary>Holdout model comparison</summary>
+<div class="evidence-table" role="region" aria-label="Holdout model comparison" tabindex="0">
+        <table><thead><tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">Mean signed error</th></tr></thead>
+        <tbody>
+          <tr><td>Training median</td><td>3.912</td><td>5.336</td><td>-1.034</td></tr>
+          <tr><td>Ridge</td><td>4.378</td><td>5.332</td><td>1.022</td></tr>
+          <tr><td>Boosted trees</td><td>5.301</td><td>6.604</td><td>1.378</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Released model errors by test outcome band</summary>
+<div class="evidence-table" role="region" aria-label="Released model errors by test outcome band" tabindex="0">
+        <table><thead><tr><th scope="col">Observed band</th><th scope="col">Rows</th><th scope="col">Mean observed</th><th scope="col">Mean prediction</th><th scope="col">MAE</th></tr></thead>
+        <tbody>
+          <tr><td>Group 1</td><td>20</td><td>1.527</td><td>7.289</td><td>5.787</td></tr>
+          <tr><td>Group 2</td><td>20</td><td>4.719</td><td>7.454</td><td>2.866</td></tr>
+          <tr><td>Group 3</td><td>20</td><td>7.493</td><td>8.974</td><td>2.881</td></tr>
+          <tr><td>Group 4</td><td>20</td><td>14.401</td><td>8.513</td><td>5.979</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Released model performance by audit group</summary>
+<div class="evidence-table" role="region" aria-label="Released model performance by audit group" tabindex="0">
+        <table><thead><tr><th scope="col">Group</th><th scope="col">Rows</th><th scope="col">MAE</th></tr></thead>
+        <tbody>
+          <tr><td>AAPL</td><td>16</td><td>5.283</td></tr>
+          <tr><td>AMZN</td><td>16</td><td>5.858</td></tr>
+          <tr><td>GOOG</td><td>16</td><td>4.649</td></tr>
+          <tr><td>IBM</td><td>16</td><td>2.79</td></tr>
+          <tr><td>MSFT</td><td>16</td><td>3.31</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Absolute forecast error</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
+      <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run equity-volatility --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/equity-volatility/release.zip" download>Download release bundle</a><a href="../releases/equity-volatility/summary.json">Evidence JSON</a><a href="../releases/equity-volatility/results.csv" download>Results CSV</a></div>
+      <details><summary>Score a new CSV with the released model</summary>
+        <p>The bundle includes a sample input, the fitted ridge model, and its schema. Scoring writes one prediction per input row, a numeric estimate in the outcome’s units.</p>
+        <pre tabindex="0" role="region" aria-label="Score a CSV command"><code>python -m portfolio_pipeline score "RUN_DIR" "RUN_DIR/sample-input.csv" --output predictions.csv</code></pre>
+        <div class="evidence-table" role="region" aria-label="Scoring input contract" tabindex="0">
+        <table><thead><tr><th scope="col">CSV field</th><th scope="col">Type</th></tr></thead>
+        <tbody>
+          <tr><td>prior_abs_return</td><td>number</td></tr>
+          <tr><td>prior_3_month_vol</td><td>number</td></tr>
+          <tr><td>prior_6_month_vol</td><td>number</td></tr>
+          <tr><td>symbol</td><td>text</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://vega.github.io/vega-datasets/datasets/stocks/">Vega historical stocks</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/markets_sports.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/equity-volatility/manifest.json">Release manifest</a> <code>52f3d614112c8440</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/stocks.csv">historical-stocks.csv</a></td><td>12,245 bytes</td><td><code>f9953ac6693e5874…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

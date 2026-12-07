@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 217,
+      "sha256": "c13e9d257196b8e883f0d57fab21efb69219b62169f8515d5469ec0b6f531450"
+    },
+    "summary.json": {
+      "bytes": 3869,
+      "sha256": "f6f0e77684475d7057d3ce1390127c38d7f1cbda32a6eeff9d9fcbe4e5c34b3a"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 12245,
+      "file": "historical-stocks.csv",
+      "sha256": "f9953ac6693e587476b4ebf2f0b00d9bb95371ca8c39da4cc6155077b3e417cd",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/stocks.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "portfolio-diversification",
+  "run_id": "9b475402bcae057d",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

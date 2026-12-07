@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Which simple inventory baseline held up best during the retailer’s late-period weeks?">
+  <title>Weekly Retail Demand Forecasts | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../retail-marketing/">Retail &amp; Marketing</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#9b4e35">
+    <header class="case-header">
+      <h1>Weekly Retail Demand Forecasts</h1>
+      <p>Which simple inventory baseline held up best during the retailer’s late-period weeks?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>UCI Online Retail</p></li>
+        <li><h3>Prepare</h3><p>Sum positive quantities by completed business week. Drop the partial endpoints and build only forecasts based on earlier completed weeks.</p></li>
+        <li><h3>Evaluate</h3><p>Walk forward on the last quarter of forecastable weeks. Compare last week, a four-week median, and an eight-week mean.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Over 11 late-period weeks, 4-week median had the lowest average error, 24,585 units.</p><ul class="results-list"><li>Earlier weeks <strong>33</strong></li><li>Test weeks <strong>11</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Weekly Retail Demand Forecasts chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/seasonal-retail-demand.webp" alt="Late-period forecasts" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"line","series":[{"name":"Observed","values":[169924.0,120554.0,171626.0,118061.0,152767.0,150998.0,159756.0,184197.0,186000.0,157360.0,157016.0]},{"name":"Previous week","values":[121033.0,169924.0,120554.0,171626.0,118061.0,152767.0,150998.0,159756.0,184197.0,186000.0,157360.0]},{"name":"4-week median","values":[103946.0,115711.5,120793.5,145478.5,145239.0,136660.5,151882.5,151882.5,156261.5,171976.5,171976.5]},{"name":"8-week mean","values":[102131.125,110052.625,112232.5,121380.25,123636.5,130544.625,139419.125,145589.875,153485.375,155494.875,160095.625]}],"summary":"Over 11 late-period weeks, 4-week median had the lowest average error, 24,585 units.","unit":"","x":["Sep 25","Oct 02","Oct 09","Oct 16","Oct 23","Oct 30","Nov 06","Nov 13","Nov 20","Nov 27","Dec 04"],"xLabel":"Week ending","yLabel":"Recorded items"}]</script>
+      <p class="key-note">The chart shows which rules respond faster to sudden volume changes. Signed error shows systematic under- or overestimation.</p>
+      <details open><summary>Walk-forward error</summary>
+<div class="evidence-table" role="region" aria-label="Walk-forward error" tabindex="0">
+        <table><thead><tr><th scope="col">Forecast</th><th scope="col">MAE (units)</th><th scope="col">Bias (units)</th></tr></thead>
+        <tbody>
+          <tr><td>Previous week</td><td>27,578.091</td><td>-3,271.182</td></tr>
+          <tr><td>4-week median</td><td>24,585.409</td><td>-14,222.773</td></tr>
+          <tr><td>8-week mean</td><td>26,090.386</td><td>-24,926.955</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Held-out weekly unit forecasts</summary>
+<div class="evidence-table" role="region" aria-label="Held-out weekly unit forecasts" tabindex="0">
+        <table><thead><tr><th scope="col">InvoiceDate</th><th scope="col">Units</th><th scope="col">Previous week</th><th scope="col">4-week median</th><th scope="col">8-week mean</th></tr></thead>
+        <tbody>
+          <tr><td>2011-09-25T00:00:00.000</td><td>169,924</td><td>121,033</td><td>103,946</td><td>102,131.125</td></tr>
+          <tr><td>2011-10-02T00:00:00.000</td><td>120,554</td><td>169,924</td><td>115,711.5</td><td>110,052.625</td></tr>
+          <tr><td>2011-10-09T00:00:00.000</td><td>171,626</td><td>120,554</td><td>120,793.5</td><td>112,232.5</td></tr>
+          <tr><td>2011-10-16T00:00:00.000</td><td>118,061</td><td>171,626</td><td>145,478.5</td><td>121,380.25</td></tr>
+          <tr><td>2011-10-23T00:00:00.000</td><td>152,767</td><td>118,061</td><td>145,239</td><td>123,636.5</td></tr>
+          <tr><td>2011-10-30T00:00:00.000</td><td>150,998</td><td>152,767</td><td>136,660.5</td><td>130,544.625</td></tr>
+          <tr><td>2011-11-06T00:00:00.000</td><td>159,756</td><td>150,998</td><td>151,882.5</td><td>139,419.125</td></tr>
+          <tr><td>2011-11-13T00:00:00.000</td><td>184,197</td><td>159,756</td><td>151,882.5</td><td>145,589.875</td></tr>
+          <tr><td>2011-11-20T00:00:00.000</td><td>186,000</td><td>184,197</td><td>156,261.5</td><td>153,485.375</td></tr>
+          <tr><td>2011-11-27T00:00:00.000</td><td>157,360</td><td>186,000</td><td>171,976.5</td><td>155,494.875</td></tr>
+          <tr><td>2011-12-04T00:00:00.000</td><td>157,016</td><td>157,360</td><td>171,976.5</td><td>160,095.625</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Absolute forecast error</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>MAE</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|</annotation></semantics></math></div>
+      <p>The loss is measured in the same units as the outcome, and high and low misses count equally.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run seasonal-retail-demand --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/seasonal-retail-demand/release.zip" download>Download release bundle</a><a href="../releases/seasonal-retail-demand/summary.json">Evidence JSON</a><a href="../releases/seasonal-retail-demand/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/seasonal-retail-demand/manifest.json">Release manifest</a> <code>907b4a6dd924cbd1</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://archive.ics.uci.edu/static/public/352/online+retail.zip">online-retail.zip</a></td><td>23,715,478 bytes</td><td><code>f5385cbb54bbebf7…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

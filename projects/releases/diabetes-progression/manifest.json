@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1743,
+      "sha256": "3c9ef25eb047b13cfe6a643ca3d35b29d2cdf13d6ca5fae2383438866b9a9656"
+    },
+    "model.json": {
+      "bytes": 598,
+      "sha256": "ea2f27b7b5898702af230c56553da24ef77b4138261aa984d5fe9f15ee186100"
+    },
+    "results.csv": {
+      "bytes": 237,
+      "sha256": "9444a6a25373307fd7069fb4345c5e54daf979584097813b7397f493aa44f744"
+    },
+    "sample-input.csv": {
+      "bytes": 77,
+      "sha256": "3718f22379d50e2658af03921b866130b5cbb706437a9452ec5837709934a2a7"
+    },
+    "summary.json": {
+      "bytes": 4502,
+      "sha256": "baa7c5b5013017bcfce5adfbab8b509ff63ea1dd987e40c961fa6088feb54f03"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "sklearn:diabetes",
+      "rows": 442,
+      "sha256": "fee96b3c615af4a9d6226fe389c04920bc986a73b8e354a6af9654903615b870",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html"
+    }
+  ],
+  "kind": "batch",
+  "project": "diabetes-progression",
+  "run_id": "1335a6cf949283f9",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

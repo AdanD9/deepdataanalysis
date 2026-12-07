@@ -1,0 +1,676 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "line",
+        "series": [
+          {
+            "name": "Mileage change",
+            "values": [
+              31.0,
+              60.0,
+              139.0,
+              30.0,
+              42.0,
+              108.0,
+              133.0,
+              151.0,
+              169.0,
+              138.0,
+              151.0,
+              211.0,
+              169.0,
+              169.0,
+              241.0,
+              356.0,
+              181.0,
+              -211.0,
+              168.0,
+              278.0,
+              241.0,
+              253.0,
+              -139.0,
+              -72.0,
+              60.0,
+              103.0,
+              108.0,
+              187.0,
+              193.0,
+              235.0,
+              212.0,
+              319.0,
+              308.0,
+              132.0,
+              6.0,
+              127.0,
+              193.0,
+              54.0,
+              241.0,
+              42.0,
+              224.0,
+              174.0,
+              97.0,
+              30.0,
+              -18.0,
+              115.0,
+              54.0,
+              126.0,
+              73.0,
+              -30.0,
+              -12.0,
+              -145.0,
+              -223.0,
+              -61.0
+            ]
+          }
+        ],
+        "summary": "The within-period change in gas price and change in miles had a correlation of -0.26.",
+        "unit": "",
+        "x": [
+          1957,
+          1958,
+          1959,
+          1960,
+          1961,
+          1962,
+          1963,
+          1964,
+          1965,
+          1966,
+          1967,
+          1968,
+          1969,
+          1970,
+          1971,
+          1972,
+          1973,
+          1974,
+          1975,
+          1976,
+          1977,
+          1978,
+          1979,
+          1980,
+          1981,
+          1982,
+          1983,
+          1984,
+          1985,
+          1986,
+          1987,
+          1988,
+          1989,
+          1990,
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010
+        ],
+        "xLabel": "Year",
+        "yLabel": "Change in recorded miles"
+      },
+      "title": "Annual mileage change"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "line",
+        "series": [
+          {
+            "name": "Gas price change",
+            "values": [
+              0.02,
+              -0.14,
+              0.05,
+              -0.04,
+              -0.02,
+              -0.03,
+              -0.1,
+              -0.01,
+              0.03,
+              0.0,
+              0.0,
+              -0.01,
+              -0.06,
+              -0.06,
+              -0.08,
+              -0.06,
+              0.03,
+              0.44,
+              -0.03,
+              0.01,
+              0.04,
+              -0.13,
+              0.45,
+              0.62,
+              0.0,
+              -0.38,
+              -0.26,
+              -0.18,
+              -0.12,
+              -0.6,
+              0.0,
+              -0.08,
+              0.07,
+              0.13,
+              -0.1,
+              -0.09,
+              -0.09,
+              -0.01,
+              0.01,
+              0.07,
+              -0.02,
+              -0.26,
+              0.11,
+              0.39,
+              -0.12,
+              -0.13,
+              0.22,
+              0.28,
+              0.39,
+              0.26,
+              0.16,
+              0.36,
+              -0.93,
+              0.23
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "",
+        "x": [
+          1957,
+          1958,
+          1959,
+          1960,
+          1961,
+          1962,
+          1963,
+          1964,
+          1965,
+          1966,
+          1967,
+          1968,
+          1969,
+          1970,
+          1971,
+          1972,
+          1973,
+          1974,
+          1975,
+          1976,
+          1977,
+          1978,
+          1979,
+          1980,
+          1981,
+          1982,
+          1983,
+          1984,
+          1985,
+          1986,
+          1987,
+          1988,
+          1989,
+          1990,
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010
+        ],
+        "xLabel": "Year",
+        "yLabel": "Change in gas-price series"
+      },
+      "title": "Annual gas price change"
+    }
+  ],
+  "counts": {
+    "annual_changes": 54
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Pairs",
+        "Slope",
+        "Intercept",
+        "95% low",
+        "95% high"
+      ],
+      "rows": [
+        {
+          "95% high": -25.589606376,
+          "95% low": -454.8265501554,
+          "Intercept": 110.2227438385,
+          "Pairs": 54,
+          "Slope": -134.9050751214
+        }
+      ],
+      "title": "First-difference regression and block bootstrap"
+    },
+    {
+      "columns": [
+        "year",
+        "gas",
+        "miles",
+        "gas_change",
+        "mileage_change"
+      ],
+      "rows": [
+        {
+          "gas": 2.4,
+          "gas_change": 0.02,
+          "mileage_change": 31.0,
+          "miles": 3706,
+          "year": 1957
+        },
+        {
+          "gas": 2.26,
+          "gas_change": -0.14,
+          "mileage_change": 60.0,
+          "miles": 3766,
+          "year": 1958
+        },
+        {
+          "gas": 2.31,
+          "gas_change": 0.05,
+          "mileage_change": 139.0,
+          "miles": 3905,
+          "year": 1959
+        },
+        {
+          "gas": 2.27,
+          "gas_change": -0.04,
+          "mileage_change": 30.0,
+          "miles": 3935,
+          "year": 1960
+        },
+        {
+          "gas": 2.25,
+          "gas_change": -0.02,
+          "mileage_change": 42.0,
+          "miles": 3977,
+          "year": 1961
+        },
+        {
+          "gas": 2.22,
+          "gas_change": -0.03,
+          "mileage_change": 108.0,
+          "miles": 4085,
+          "year": 1962
+        },
+        {
+          "gas": 2.12,
+          "gas_change": -0.1,
+          "mileage_change": 133.0,
+          "miles": 4218,
+          "year": 1963
+        },
+        {
+          "gas": 2.11,
+          "gas_change": -0.01,
+          "mileage_change": 151.0,
+          "miles": 4369,
+          "year": 1964
+        },
+        {
+          "gas": 2.14,
+          "gas_change": 0.03,
+          "mileage_change": 169.0,
+          "miles": 4538,
+          "year": 1965
+        },
+        {
+          "gas": 2.14,
+          "gas_change": 0.0,
+          "mileage_change": 138.0,
+          "miles": 4676,
+          "year": 1966
+        },
+        {
+          "gas": 2.14,
+          "gas_change": 0.0,
+          "mileage_change": 151.0,
+          "miles": 4827,
+          "year": 1967
+        },
+        {
+          "gas": 2.13,
+          "gas_change": -0.01,
+          "mileage_change": 211.0,
+          "miles": 5038,
+          "year": 1968
+        },
+        {
+          "gas": 2.07,
+          "gas_change": -0.06,
+          "mileage_change": 169.0,
+          "miles": 5207,
+          "year": 1969
+        },
+        {
+          "gas": 2.01,
+          "gas_change": -0.06,
+          "mileage_change": 169.0,
+          "miles": 5376,
+          "year": 1970
+        },
+        {
+          "gas": 1.93,
+          "gas_change": -0.08,
+          "mileage_change": 241.0,
+          "miles": 5617,
+          "year": 1971
+        },
+        {
+          "gas": 1.87,
+          "gas_change": -0.06,
+          "mileage_change": 356.0,
+          "miles": 5973,
+          "year": 1972
+        },
+        {
+          "gas": 1.9,
+          "gas_change": 0.03,
+          "mileage_change": 181.0,
+          "miles": 6154,
+          "year": 1973
+        },
+        {
+          "gas": 2.34,
+          "gas_change": 0.44,
+          "mileage_change": -211.0,
+          "miles": 5943,
+          "year": 1974
+        },
+        {
+          "gas": 2.31,
+          "gas_change": -0.03,
+          "mileage_change": 168.0,
+          "miles": 6111,
+          "year": 1975
+        },
+        {
+          "gas": 2.32,
+          "gas_change": 0.01,
+          "mileage_change": 278.0,
+          "miles": 6389,
+          "year": 1976
+        },
+        {
+          "gas": 2.36,
+          "gas_change": 0.04,
+          "mileage_change": 241.0,
+          "miles": 6630,
+          "year": 1977
+        },
+        {
+          "gas": 2.23,
+          "gas_change": -0.13,
+          "mileage_change": 253.0,
+          "miles": 6883,
+          "year": 1978
+        },
+        {
+          "gas": 2.68,
+          "gas_change": 0.45,
+          "mileage_change": -139.0,
+          "miles": 6744,
+          "year": 1979
+        },
+        {
+          "gas": 3.3,
+          "gas_change": 0.62,
+          "mileage_change": -72.0,
+          "miles": 6672,
+          "year": 1980
+        },
+        {
+          "gas": 3.3,
+          "gas_change": 0.0,
+          "mileage_change": 60.0,
+          "miles": 6732,
+          "year": 1981
+        },
+        {
+          "gas": 2.92,
+          "gas_change": -0.38,
+          "mileage_change": 103.0,
+          "miles": 6835,
+          "year": 1982
+        },
+        {
+          "gas": 2.66,
+          "gas_change": -0.26,
+          "mileage_change": 108.0,
+          "miles": 6943,
+          "year": 1983
+        },
+        {
+          "gas": 2.48,
+          "gas_change": -0.18,
+          "mileage_change": 187.0,
+          "miles": 7130,
+          "year": 1984
+        },
+        {
+          "gas": 2.36,
+          "gas_change": -0.12,
+          "mileage_change": 193.0,
+          "miles": 7323,
+          "year": 1985
+        },
+        {
+          "gas": 1.76,
+          "gas_change": -0.6,
+          "mileage_change": 235.0,
+          "miles": 7558,
+          "year": 1986
+        },
+        {
+          "gas": 1.76,
+          "gas_change": 0.0,
+          "mileage_change": 212.0,
+          "miles": 7770,
+          "year": 1987
+        },
+        {
+          "gas": 1.68,
+          "gas_change": -0.08,
+          "mileage_change": 319.0,
+          "miles": 8089,
+          "year": 1988
+        },
+        {
+          "gas": 1.75,
+          "gas_change": 0.07,
+          "mileage_change": 308.0,
+          "miles": 8397,
+          "year": 1989
+        },
+        {
+          "gas": 1.88,
+          "gas_change": 0.13,
+          "mileage_change": 132.0,
+          "miles": 8529,
+          "year": 1990
+        },
+        {
+          "gas": 1.78,
+          "gas_change": -0.1,
+          "mileage_change": 6.0,
+          "miles": 8535,
+          "year": 1991
+        },
+        {
+          "gas": 1.69,
+          "gas_change": -0.09,
+          "mileage_change": 127.0,
+          "miles": 8662,
+          "year": 1992
+        },
+        {
+          "gas": 1.6,
+          "gas_change": -0.09,
+          "mileage_change": 193.0,
+          "miles": 8855,
+          "year": 1993
+        },
+        {
+          "gas": 1.59,
+          "gas_change": -0.01,
+          "mileage_change": 54.0,
+          "miles": 8909,
+          "year": 1994
+        },
+        {
+          "gas": 1.6,
+          "gas_change": 0.01,
+          "mileage_change": 241.0,
+          "miles": 9150,
+          "year": 1995
+        },
+        {
+          "gas": 1.67,
+          "gas_change": 0.07,
+          "mileage_change": 42.0,
+          "miles": 9192,
+          "year": 1996
+        },
+        {
+          "gas": 1.65,
+          "gas_change": -0.02,
+          "mileage_change": 224.0,
+          "miles": 9416,
+          "year": 1997
+        },
+        {
+          "gas": 1.39,
+          "gas_change": -0.26,
+          "mileage_change": 174.0,
+          "miles": 9590,
+          "year": 1998
+        },
+        {
+          "gas": 1.5,
+          "gas_change": 0.11,
+          "mileage_change": 97.0,
+          "miles": 9687,
+          "year": 1999
+        },
+        {
+          "gas": 1.89,
+          "gas_change": 0.39,
+          "mileage_change": 30.0,
+          "miles": 9717,
+          "year": 2000
+        },
+        {
+          "gas": 1.77,
+          "gas_change": -0.12,
+          "mileage_change": -18.0,
+          "miles": 9699,
+          "year": 2001
+        },
+        {
+          "gas": 1.64,
+          "gas_change": -0.13,
+          "mileage_change": 115.0,
+          "miles": 9814,
+          "year": 2002
+        },
+        {
+          "gas": 1.86,
+          "gas_change": 0.22,
+          "mileage_change": 54.0,
+          "miles": 9868,
+          "year": 2003
+        },
+        {
+          "gas": 2.14,
+          "gas_change": 0.28,
+          "mileage_change": 126.0,
+          "miles": 9994,
+          "year": 2004
+        },
+        {
+          "gas": 2.53,
+          "gas_change": 0.39,
+          "mileage_change": 73.0,
+          "miles": 10067,
+          "year": 2005
+        },
+        {
+          "gas": 2.79,
+          "gas_change": 0.26,
+          "mileage_change": -30.0,
+          "miles": 10037,
+          "year": 2006
+        },
+        {
+          "gas": 2.95,
+          "gas_change": 0.16,
+          "mileage_change": -12.0,
+          "miles": 10025,
+          "year": 2007
+        },
+        {
+          "gas": 3.31,
+          "gas_change": 0.36,
+          "mileage_change": -145.0,
+          "miles": 9880,
+          "year": 2008
+        },
+        {
+          "gas": 2.38,
+          "gas_change": -0.93,
+          "mileage_change": -223.0,
+          "miles": 9657,
+          "year": 2009
+        },
+        {
+          "gas": 2.61,
+          "gas_change": 0.23,
+          "mileage_change": -61.0,
+          "miles": 9596,
+          "year": 2010
+        }
+      ],
+      "title": "Year-over-year changes"
+    }
+  ],
+  "takeaway": "The within-period change in gas price and change in miles had a correlation of -0.26."
+}

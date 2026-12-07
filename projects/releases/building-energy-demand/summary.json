@@ -1,0 +1,304 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Training median",
+            "values": [
+              12.48969,
+              11.35383
+            ]
+          },
+          {
+            "name": "Ridge",
+            "values": [
+              2.96399,
+              3.27817
+            ]
+          },
+          {
+            "name": "Boosted trees",
+            "values": [
+              6.62269,
+              6.81199
+            ]
+          }
+        ],
+        "summary": "Ridge had the lowest heating MAE at 2.96. Ridge had the lowest cooling MAE at 3.28.",
+        "unit": "",
+        "x": [
+          "Heating",
+          "Cooling"
+        ],
+        "xLabel": "Load to predict",
+        "yLabel": "Mean absolute error"
+      },
+      "title": "Overall error"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Training median",
+            "values": [
+              9.64672,
+              7.31469,
+              11.11328,
+              11.54109,
+              11.88991,
+              12.04328,
+              18.75422,
+              21.69797,
+              8.65984,
+              11.64266,
+              14.71891,
+              10.85375
+            ]
+          },
+          {
+            "name": "Ridge",
+            "values": [
+              2.93487,
+              2.20524,
+              1.6014,
+              1.14211,
+              1.02035,
+              2.08723,
+              1.81202,
+              9.37896,
+              7.63616,
+              1.0827,
+              2.21927,
+              2.44758
+            ]
+          },
+          {
+            "name": "Boosted trees",
+            "values": [
+              2.31861,
+              3.13341,
+              2.23472,
+              0.32695,
+              0.4063,
+              23.76681,
+              23.68765,
+              3.76176,
+              11.93401,
+              0.75949,
+              3.17911,
+              3.96345
+            ]
+          }
+        ],
+        "summary": "Each group holds out one building form across all glazing and orientation variants.",
+        "unit": "",
+        "x": [
+          "0.62",
+          "0.64",
+          "0.66",
+          "0.69",
+          "0.71",
+          "0.74",
+          "0.76",
+          "0.79",
+          "0.82",
+          "0.86",
+          "0.90",
+          "0.98"
+        ],
+        "xLabel": "Held-out relative compactness",
+        "yLabel": "Mean absolute error"
+      },
+      "title": "Heating by form"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Training median",
+            "values": [
+              10.63094,
+              5.64781,
+              10.00516,
+              10.63281,
+              10.83953,
+              11.06516,
+              16.20719,
+              20.03937,
+              7.82812,
+              10.71203,
+              13.62078,
+              9.01703
+            ]
+          },
+          {
+            "name": "Ridge",
+            "values": [
+              4.97087,
+              3.86013,
+              1.03601,
+              0.85955,
+              0.70698,
+              1.37613,
+              2.24131,
+              8.92679,
+              7.21415,
+              2.50842,
+              2.51474,
+              3.12297
+            ]
+          },
+          {
+            "name": "Boosted trees",
+            "values": [
+              4.98659,
+              4.88249,
+              3.29938,
+              0.38175,
+              0.33052,
+              21.5002,
+              21.37393,
+              6.03548,
+              9.72382,
+              1.26418,
+              3.3427,
+              4.62289
+            ]
+          }
+        ],
+        "summary": "Each group holds out one building form across all glazing and orientation variants.",
+        "unit": "",
+        "x": [
+          "0.62",
+          "0.64",
+          "0.66",
+          "0.69",
+          "0.71",
+          "0.74",
+          "0.76",
+          "0.79",
+          "0.82",
+          "0.86",
+          "0.90",
+          "0.98"
+        ],
+        "xLabel": "Held-out relative compactness",
+        "yLabel": "Mean absolute error"
+      },
+      "title": "Cooling by form"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Load",
+        "Model",
+        "MAE",
+        "Signed error"
+      ],
+      "rows": [
+        {
+          "Load": "Heating",
+          "MAE": 12.4896927083,
+          "Model": "Training median",
+          "Signed error": -1.8809453125
+        },
+        {
+          "Load": "Heating",
+          "MAE": 2.9639908807,
+          "Model": "Ridge",
+          "Signed error": 0.194648835
+        },
+        {
+          "Load": "Heating",
+          "MAE": 6.6226914449,
+          "Model": "Boosted trees",
+          "Signed error": 0.8140252428
+        },
+        {
+          "Load": "Cooling",
+          "MAE": 11.353828125,
+          "Model": "Training median",
+          "Signed error": -1.5502604167
+        },
+        {
+          "Load": "Cooling",
+          "MAE": 3.278170128,
+          "Model": "Ridge",
+          "Signed error": 0.3120870005
+        },
+        {
+          "Load": "Cooling",
+          "MAE": 6.8119931716,
+          "Model": "Boosted trees",
+          "Signed error": 0.6498035308
+        }
+      ],
+      "title": "Results across 12 held-out forms"
+    },
+    {
+      "columns": [
+        "Load",
+        "Compactness",
+        "Model",
+        "MAE",
+        "Signed error"
+      ],
+      "rows": [
+        {
+          "Compactness": 0.74,
+          "Load": "Heating",
+          "MAE": 23.7668112766,
+          "Model": "Boosted trees",
+          "Signed error": 23.7668112766
+        },
+        {
+          "Compactness": 0.76,
+          "Load": "Heating",
+          "MAE": 23.6876484742,
+          "Model": "Boosted trees",
+          "Signed error": -23.6876484742
+        },
+        {
+          "Compactness": 0.74,
+          "Load": "Cooling",
+          "MAE": 21.5002034972,
+          "Model": "Boosted trees",
+          "Signed error": 21.5002034972
+        },
+        {
+          "Compactness": 0.76,
+          "Load": "Cooling",
+          "MAE": 21.37393069,
+          "Model": "Boosted trees",
+          "Signed error": -21.37393069
+        },
+        {
+          "Compactness": 0.82,
+          "Load": "Heating",
+          "MAE": 11.9340137779,
+          "Model": "Boosted trees",
+          "Signed error": 11.9340137779
+        },
+        {
+          "Compactness": 0.82,
+          "Load": "Cooling",
+          "MAE": 9.7238157608,
+          "Model": "Boosted trees",
+          "Signed error": 9.7238157608
+        }
+      ],
+      "title": "Six largest boosted-tree errors by held-out form"
+    }
+  ],
+  "takeaway": "Ridge had the lowest heating MAE at 2.96. Ridge had the lowest cooling MAE at 3.28."
+}

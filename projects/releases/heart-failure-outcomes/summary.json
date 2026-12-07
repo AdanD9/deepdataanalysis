@@ -1,0 +1,240 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Brier",
+            "values": [
+              0.2176,
+              0.19715,
+              0.21159
+            ]
+          }
+        ],
+        "summary": "Seeded row holdout (42) used 75 held-out rows. Logistic gave the lowest Brier (0.197). The baseline scored 0.218.",
+        "unit": "",
+        "x": [
+          "Prevalence",
+          "Logistic",
+          "Boosted trees"
+        ],
+        "xLabel": "Model",
+        "yLabel": "Brier"
+      },
+      "title": "Held-out comparison"
+    },
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Predicted (%)",
+            "values": [
+              10.94567,
+              28.98488,
+              50.52755,
+              70.66299,
+              90.79329
+            ]
+          },
+          {
+            "name": "Observed (%)",
+            "values": [
+              12.82051,
+              53.84615,
+              53.84615,
+              42.85714,
+              66.66667
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "%",
+        "x": [
+          "0–20%",
+          "20–40%",
+          "40–60%",
+          "60–80%",
+          "80–100%"
+        ],
+        "xLabel": "Released model score band",
+        "yLabel": "Positive cases (%)"
+      },
+      "title": "Calibration of released logistic model"
+    }
+  ],
+  "counts": {
+    "fit_rows": 224,
+    "test_rows": 75
+  },
+  "model": {
+    "fields": [
+      {
+        "name": "age",
+        "type": "number"
+      },
+      {
+        "name": "ejection_fraction",
+        "type": "number"
+      },
+      {
+        "name": "serum_creatinine",
+        "type": "number"
+      },
+      {
+        "name": "serum_sodium",
+        "type": "number"
+      },
+      {
+        "name": "platelets",
+        "type": "number"
+      },
+      {
+        "name": "creatinine_phosphokinase",
+        "type": "number"
+      },
+      {
+        "name": "anaemia",
+        "type": "number"
+      },
+      {
+        "name": "diabetes",
+        "type": "number"
+      },
+      {
+        "name": "high_blood_pressure",
+        "type": "number"
+      },
+      {
+        "name": "smoking",
+        "type": "number"
+      }
+    ],
+    "model": "Logistic",
+    "task": "probability"
+  },
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "ROC AUC",
+        "Average precision",
+        "Brier",
+        "Log loss"
+      ],
+      "rows": [
+        {
+          "Average precision": 0.32,
+          "Brier": 0.2176020408,
+          "Log loss": 0.6268741396,
+          "Model": "Prevalence",
+          "ROC AUC": 0.5
+        },
+        {
+          "Average precision": 0.5391496022,
+          "Brier": 0.1971536384,
+          "Log loss": 0.5968343392,
+          "Model": "Logistic",
+          "ROC AUC": 0.7336601307
+        },
+        {
+          "Average precision": 0.5821475146,
+          "Brier": 0.2115872531,
+          "Log loss": 0.874367385,
+          "Model": "Boosted trees",
+          "ROC AUC": 0.7475490196
+        }
+      ],
+      "title": "Holdout model comparison"
+    },
+    {
+      "columns": [
+        "Score band",
+        "Rows",
+        "Observed (%)",
+        "Predicted (%)"
+      ],
+      "rows": [
+        {
+          "Observed (%)": 12.8205128205,
+          "Predicted (%)": 10.9456690477,
+          "Rows": 39,
+          "Score band": "0–20%"
+        },
+        {
+          "Observed (%)": 53.8461538462,
+          "Predicted (%)": 28.9848847946,
+          "Rows": 13,
+          "Score band": "20–40%"
+        },
+        {
+          "Observed (%)": 53.8461538462,
+          "Predicted (%)": 50.5275470432,
+          "Rows": 13,
+          "Score band": "40–60%"
+        },
+        {
+          "Observed (%)": 42.8571428571,
+          "Predicted (%)": 70.6629898591,
+          "Rows": 7,
+          "Score band": "60–80%"
+        },
+        {
+          "Observed (%)": 66.6666666667,
+          "Predicted (%)": 90.7932883939,
+          "Rows": 3,
+          "Score band": "80–100%"
+        }
+      ],
+      "title": "Calibration of released logistic model"
+    },
+    {
+      "columns": [
+        "Group",
+        "Rows",
+        "Brier"
+      ],
+      "rows": [
+        {
+          "Brier": 0.2533769814,
+          "Group": "65 years or older",
+          "Rows": 29
+        },
+        {
+          "Brier": 0.1617084874,
+          "Group": "Younger than 65",
+          "Rows": 46
+        }
+      ],
+      "title": "Released model performance by audit group"
+    },
+    {
+      "columns": [
+        "DEATH_EVENT",
+        "Records",
+        "Median follow-up days"
+      ],
+      "rows": [
+        {
+          "DEATH_EVENT": 0,
+          "Median follow-up days": 172.0,
+          "Records": 203
+        },
+        {
+          "DEATH_EVENT": 1,
+          "Median follow-up days": 44.5,
+          "Records": 96
+        }
+      ],
+      "title": "Observed follow-up by recorded event"
+    }
+  ],
+  "takeaway": "Seeded row holdout (42) used 75 held-out rows. Logistic gave the lowest Brier (0.197). The baseline scored 0.218."
+}

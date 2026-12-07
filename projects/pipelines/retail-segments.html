@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Do stable customer segments beat simple purchase-history measures for predicting who returns?">
+  <title>Do Retail Segments Predict Repeat Purchasing? | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../retail-marketing/">Retail &amp; Marketing</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#9b4e35">
+    <header class="case-header">
+      <h1>Do Retail Segments Predict Repeat Purchasing?</h1>
+      <p>Do stable customer segments beat simple purchase-history measures for predicting who returns?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/retail-segments.html">Read the original study</a><a href="../../math/retail-segments.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>UCI Online Retail</p></li>
+        <li><h3>Prepare</h3><p>Clean invoice lines and build a September 2011 snapshot of historical recency, frequency, and spend.</p></li>
+        <li><h3>Evaluate</h3><p>Fit K-means using only the snapshot, examine stability over ten subsamples, then evaluate 90-day repeat behavior.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">More historical invoices ranked first by average precision (0.762) on later repeat purchases.</p><ul class="results-list"><li>Customer profiles <strong>3,317</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Do Retail Segments Predict Repeat Purchasing? chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/retail-segments.webp" alt="Ranking performance" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":[0,1],"kind":"bars","series":[{"name":"Average precision","values":[0.56195,0.68603,0.70399,0.7621]}],"summary":"More historical invoices ranked first by average precision (0.762) on later repeat purchases.","unit":"","x":["Random","Segment","Recency","Invoice count"],"xLabel":"Ranking rule","yLabel":"Held-out average precision"}]</script>
+      <p class="key-note">Compare the segment’s share of buyers and receipts with the ranking power of simple invoice counts.</p>
+      <details open><summary>Candidate cluster counts</summary>
+<div class="evidence-table" role="region" aria-label="Candidate cluster counts" tabindex="0">
+        <table><thead><tr><th scope="col">Clusters</th><th scope="col">Silhouette</th><th scope="col">Median ARI</th><th scope="col">Minimum ARI</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>0.449</td><td>0.982</td><td>0.964</td></tr>
+          <tr><td>3</td><td>0.349</td><td>0.954</td><td>0.891</td></tr>
+          <tr><td>4</td><td>0.359</td><td>0.958</td><td>0.843</td></tr>
+          <tr><td>5</td><td>0.316</td><td>0.885</td><td>0.791</td></tr>
+          <tr><td>6</td><td>0.286</td><td>0.824</td><td>0.491</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Segment profiles and outcomes</summary>
+<div class="evidence-table" role="region" aria-label="Segment profiles and outcomes" tabindex="0">
+        <table><thead><tr><th scope="col">Segment</th><th scope="col">Customers</th><th scope="col">Median recency (days)</th><th scope="col">Median invoices</th><th scope="col">Median gross (£)</th><th scope="col">Mean future gross (£)</th><th scope="col">Repeat (%)</th><th scope="col">95% low</th><th scope="col">95% high</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2,152</td><td>114</td><td>1</td><td>320.275</td><td>266.033</td><td>42.89</td><td>40.814</td><td>44.992</td></tr>
+          <tr><td>2</td><td>1,165</td><td>23</td><td>5</td><td>1,760.96</td><td>1,697.146</td><td>80.773</td><td>78.41</td><td>82.933</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Recency comparison</summary>
+<div class="evidence-table" role="region" aria-label="Recency comparison" tabindex="0">
+        <table><thead><tr><th scope="col">Recency band</th><th scope="col">Customers</th><th scope="col">Repeat (%)</th></tr></thead>
+        <tbody>
+          <tr><td>{&#x27;closed&#x27;: &#x27;right&#x27;, &#x27;closed_left&#x27;: False, &#x27;closed_right&#x27;: True, &#x27;is_empty&#x27;: False, &#x27;left&#x27;: 0.999, &#x27;length&#x27;: 27.001, &#x27;mid&#x27;: 14.4995, &#x27;open_left&#x27;: True, &#x27;open_right&#x27;: False, &#x27;right&#x27;: 28.0}</td><td>852</td><td>75.587</td></tr>
+          <tr><td>{&#x27;closed&#x27;: &#x27;right&#x27;, &#x27;closed_left&#x27;: False, &#x27;closed_right&#x27;: True, &#x27;is_empty&#x27;: False, &#x27;left&#x27;: 28.0, &#x27;length&#x27;: 45.0, &#x27;mid&#x27;: 50.5, &#x27;open_left&#x27;: True, &#x27;open_right&#x27;: False, &#x27;right&#x27;: 73.0}</td><td>809</td><td>63.782</td></tr>
+          <tr><td>{&#x27;closed&#x27;: &#x27;right&#x27;, &#x27;closed_left&#x27;: False, &#x27;closed_right&#x27;: True, &#x27;is_empty&#x27;: False, &#x27;left&#x27;: 73.0, &#x27;length&#x27;: 74.0, &#x27;mid&#x27;: 110.0, &#x27;open_left&#x27;: True, &#x27;open_right&#x27;: False, &#x27;right&#x27;: 147.0}</td><td>841</td><td>50.654</td></tr>
+          <tr><td>{&#x27;closed&#x27;: &#x27;right&#x27;, &#x27;closed_left&#x27;: False, &#x27;closed_right&#x27;: True, &#x27;is_empty&#x27;: False, &#x27;left&#x27;: 147.0, &#x27;length&#x27;: 127.0, &#x27;mid&#x27;: 210.5, &#x27;open_left&#x27;: True, &#x27;open_right&#x27;: False, &#x27;right&#x27;: 274.0}</td><td>815</td><td>34.11</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Ranking metrics</summary>
+<div class="evidence-table" role="region" aria-label="Ranking metrics" tabindex="0">
+        <table><thead><tr><th scope="col">Ranking</th><th scope="col">Average precision</th><th scope="col">ROC AUC</th></tr></thead>
+        <tbody>
+          <tr><td>Random ranking</td><td>0.562</td><td>0.5</td></tr>
+          <tr><td>Segment by historical spend</td><td>0.686</td><td>0.675</td></tr>
+          <tr><td>More recent purchase</td><td>0.704</td><td>0.684</td></tr>
+          <tr><td>More historical invoices</td><td>0.762</td><td>0.721</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Follow-up activity by segment</summary>
+<div class="evidence-table" role="region" aria-label="Follow-up activity by segment" tabindex="0">
+        <table><thead><tr><th scope="col">Segment</th><th scope="col">Customers</th><th scope="col">Buyers</th><th scope="col">Follow-up gross</th><th scope="col">Customers share (%)</th><th scope="col">Buyers share (%)</th><th scope="col">Follow-up gross share (%)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2,152</td><td>923</td><td>572,502.101</td><td>64.878</td><td>49.517</td><td>22.454</td></tr>
+          <tr><td>2</td><td>1,165</td><td>941</td><td>1,977,174.83</td><td>35.122</td><td>50.483</td><td>77.546</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Average precision</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>AP</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{AP}=\sum_j(R_j-R_{j-1})P_j</annotation></semantics></math></div>
+      <p>Precision is averaged over increments in recall as the ranked candidates are considered.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run retail-segments --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/retail-segments/release.zip" download>Download release bundle</a><a href="../releases/retail-segments/summary.json">Evidence JSON</a><a href="../releases/retail-segments/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/retail-segments/manifest.json">Release manifest</a> <code>7926f3be8ea31388</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://archive.ics.uci.edu/static/public/352/online+retail.zip">online-retail.zip</a></td><td>23,715,478 bytes</td><td><code>f5385cbb54bbebf7…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,270 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Logistic",
+            "values": [
+              90.93567,
+              100.0,
+              93.59606,
+              91.31833,
+              95.08547,
+              93.38677,
+              87.2814
+            ]
+          },
+          {
+            "name": "Random forest",
+            "values": [
+              90.05848,
+              98.4127,
+              92.61084,
+              93.03323,
+              94.01709,
+              93.78758,
+              86.48649
+            ]
+          }
+        ],
+        "summary": "Per-variety recall distinguishes the hard cases from classes with near-perfect recognition.",
+        "unit": "%",
+        "x": [
+          "BARBUNYA",
+          "BOMBAY",
+          "CALI",
+          "DERMASON",
+          "HOROZ",
+          "SEKER",
+          "SIRA"
+        ],
+        "xLabel": "True bean variety",
+        "yLabel": "Recall (%)"
+      },
+      "title": "Recall by variety"
+    },
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "line",
+        "series": [
+          {
+            "name": "Logistic",
+            "values": [
+              98.53071,
+              91.53688,
+              86.54129,
+              79.28299,
+              74.14046,
+              63.73788
+            ]
+          },
+          {
+            "name": "Random forest",
+            "values": [
+              98.14869,
+              90.4496,
+              84.71937,
+              78.13694,
+              73.55275,
+              66.11813
+            ]
+          }
+        ],
+        "summary": "A higher cutoff puts more grains aside for review.",
+        "unit": "%",
+        "x": [
+          "0.50",
+          "0.65",
+          "0.75",
+          "0.85",
+          "0.90",
+          "0.95"
+        ],
+        "xLabel": "Minimum model score",
+        "yLabel": "Kept (%)"
+      },
+      "title": "Grains kept"
+    },
+    {
+      "spec": {
+        "bounds": [
+          0,
+          100
+        ],
+        "kind": "line",
+        "series": [
+          {
+            "name": "Logistic",
+            "values": [
+              92.75276,
+              95.50562,
+              96.97793,
+              98.48036,
+              98.96948,
+              99.53896
+            ]
+          },
+          {
+            "name": "Random forest",
+            "values": [
+              92.63473,
+              95.74399,
+              97.2598,
+              98.38285,
+              98.84139,
+              99.33333
+            ]
+          }
+        ],
+        "summary": "A higher cutoff puts more grains aside for review.",
+        "unit": "%",
+        "x": [
+          "0.50",
+          "0.65",
+          "0.75",
+          "0.85",
+          "0.90",
+          "0.95"
+        ],
+        "xLabel": "Minimum model score",
+        "yLabel": "Accuracy among kept (%)"
+      },
+      "title": "Accuracy among kept grains"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "Accuracy",
+        "Macro F1"
+      ],
+      "rows": [
+        {
+          "Accuracy": 0.9194828093,
+          "Macro F1": 0.9322566655,
+          "Model": "Logistic"
+        },
+        {
+          "Accuracy": 0.9191889509,
+          "Macro F1": 0.9293880155,
+          "Model": "Random forest"
+        }
+      ],
+      "title": "Held-out bean grains"
+    },
+    {
+      "columns": [
+        "Class",
+        "Test grains",
+        "Logistic recall (%)",
+        "Random forest recall (%)"
+      ],
+      "rows": [
+        {
+          "Class": "BARBUNYA",
+          "Logistic recall (%)": 90.9356725146,
+          "Random forest recall (%)": 90.0584795322,
+          "Test grains": 342
+        },
+        {
+          "Class": "BOMBAY",
+          "Logistic recall (%)": 100.0,
+          "Random forest recall (%)": 98.4126984127,
+          "Test grains": 126
+        },
+        {
+          "Class": "CALI",
+          "Logistic recall (%)": 93.5960591133,
+          "Random forest recall (%)": 92.6108374384,
+          "Test grains": 406
+        },
+        {
+          "Class": "DERMASON",
+          "Logistic recall (%)": 91.3183279743,
+          "Random forest recall (%)": 93.0332261522,
+          "Test grains": 933
+        },
+        {
+          "Class": "HOROZ",
+          "Logistic recall (%)": 95.0854700855,
+          "Random forest recall (%)": 94.0170940171,
+          "Test grains": 468
+        },
+        {
+          "Class": "SEKER",
+          "Logistic recall (%)": 93.3867735471,
+          "Random forest recall (%)": 93.7875751503,
+          "Test grains": 499
+        },
+        {
+          "Class": "SIRA",
+          "Logistic recall (%)": 87.2813990461,
+          "Random forest recall (%)": 86.4864864865,
+          "Test grains": 629
+        }
+      ],
+      "title": "Recall by true variety"
+    },
+    {
+      "columns": [
+        "Model",
+        "Minimum score",
+        "Kept (%)",
+        "Accuracy among kept (%)"
+      ],
+      "rows": [
+        {
+          "Accuracy among kept (%)": 92.7527587235,
+          "Kept (%)": 98.5307081986,
+          "Minimum score": 0.5,
+          "Model": "Logistic"
+        },
+        {
+          "Accuracy among kept (%)": 96.9779286927,
+          "Kept (%)": 86.5412870996,
+          "Minimum score": 0.75,
+          "Model": "Logistic"
+        },
+        {
+          "Accuracy among kept (%)": 98.9694807769,
+          "Kept (%)": 74.1404642962,
+          "Minimum score": 0.9,
+          "Model": "Logistic"
+        },
+        {
+          "Accuracy among kept (%)": 92.6347305389,
+          "Kept (%)": 98.1486923303,
+          "Minimum score": 0.5,
+          "Model": "Random forest"
+        },
+        {
+          "Accuracy among kept (%)": 97.2597988207,
+          "Kept (%)": 84.7193652659,
+          "Minimum score": 0.75,
+          "Model": "Random forest"
+        },
+        {
+          "Accuracy among kept (%)": 98.8413903316,
+          "Kept (%)": 73.5527475757,
+          "Minimum score": 0.9,
+          "Model": "Random forest"
+        }
+      ],
+      "title": "Coverage and accuracy at three cutoffs"
+    }
+  ],
+  "takeaway": "At a 0.90 score cutoff, the random forest kept 73.6% of the test grains; 98.8% of those were correct."
+}

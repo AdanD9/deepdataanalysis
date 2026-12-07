@@ -1,0 +1,214 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "MAE",
+            "values": [
+              2.4153,
+              0.85566,
+              1.1867
+            ]
+          }
+        ],
+        "summary": "Seeded row holdout (42) used 100 held-out rows. Ridge gave the lowest MAE (0.856 thousand units). The baseline scored 2.415 thousand units.",
+        "unit": "",
+        "x": [
+          "Training median",
+          "Ridge",
+          "Boosted trees"
+        ],
+        "xLabel": "Model",
+        "yLabel": "MAE"
+      },
+      "title": "Held-out comparison"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Mean observed",
+            "values": [
+              4.2188,
+              6.5472,
+              8.4824,
+              11.9296
+            ]
+          },
+          {
+            "name": "Mean prediction",
+            "values": [
+              4.71769,
+              6.98171,
+              8.40209,
+              11.19425
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "",
+        "x": [
+          "Group 1",
+          "Group 2",
+          "Group 3",
+          "Group 4"
+        ],
+        "xLabel": "Test outcomes from low to high",
+        "yLabel": "Mean outcome"
+      },
+      "title": "Released model errors by test outcome band"
+    }
+  ],
+  "counts": {
+    "fit_rows": 300,
+    "test_rows": 100
+  },
+  "model": {
+    "fields": [
+      {
+        "name": "CompPrice",
+        "type": "number"
+      },
+      {
+        "name": "Income",
+        "type": "number"
+      },
+      {
+        "name": "Advertising",
+        "type": "number"
+      },
+      {
+        "name": "Population",
+        "type": "number"
+      },
+      {
+        "name": "Price",
+        "type": "number"
+      },
+      {
+        "name": "Age",
+        "type": "number"
+      },
+      {
+        "name": "Education",
+        "type": "number"
+      },
+      {
+        "name": "ShelveLoc",
+        "type": "text"
+      },
+      {
+        "name": "Urban",
+        "type": "text"
+      },
+      {
+        "name": "US",
+        "type": "text"
+      }
+    ],
+    "model": "Ridge",
+    "task": "regression"
+  },
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "MAE",
+        "RMSE",
+        "Mean signed error"
+      ],
+      "rows": [
+        {
+          "MAE": 2.4153,
+          "Mean signed error": -0.3495,
+          "Model": "Training median",
+          "RMSE": 3.0553950645
+        },
+        {
+          "MAE": 0.8556610067,
+          "Mean signed error": 0.0294350769,
+          "Model": "Ridge",
+          "RMSE": 1.0434756073
+        },
+        {
+          "MAE": 1.1867049126,
+          "Mean signed error": -0.1687504247,
+          "Model": "Boosted trees",
+          "RMSE": 1.4899839087
+        }
+      ],
+      "title": "Holdout model comparison"
+    },
+    {
+      "columns": [
+        "Observed band",
+        "Rows",
+        "Mean observed",
+        "Mean prediction",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "MAE": 0.7302537549,
+          "Mean observed": 4.2188,
+          "Mean prediction": 4.7176921857,
+          "Observed band": "Group 1",
+          "Rows": 25
+        },
+        {
+          "MAE": 0.8639627873,
+          "Mean observed": 6.5472,
+          "Mean prediction": 6.9817131585,
+          "Observed band": "Group 2",
+          "Rows": 25
+        },
+        {
+          "MAE": 0.8975311571,
+          "Mean observed": 8.4824,
+          "Mean prediction": 8.4020859564,
+          "Observed band": "Group 3",
+          "Rows": 25
+        },
+        {
+          "MAE": 0.9308963276,
+          "Mean observed": 11.9296,
+          "Mean prediction": 11.1942490068,
+          "Observed band": "Group 4",
+          "Rows": 25
+        }
+      ],
+      "title": "Released model errors by test outcome band"
+    },
+    {
+      "columns": [
+        "Group",
+        "Rows",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "Group": "Bad",
+          "MAE": 0.6438750157,
+          "Rows": 24
+        },
+        {
+          "Group": "Good",
+          "MAE": 0.9384029473,
+          "Rows": 24
+        },
+        {
+          "Group": "Medium",
+          "MAE": 0.9152197992,
+          "Rows": 52
+        }
+      ],
+      "title": "Released model performance by audit group"
+    }
+  ],
+  "takeaway": "Seeded row holdout (42) used 100 held-out rows. Ridge gave the lowest MAE (0.856 thousand units). The baseline scored 2.415 thousand units."
+}

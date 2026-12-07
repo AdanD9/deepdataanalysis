@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 209,
+      "sha256": "f3164a02bcb7bf494e666899866e39cdda87e5e1aba830ddde71209a1d6cf7b0"
+    },
+    "summary.json": {
+      "bytes": 4426,
+      "sha256": "27e5fd8a37bb34839d4f02879708913bac4b260b60b15544091ca5a58b060f59"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 14873,
+      "file": "auto-mpg.zip",
+      "sha256": "5fc1507522b73b8050d3aa45df51eefe1b666ae5f428a5f1347b6483339f1003",
+      "url": "https://archive.ics.uci.edu/static/public/9/auto+mpg.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "fuel-economy-and-vehicle-weight",
+  "run_id": "6f98e4ee13fe93b8",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

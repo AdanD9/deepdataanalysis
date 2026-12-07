@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 685,
+      "sha256": "d719e0b1d56e474133ff5fdfd322c1da25124f2d42ac03ee99c0f21459e8f75d"
+    },
+    "summary.json": {
+      "bytes": 57394,
+      "sha256": "3778a56fe540f9e3e13e22cb278a2ccf9e6b9f49ea077d9394a52adb6ec533cf"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 65572,
+      "file": "airport-routes.csv",
+      "sha256": "f9f66bc27adebf459e39fbdb6d71402c4355584f27ea1062606219d771ea4bcf",
+      "url": "https://raw.githubusercontent.com/vega/vega-datasets/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/flights-airport.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "airport-network-connectivity",
+  "run_id": "5cfc3a1c455ba3dd",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

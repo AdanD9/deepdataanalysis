@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1935,
+      "sha256": "365b331b8947e688571a56c2eb416f97cbf4c028e852c13d46d73ce7e229db86"
+    },
+    "model.json": {
+      "bytes": 758,
+      "sha256": "521fe5aabb656a1b2b6da3a1b2a5bb459608b3655627c7f1a70ffccd582b7e67"
+    },
+    "results.csv": {
+      "bytes": 283,
+      "sha256": "58e9c0d1ea9f791c6ad09bbf5364ef44220115461666b72fa04021d39b2c4ed7"
+    },
+    "sample-input.csv": {
+      "bytes": 184,
+      "sha256": "5ae103b48f933f03b07a5770d2c0cf72c3a31eb364bbdbd6e246a980e7354284"
+    },
+    "summary.json": {
+      "bytes": 5221,
+      "sha256": "b6185625b249e509544fd044c0c89b8eb1470e1341135a4b2ca1f3dfd6a30e2d"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 12421,
+      "file": "heart-failure.zip",
+      "sha256": "f0739603e2f9573ffc7d509573cbf9bcb4cc889e4eea0f35a75bec68fc9163d7",
+      "url": "https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "heart-failure-outcomes",
+  "run_id": "68a5a245ddce2838",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

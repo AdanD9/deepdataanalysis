@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 138,
+      "sha256": "ec52e253f26aab22781fb97a14d60d15ac985d3cc93987eaf5379745d82f0926"
+    },
+    "summary.json": {
+      "bytes": 2713,
+      "sha256": "200b6f855d482721253ceb371e90c0c9580106885911f472b7d9a8dc2f30d32c"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 30478,
+      "file": "wages.csv",
+      "sha256": "1b4bf681b94ecb82e534a0f97773c704205e13ccf13d273e439e44eaa9f5435c",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CPS1985.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "wage-gap-decomposition",
+  "run_id": "6cc9885d38df6760",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

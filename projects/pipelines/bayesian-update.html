@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How much should new evidence move a prior belief about a probability?">
+  <title>Bayesian Update Lab | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../computing/">Computing &amp; Data Tools</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#494e8c">
+    <header class="case-header">
+      <h1>Bayesian Update Lab</h1>
+      <p>How much should new evidence move a prior belief about a probability?</p>
+      <div class="case-actions"><a class="primary-action" href="../../math/bayesian-update.html">Open interactive demo</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Preview</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>Built-in example and visitor inputs</p></li>
+        <li><h3>Prepare</h3><p>Choose an integer-shape Beta prior. Accept a trial count and clamp the success count to the valid range.</p></li>
+        <li><h3>Evaluate</h3><p>Update both shape parameters, compute posterior density on a probability grid, and use CDF inversion for equal-tail intervals.</p></li>
+        <li><h3>Release</h3><p>Build a browser ZIP with its own start page, dependency files, and verified archive listing.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Preview</h2>
+
+      <figure class="demo-preview"><img src="../assets/thumbnails/bayesian-update.webp" alt="Preview of Bayesian Update Lab" width="720" height="416"></figure>
+      <p class="key-note">Compare the posterior interval as you add evidence with a similar observed success fraction.</p>
+
+    </section>
+    <section class="case-block" id="math">
+      <h2>Beta–Binomial posterior</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>&#x02223;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>n</mi><mi>&#x0007E;</mi><mo>Beta</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x0002B;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>&#x003B2;</mi><mo>&#x0002B;</mo><mi>n</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">p\mid s,n\sim\operatorname{Beta}(\alpha+s,\beta+n-s)</annotation></semantics></math></div>
+      <p>Successes add to the first shape parameter. Failures add to the second.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run bayesian-update --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Extract the browser package into a web root. Its start page links to the demo. You can test the extracted files locally before publishing.</p>
+      <pre tabindex="0" role="region" aria-label="Static web deployment commands"><code>python -m zipfile -e browser.zip ./site
+python -m http.server 8000 --directory ./site</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/bayesian-update/browser.zip" download>Download browser package</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links">
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/math/plots.js">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/bayesian-update/manifest.json">Release manifest</a> <code>3aa29e655bea1467</code></li>
+      </ul>
+      <details><summary>Verified browser assets</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td>math/bayesian-update.html</td><td>Web asset</td><td><code>2dc063efdd02e85b…</code></td></tr>
+          <tr><td>math/math.css</td><td>Web asset</td><td><code>b27f91ef9937bd7c…</code></td></tr>
+          <tr><td>math/plots.js</td><td>Web asset</td><td><code>522b233cc0e3c5f3…</code></td></tr>
+          <tr><td>math/data.js</td><td>Web asset</td><td><code>cdebe361f7d4d541…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

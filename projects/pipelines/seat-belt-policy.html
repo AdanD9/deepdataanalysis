@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How does the measured association change after accounting for stable state differences and national year shocks?">
+  <title>Seat Belt Enforcement and Road Fatalities | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../public-policy/">Public Policy &amp; Economics</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#694f89">
+    <header class="case-header">
+      <h1>Seat Belt Enforcement and Road Fatalities</h1>
+      <p>How does the measured association change after accounting for stable state differences and national year shocks?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>AER U.S. seat-belt enforcement panel</p></li>
+        <li><h3>Prepare</h3><p>Use the balanced 1983–97 state panel, scale the fatality rate to 100 million miles, and encode primary and secondary enforcement.</p></li>
+        <li><h3>Evaluate</h3><p>Compare pooled, state-effect, and state-and-year-effect estimates. Compute each interval from standard errors clustered by state.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">The primary-enforcement coefficient moved from -0.46 pooled to -0.14 with state and year effects.</p><ul class="results-list"><li>State panels <strong>51</strong></li><li>State years <strong>765</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Seat Belt Enforcement and Road Fatalities chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/seat-belt-policy.webp" alt="Fatality-rate estimates with state-clustered intervals" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Primary enforcement coefficient","values":[-0.45853,-0.68993,-0.13996]}],"summary":"The primary-enforcement coefficient moved from -0.46 pooled to -0.14 with state and year effects.","unit":"","x":["Pooled","State effects","State + year effects"],"xLabel":"Specification","yLabel":"Difference per 100 million miles"}]</script>
+      <p class="key-note">The primary coefficient is relative to the no-enforcement category. A change after adjustment is evidence of sensitivity to specification.</p>
+      <details open><summary>Fatality-rate estimates with state-clustered intervals</summary>
+<div class="evidence-table" role="region" aria-label="Fatality-rate estimates with state-clustered intervals" tabindex="0">
+        <table><thead><tr><th scope="col">Specification</th><th scope="col">Estimate</th><th scope="col">95% lower</th><th scope="col">95% upper</th></tr></thead>
+        <tbody>
+          <tr><td>Pooled</td><td>-0.459</td><td>-0.77</td><td>-0.147</td></tr>
+          <tr><td>State effects</td><td>-0.69</td><td>-0.907</td><td>-0.473</td></tr>
+          <tr><td>State + year effects</td><td>-0.14</td><td>-0.368</td><td>0.088</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Least-squares coefficient estimate</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>min</mo><mrow><mi>&#x003B2;</mi></mrow></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><mi>&#x003B2;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\hat\beta=\arg\min_{\beta}\sum_i(y_i-x_i^\top\beta)^2</annotation></semantics></math></div>
+      <p>Coefficients describe how fitted outcomes vary with the inputs included in the specific comparison.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run seat-belt-policy --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/seat-belt-policy/release.zip" download>Download release bundle</a><a href="../releases/seat-belt-policy/summary.json">Evidence JSON</a><a href="../releases/seat-belt-policy/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/AER/USSeatBelts.html">AER U.S. seat-belt enforcement panel</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/seat-belt-policy/manifest.json">Release manifest</a> <code>51432dd482708742</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/USSeatBelts.csv">seat-belts.csv</a></td><td>74,400 bytes</td><td><code>97a83f4d0a11b111…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "files": {
+    "browser.zip": {
+      "bytes": 15424,
+      "sha256": "4b6fe0c37d33560075c1a164df0a198ed8fc6d80253580fcbe5b30852f4c15d4"
+    },
+    "summary.json": {
+      "bytes": 356,
+      "sha256": "e802847c640dcc633c74db06953a5f6acfeb7cc2bf96db2a7482648778cdc34d"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "mini-projects/csv-quicklook/index.html",
+      "sha256": "9f45d1355f3ad66fbec3d16fdf4ecaa95df509e048ffd6ae7bbc2dfbbc892315"
+    },
+    {
+      "file": "math/math.css",
+      "sha256": "b27f91ef9937bd7ce5c0acf9450b39974bcda032ca15a16af97aa19b4ae9e221"
+    },
+    {
+      "file": "math/plots.js",
+      "sha256": "522b233cc0e3c5f367447dfe3a89bc62afb53e56617e69dd1460b5f1319caded"
+    },
+    {
+      "file": "mini-projects/csv-quicklook/csv-data.js",
+      "sha256": "fd0b9462c88b537978d8a79a90fe1724ed720cee70f96618f4887bc741a7f649"
+    },
+    {
+      "file": "mini-projects/csv-quicklook/csv.js",
+      "sha256": "d5a9c34a106dec70fe000a7ca2262d640048391d6d767ea72b3ad666ece13b3e"
+    },
+    {
+      "file": "math/csv-quicklook.html",
+      "sha256": "9c3e6bf972a285b3170be36819905619d0bfd301311b9c357bd25d7bea428035"
+    },
+    {
+      "file": "mini-projects/assets/site.css",
+      "sha256": "9cf07ffaaba38cac06d384fb392efec67ae7d197330a1a54397eceb7b9b4d429"
+    }
+  ],
+  "kind": "browser",
+  "project": "csv-quicklook",
+  "run_id": "adad9655f7f999c8",
+  "runtime": {}
+}

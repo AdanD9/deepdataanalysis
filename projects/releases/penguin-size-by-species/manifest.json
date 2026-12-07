@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 408,
+      "sha256": "1c7787f55fac218c803d1780753a6a9817f4191784bad91db6c8bc6da9d688f2"
+    },
+    "summary.json": {
+      "bytes": 4031,
+      "sha256": "fc10672c0a1a0e372381f789d692437071254e65390a6c3820a84890854f9661"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 15241,
+      "file": "penguins.csv",
+      "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+      "url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "penguin-size-by-species",
+  "run_id": "1929e245d56e5c7f",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

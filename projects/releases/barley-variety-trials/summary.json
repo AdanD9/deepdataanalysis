@@ -1,0 +1,123 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Relative yield",
+            "values": [
+              114.31206,
+              113.79806,
+              103.26005,
+              101.66658,
+              100.36677,
+              97.72111,
+              96.579,
+              92.77362,
+              91.63062,
+              87.89213
+            ]
+          }
+        ],
+        "summary": "Trebi had the highest average yield relative to its trial block. It stayed first when 8 of 12 site-year blocks were individually omitted.",
+        "unit": "",
+        "x": [
+          "Trebi",
+          "Wisconsin No. 38",
+          "No. 457",
+          "Peatland",
+          "No. 462",
+          "Velvet",
+          "Glabron",
+          "Manchuria",
+          "No. 475",
+          "Svansota"
+        ],
+        "xLabel": "Variety",
+        "yLabel": "Mean yield as % of trial average"
+      },
+      "title": "Multi-site variety performance and stability"
+    }
+  ],
+  "counts": {
+    "site_year_blocks": 12,
+    "varieties": 10
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "Variety",
+        "Relative yield (%)",
+        "Leave-one-block low",
+        "Leave-one-block high"
+      ],
+      "rows": [
+        {
+          "Leave-one-block high": 115.7487132975,
+          "Leave-one-block low": 111.1183970284,
+          "Relative yield (%)": 114.3120551123,
+          "Variety": "Trebi"
+        },
+        {
+          "Leave-one-block high": 115.1150450841,
+          "Leave-one-block low": 111.5140606392,
+          "Relative yield (%)": 113.7980621076,
+          "Variety": "Wisconsin No. 38"
+        },
+        {
+          "Leave-one-block high": 104.6176175895,
+          "Leave-one-block low": 101.6685429531,
+          "Relative yield (%)": 103.2600531914,
+          "Variety": "No. 457"
+        },
+        {
+          "Leave-one-block high": 103.5519113886,
+          "Leave-one-block low": 99.2158985358,
+          "Relative yield (%)": 101.6665804199,
+          "Variety": "Peatland"
+        },
+        {
+          "Leave-one-block high": 101.6892802892,
+          "Leave-one-block low": 98.4898157468,
+          "Relative yield (%)": 100.366773693,
+          "Variety": "No. 462"
+        },
+        {
+          "Leave-one-block high": 99.3976185862,
+          "Leave-one-block low": 92.5236183915,
+          "Relative yield (%)": 97.7211062025,
+          "Variety": "Velvet"
+        },
+        {
+          "Leave-one-block high": 99.0536677165,
+          "Leave-one-block low": 94.0209495194,
+          "Relative yield (%)": 96.5790010666,
+          "Variety": "Glabron"
+        },
+        {
+          "Leave-one-block high": 94.3564149608,
+          "Leave-one-block low": 90.8921761636,
+          "Relative yield (%)": 92.7736186814,
+          "Variety": "Manchuria"
+        },
+        {
+          "Leave-one-block high": 93.796465117,
+          "Leave-one-block low": 90.037503346,
+          "Relative yield (%)": 91.6306204648,
+          "Variety": "No. 475"
+        },
+        {
+          "Leave-one-block high": 89.8664233393,
+          "Leave-one-block low": 86.5994984537,
+          "Relative yield (%)": 87.8921290605,
+          "Variety": "Svansota"
+        }
+      ],
+      "title": "Multi-site variety performance and stability"
+    }
+  ],
+  "takeaway": "Trebi had the highest average yield relative to its trial block. It stayed first when 8 of 12 site-year blocks were individually omitted."
+}

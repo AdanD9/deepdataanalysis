@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Do product pairs that looked strong in old baskets keep appearing together in later orders?">
+  <title>Which Products Are Bought Together? | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../retail-marketing/">Retail &amp; Marketing</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#9b4e35">
+    <header class="case-header">
+      <h1>Which Products Are Bought Together?</h1>
+      <p>Do product pairs that looked strong in old baskets keep appearing together in later orders?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>UCI Online Retail</p></li>
+        <li><h3>Prepare</h3><p>Keep positive retail lines, remove canceled invoices, and deduplicate each product within its basket. Select the 60 most common stock codes before September.</p></li>
+        <li><h3>Evaluate</h3><p>Rank supported pairs by training lift, requiring at least 20 joint baskets. Recount the frozen pairs in later baskets.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">12 of the 12 training-period pairs still had lift above 1 after September 1.</p><ul class="results-list"><li>Fit invoices <strong>12,379</strong></li><li>Test invoices <strong>7,390</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Which Products Are Bought Together? chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/market-basket-affinity.webp" alt="Training-ranked pairs retested on later baskets" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Earlier lift","values":[12.94169,12.55907,12.4605,11.03646,10.99028,10.6192,9.59002,9.32439,9.25313,9.08527,8.40823,8.31131]},{"name":"Later lift","values":[15.87009,17.56387,11.71595,12.82458,15.15928,11.82608,15.76503,7.49584,5.46894,12.09996,8.78165,13.44108]}],"summary":"12 of the 12 training-period pairs still had lift above 1 after September 1.","unit":"","x":["22629 + 22630","22697 + 22699","22726 + 22727","20719 + 20724","20719 + 22355","20724 + 22355","21928 + 21929","22469 + 22470","23203 + 23209","82482 + 82494L","20712 + 21931","21977 + 84991"],"xLabel":"Product pair","yLabel":"Co-occurrence lift"}]</script>
+      <p class="key-note">Use pair counts with lift. High lift can come from products that seldom sell even when the pattern repeats.</p>
+      <details open><summary>Training-ranked pairs retested on later baskets</summary>
+<div class="evidence-table" role="region" aria-label="Training-ranked pairs retested on later baskets" tabindex="0">
+        <table><thead><tr><th scope="col">Product pair</th><th scope="col">Earlier baskets</th><th scope="col">Later baskets</th><th scope="col">Earlier lift</th><th scope="col">Later lift</th></tr></thead>
+        <tbody>
+          <tr><td>22629 + 22630</td><td>355</td><td>183</td><td>12.942</td><td>15.87</td></tr>
+          <tr><td>22697 + 22699</td><td>539</td><td>228</td><td>12.559</td><td>17.564</td></tr>
+          <tr><td>22726 + 22727</td><td>322</td><td>318</td><td>12.46</td><td>11.716</td></tr>
+          <tr><td>20719 + 20724</td><td>328</td><td>177</td><td>11.036</td><td>12.825</td></tr>
+          <tr><td>20719 + 22355</td><td>301</td><td>155</td><td>10.99</td><td>15.159</td></tr>
+          <tr><td>20724 + 22355</td><td>334</td><td>173</td><td>10.619</td><td>11.826</td></tr>
+          <tr><td>21928 + 21929</td><td>262</td><td>137</td><td>9.59</td><td>15.765</td></tr>
+          <tr><td>22469 + 22470</td><td>359</td><td>134</td><td>9.324</td><td>7.496</td></tr>
+          <tr><td>23203 + 23209</td><td>284</td><td>220</td><td>9.253</td><td>5.469</td></tr>
+          <tr><td>82482 + 82494L</td><td>316</td><td>189</td><td>9.085</td><td>12.1</td></tr>
+          <tr><td>20712 + 21931</td><td>339</td><td>110</td><td>8.408</td><td>8.782</td></tr>
+          <tr><td>21977 + 84991</td><td>240</td><td>114</td><td>8.311</td><td>13.441</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Basket co-occurrence lift</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>lift</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{lift}(A,B)=\frac{P(A\cap B)}{P(A)P(B)}</annotation></semantics></math></div>
+      <p>A lift above one indicates that the two products are bought together more often than under independent purchasing.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run market-basket-affinity --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/market-basket-affinity/release.zip" download>Download release bundle</a><a href="../releases/market-basket-affinity/summary.json">Evidence JSON</a><a href="../releases/market-basket-affinity/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/business_society.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/market-basket-affinity/manifest.json">Release manifest</a> <code>6aee36159d0da895</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://archive.ics.uci.edu/static/public/352/online+retail.zip">online-retail.zip</a></td><td>23,715,478 bytes</td><td><code>f5385cbb54bbebf7…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

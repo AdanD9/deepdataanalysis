@@ -1,0 +1,32 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 965,
+      "sha256": "846d1d79b20346fbbbcdc673a19c829162acbcf4ac54b53a9e61a19143593dfc"
+    },
+    "summary.json": {
+      "bytes": 5455,
+      "sha256": "a3261259a74dae42de3259ba37c6b28b90866adf9b8fdf0fd083327eda5a2108"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 91353,
+      "file": "wine-quality.zip",
+      "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+      "url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip"
+    }
+  ],
+  "kind": "batch",
+  "project": "wine-quality-transfer",
+  "run_id": "7b53c7f2259eb424",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

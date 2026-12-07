@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Do hourly bike demand intervals keep their coverage during rush hours and wet weather?">
+  <title>Bike Demand Under Seasonal Shift | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../transportation/">Transportation</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#315987">
+    <header class="case-header">
+      <h1>Bike Demand Under Seasonal Shift</h1>
+      <p>Do hourly bike demand intervals keep their coverage during rush hours and wet weather?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/bike-demand-intervals.html">Read the original study</a><a href="../../math/bike-demand-intervals.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>UCI Seoul Bike Sharing Demand</p></li>
+        <li><h3>Prepare</h3><p>Filter to operating hours, preserve time order, and build calendar and recorded-weather features.</p></li>
+        <li><h3>Evaluate</h3><p>Fit on the earliest hours, calibrate on a middle time window, and measure coverage, width, and missed sides on later hours.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">The fixed-width band covered 69.4% of rush-hour evaluation counts against a 90% nominal target.</p><ul class="results-list"><li>Evaluation hours <strong>1,937</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Bike Demand Under Seasonal Shift chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/bike-demand-intervals.webp" alt="Interval coverage" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":[0,100],"kind":"bars","series":[{"name":"Calibrated quantiles","values":[87.35157,86.56302,95.51365,97.79412,55.88972]},{"name":"Fixed-width split","values":[92.15281,91.72682,98.04941,97.79412,69.42356]},{"name":"Raw quantiles","values":[55.29169,55.69128,60.9883,50.0,33.33333]}],"summary":"The fixed-width band covered 69.4% of rush-hour evaluation counts against a 90% nominal target.","unit":"%","x":["All hours","Dry","Other hours","Precipitation","Weekday rush"],"xLabel":"Operating hour group","yLabel":"Coverage (%)"}]</script>
+      <p class="key-note">Compare rush-hour results with the 90% target alongside interval width and which side of the band undercovered.</p>
+      <details open><summary>Time windows</summary>
+<div class="evidence-table" role="region" aria-label="Time windows" tabindex="0">
+        <table><thead><tr><th scope="col">Split</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Operating hours</th></tr></thead>
+        <tbody>
+          <tr><td>Fit</td><td>2017-12-01T00:00:00.000</td><td>2018-06-30T00:00:00.000</td><td>5,040</td></tr>
+          <tr><td>Calibrate</td><td>2018-07-01T00:00:00.000</td><td>2018-08-31T00:00:00.000</td><td>1,488</td></tr>
+          <tr><td>Evaluate</td><td>2018-09-01T00:00:00.000</td><td>2018-11-30T00:00:00.000</td><td>1,937</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Point forecast metrics</summary>
+<div class="evidence-table" role="region" aria-label="Point forecast metrics" tabindex="0">
+        <table><thead><tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead>
+        <tbody>
+          <tr><td>Weekday/hour median</td><td>573.348</td><td>723.115</td></tr>
+          <tr><td>Boosted median</td><td>240.05</td><td>329.526</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Interval diagnostics</summary>
+<div class="evidence-table" role="region" aria-label="Interval diagnostics" tabindex="0">
+        <table><thead><tr><th scope="col">Subset</th><th scope="col">Hours</th><th scope="col">Interval</th><th scope="col">Coverage (%)</th><th scope="col">Width</th><th scope="col">Interval score</th></tr></thead>
+        <tbody>
+          <tr><td>All hours</td><td>1,937</td><td>Raw quantiles</td><td>55.292</td><td>601.553</td><td>2,231.717</td></tr>
+          <tr><td>All hours</td><td>1,937</td><td>Fixed-width split</td><td>92.153</td><td>1,057.161</td><td>1,452.226</td></tr>
+          <tr><td>All hours</td><td>1,937</td><td>Calibrated quantiles</td><td>87.352</td><td>1,011.561</td><td>1,530.995</td></tr>
+          <tr><td>Dry</td><td>1,801</td><td>Raw quantiles</td><td>55.691</td><td>616.662</td><td>2,310.791</td></tr>
+          <tr><td>Dry</td><td>1,801</td><td>Fixed-width split</td><td>91.727</td><td>1,078.65</td><td>1,497.783</td></tr>
+          <tr><td>Dry</td><td>1,801</td><td>Calibrated quantiles</td><td>86.563</td><td>1,035.764</td><td>1,585.471</td></tr>
+          <tr><td>Precipitation</td><td>136</td><td>Raw quantiles</td><td>50</td><td>401.479</td><td>1,184.557</td></tr>
+          <tr><td>Precipitation</td><td>136</td><td>Fixed-width split</td><td>97.794</td><td>772.583</td><td>848.93</td></tr>
+          <tr><td>Precipitation</td><td>136</td><td>Calibrated quantiles</td><td>97.794</td><td>691.049</td><td>809.585</td></tr>
+          <tr><td>Weekday rush</td><td>399</td><td>Raw quantiles</td><td>33.333</td><td>843.097</td><td>5,650.346</td></tr>
+          <tr><td>Weekday rush</td><td>399</td><td>Fixed-width split</td><td>69.424</td><td>1,145.449</td><td>2,747.944</td></tr>
+          <tr><td>Weekday rush</td><td>399</td><td>Calibrated quantiles</td><td>55.89</td><td>1,271.406</td><td>3,621.908</td></tr>
+          <tr><td>Other hours</td><td>1,538</td><td>Raw quantiles</td><td>60.988</td><td>538.89</td><td>1,344.829</td></tr>
+          <tr><td>Other hours</td><td>1,538</td><td>Fixed-width split</td><td>98.049</td><td>1,034.256</td><td>1,116.08</td></tr>
+          <tr><td>Other hours</td><td>1,538</td><td>Calibrated quantiles</td><td>95.514</td><td>944.15</td><td>988.554</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Directional interval misses</summary>
+<div class="evidence-table" role="region" aria-label="Directional interval misses" tabindex="0">
+        <table><thead><tr><th scope="col">Subset</th><th scope="col">Band</th><th scope="col">Below lower (%)</th><th scope="col">Above upper (%)</th></tr></thead>
+        <tbody>
+          <tr><td>All hours</td><td>Raw quantiles</td><td>5.472</td><td>39.236</td></tr>
+          <tr><td>All hours</td><td>Fixed-width split</td><td>1.342</td><td>6.505</td></tr>
+          <tr><td>All hours</td><td>Calibrated quantiles</td><td>0.413</td><td>12.235</td></tr>
+          <tr><td>Weekday rush</td><td>Raw quantiles</td><td>3.509</td><td>63.158</td></tr>
+          <tr><td>Weekday rush</td><td>Fixed-width split</td><td>2.506</td><td>28.07</td></tr>
+          <tr><td>Weekday rush</td><td>Calibrated quantiles</td><td>0.251</td><td>43.86</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Empirical interval coverage</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>C</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>L</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>U</mi><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><annotation encoding="application/x-tex">\widehat C=\frac{1}{n}\sum_i\mathbf{1}\{L_i\le y_i\le U_i\}</annotation></semantics></math></div>
+      <p>A band counts as a hit when the recorded demand lies between its endpoints.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run bike-demand-intervals --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/bike-demand-intervals/release.zip" download>Download release bundle</a><a href="../releases/bike-demand-intervals/summary.json">Evidence JSON</a><a href="../releases/bike-demand-intervals/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand">UCI Seoul Bike Sharing Demand</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/bike-demand-intervals/manifest.json">Release manifest</a> <code>b8c735e21995ebfa</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip">seoul-bike.zip</a></td><td>604,298 bytes</td><td><code>139e9908f0a3544b…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

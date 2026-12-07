@@ -1,0 +1,11 @@
+{
+  "asset_count": 5,
+  "entry": "math/threshold-and-prevalence.html",
+  "files": [
+    "index.html",
+    "math/data.js",
+    "math/math.css",
+    "math/plots.js",
+    "math/threshold-and-prevalence.html"
+  ]
+}

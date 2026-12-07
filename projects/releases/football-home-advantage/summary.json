@@ -1,0 +1,103 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": [
+          0,
+          70
+        ],
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Home wins",
+            "values": [
+              47.14052,
+              45.72368,
+              46.97368,
+              45.39474,
+              46.52778
+            ]
+          }
+        ],
+        "summary": "Home win share ranged from 45.4% to 47.1% across the recorded leagues.",
+        "unit": "",
+        "x": [
+          "Deutsche Bundesliga",
+          "English Premier League",
+          "Primera Division",
+          "Serie A",
+          "Österreichische Bundesliga"
+        ],
+        "xLabel": "League",
+        "yLabel": "Home wins (%)"
+      },
+      "title": "Home advantage by league"
+    }
+  ],
+  "counts": {
+    "matches": 6504
+  },
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "League",
+        "Matches",
+        "Home wins (%)",
+        "Draws (%)",
+        "Home goals minus away",
+        "95% low",
+        "95% high"
+      ],
+      "rows": [
+        {
+          "95% high": 49.9611928105,
+          "95% low": 44.4015522876,
+          "Draws (%)": 23.6111111111,
+          "Home goals minus away": 0.3782679739,
+          "Home wins (%)": 47.1405228758,
+          "League": "Deutsche Bundesliga",
+          "Matches": 1224
+        },
+        {
+          "95% high": 48.0608552632,
+          "95% low": 43.2549342105,
+          "Draws (%)": 23.8815789474,
+          "Home goals minus away": 0.3625,
+          "Home wins (%)": 45.7236842105,
+          "League": "English Premier League",
+          "Matches": 1520
+        },
+        {
+          "95% high": 49.4736842105,
+          "95% low": 44.2763157895,
+          "Draws (%)": 23.4868421053,
+          "Home goals minus away": 0.4506578947,
+          "Home wins (%)": 46.9736842105,
+          "League": "Primera Division",
+          "Matches": 1520
+        },
+        {
+          "95% high": 47.6973684211,
+          "95% low": 43.1233552632,
+          "Draws (%)": 25.4605263158,
+          "Home goals minus away": 0.3453947368,
+          "Home wins (%)": 45.3947368421,
+          "League": "Serie A",
+          "Matches": 1520
+        },
+        {
+          "95% high": 50.0,
+          "95% low": 42.9826388889,
+          "Draws (%)": 23.8888888889,
+          "Home goals minus away": 0.3722222222,
+          "Home wins (%)": 46.5277777778,
+          "League": "Österreichische Bundesliga",
+          "Matches": 720
+        }
+      ],
+      "title": "Home advantage by league"
+    }
+  ],
+  "takeaway": "Home win share ranged from 45.4% to 47.1% across the recorded leagues."
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can shrinking early batting averages improve next-season predictions?">
+  <title>When Is a Batting Average Ready to Trust? | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../sports/">Sports</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#225b86">
+    <header class="case-header">
+      <h1>When Is a Batting Average Ready to Trust?</h1>
+      <p>Can shrinking early batting averages improve next-season predictions?</p>
+      <div class="case-actions"><a class="primary-action" href="../../research/batting-average-shrinkage.html">Read the original study</a><a href="../../math/batting-average-shrinkage.html">Math &amp; interactive plots</a></div>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>SABR Lahman Baseball Database</p></li>
+        <li><h3>Prepare</h3><p>Combine a player’s stints before calculating their season average. Pair adjacent seasons with at least 20 and 100 at-bats respectively.</p></li>
+        <li><h3>Evaluate</h3><p>Choose the prior strength using seasons through 2004, then measure actual next-season error for later pairs and break it down by at-bat volume.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Tuning selected 600 prior at-bats. Across 5,511 test-season pairs, MAE moved from 32.2 to 26.1 batting-average points.</p>
+      <div class="plot-panel" hidden>
+        <div class="plot-controls"><label for="view">Plot <select id="view"><option value="0">Error by first-season volume</option><option value="1">Error by prior strength</option></select></label></div>
+        <figure>
+          <canvas id="plot" role="img" aria-label="When Is a Batting Average Ready to Trust? chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/batting-average-shrinkage.webp" alt="Error by first-season volume" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"bars","series":[{"name":"Raw average","values":[32.19934,56.81025,34.59816,27.07009]},{"name":"Shrunk average","values":[26.14092,31.5741,28.37869,24.25651]}],"summary":"Tuning selected 600 prior at-bats. Across 5,511 test-season pairs, MAE moved from 32.2 to 26.1 batting-average points.","unit":"","x":["All hitters","20–100 AB","101–299 AB","300+ AB"],"xLabel":"At-bats in the first season","yLabel":"Next-season MAE (points)"},{"bounds":null,"kind":"line","series":[{"name":"Tuning years","values":[32.40879,29.71275,27.4467,26.11597,25.2363,25.06362,25.47766,26.07902]},{"name":"Test years","values":[32.19934,29.74192,27.8271,26.75842,26.11982,26.14092,26.72404,27.39962]}],"summary":"The selected value, 600, minimizes tuning error before the test years are examined.","unit":"","x":["0","25","75","150","300","600","1200","2400"],"xLabel":"Prior at-bats","yLabel":"MAE (points)"}]</script>
+      <p class="key-note">Compare the change in error for the smallest groups with the change for everyday hitters.</p>
+      <details open><summary>Performance by sample size</summary>
+<div class="evidence-table" role="region" aria-label="Performance by sample size" tabindex="0">
+        <table><thead><tr><th scope="col">First-season volume</th><th scope="col">Pairs</th><th scope="col">Raw MAE (points)</th><th scope="col">Shrunk MAE (points)</th></tr></thead>
+        <tbody>
+          <tr><td>All hitters</td><td>5,511</td><td>32.199</td><td>26.141</td></tr>
+          <tr><td>20–100 AB</td><td>568</td><td>56.81</td><td>31.574</td></tr>
+          <tr><td>101–299 AB</td><td>1,511</td><td>34.598</td><td>28.379</td></tr>
+          <tr><td>300+ AB</td><td>3,432</td><td>27.07</td><td>24.257</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Choice of prior strength</summary>
+<div class="evidence-table" role="region" aria-label="Choice of prior strength" tabindex="0">
+        <table><thead><tr><th scope="col">Prior at-bats</th><th scope="col">Tuning MAE</th><th scope="col">Test MAE</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>32.409</td><td>32.199</td></tr>
+          <tr><td>25</td><td>29.713</td><td>29.742</td></tr>
+          <tr><td>75</td><td>27.447</td><td>27.827</td></tr>
+          <tr><td>150</td><td>26.116</td><td>26.758</td></tr>
+          <tr><td>300</td><td>25.236</td><td>26.12</td></tr>
+          <tr><td>600</td><td>25.064</td><td>26.141</td></tr>
+          <tr><td>1,200</td><td>25.478</td><td>26.724</td></tr>
+          <tr><td>2,400</td><td>26.079</td><td>27.4</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Shrunken batting average</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>p</mi><mo stretchy="false">&#x0007E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>H</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><mrow><mi>A</mi><mi>B</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tilde p=\frac{H+\lambda p_0}{AB+\lambda}</annotation></semantics></math></div>
+      <p>The historical prior gets less weight as a hitter’s observed at-bats accumulate.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run batting-average-shrinkage --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/batting-average-shrinkage/release.zip" download>Download release bundle</a><a href="../releases/batting-average-shrinkage/summary.json">Evidence JSON</a><a href="../releases/batting-average-shrinkage/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/legacy.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/batting-average-shrinkage/manifest.json">Release manifest</a> <code>a368131a41de92e6</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Batting.csv">lahman-batting.csv</a></td><td>8,659,566 bytes</td><td><code>a4083e2d4bacf411…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

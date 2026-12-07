@@ -1,0 +1,200 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "MAE",
+            "values": [
+              3.91198,
+              4.37821,
+              5.30143
+            ]
+          }
+        ],
+        "summary": "Time holdout from 2008-12 used 80 held-out rows. Training median gave the lowest MAE (3.912 pp). The released ridge model scored 4.378 pp.",
+        "unit": "",
+        "x": [
+          "Training median",
+          "Ridge",
+          "Boosted trees"
+        ],
+        "xLabel": "Model",
+        "yLabel": "MAE"
+      },
+      "title": "Held-out comparison"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Mean observed",
+            "values": [
+              1.52737,
+              4.71893,
+              7.49276,
+              14.40148
+            ]
+          },
+          {
+            "name": "Mean prediction",
+            "values": [
+              7.28862,
+              7.45352,
+              8.97362,
+              8.51253
+            ]
+          }
+        ],
+        "summary": "",
+        "unit": "",
+        "x": [
+          "Group 1",
+          "Group 2",
+          "Group 3",
+          "Group 4"
+        ],
+        "xLabel": "Test outcomes from low to high",
+        "yLabel": "Mean outcome"
+      },
+      "title": "Released model errors by test outcome band"
+    }
+  ],
+  "counts": {
+    "fit_rows": 225,
+    "test_rows": 80
+  },
+  "model": {
+    "fields": [
+      {
+        "name": "prior_abs_return",
+        "type": "number"
+      },
+      {
+        "name": "prior_3_month_vol",
+        "type": "number"
+      },
+      {
+        "name": "prior_6_month_vol",
+        "type": "number"
+      },
+      {
+        "name": "symbol",
+        "type": "text"
+      }
+    ],
+    "model": "Ridge",
+    "task": "regression"
+  },
+  "tables": [
+    {
+      "columns": [
+        "Model",
+        "MAE",
+        "RMSE",
+        "Mean signed error"
+      ],
+      "rows": [
+        {
+          "MAE": 3.9119826244,
+          "Mean signed error": -1.0339541028,
+          "Model": "Training median",
+          "RMSE": 5.3361088166
+        },
+        {
+          "MAE": 4.3782088415,
+          "Mean signed error": 1.0219379844,
+          "Model": "Ridge",
+          "RMSE": 5.3321321838
+        },
+        {
+          "MAE": 5.301430919,
+          "Mean signed error": 1.3780081845,
+          "Model": "Boosted trees",
+          "RMSE": 6.6037881454
+        }
+      ],
+      "title": "Holdout model comparison"
+    },
+    {
+      "columns": [
+        "Observed band",
+        "Rows",
+        "Mean observed",
+        "Mean prediction",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "MAE": 5.78677876,
+          "Mean observed": 1.5273718028,
+          "Mean prediction": 7.2886192154,
+          "Observed band": "Group 1",
+          "Rows": 20
+        },
+        {
+          "MAE": 2.8658211317,
+          "Mean observed": 4.7189303401,
+          "Mean prediction": 7.4535187601,
+          "Observed band": "Group 2",
+          "Rows": 20
+        },
+        {
+          "MAE": 2.8814957298,
+          "Mean observed": 7.4927555038,
+          "Mean prediction": 8.9736158321,
+          "Observed band": "Group 3",
+          "Rows": 20
+        },
+        {
+          "MAE": 5.9787397445,
+          "Mean observed": 14.4014771369,
+          "Mean prediction": 8.5125329133,
+          "Observed band": "Group 4",
+          "Rows": 20
+        }
+      ],
+      "title": "Released model errors by test outcome band"
+    },
+    {
+      "columns": [
+        "Group",
+        "Rows",
+        "MAE"
+      ],
+      "rows": [
+        {
+          "Group": "AAPL",
+          "MAE": 5.283354641,
+          "Rows": 16
+        },
+        {
+          "Group": "AMZN",
+          "MAE": 5.8580079271,
+          "Rows": 16
+        },
+        {
+          "Group": "GOOG",
+          "MAE": 4.6490886633,
+          "Rows": 16
+        },
+        {
+          "Group": "IBM",
+          "MAE": 2.7903337157,
+          "Rows": 16
+        },
+        {
+          "Group": "MSFT",
+          "MAE": 3.3102592606,
+          "Rows": 16
+        }
+      ],
+      "title": "Released model performance by audit group"
+    }
+  ],
+  "takeaway": "Time holdout from 2008-12 used 80 held-out rows. Training median gave the lowest MAE (3.912 pp). The released ridge model scored 4.378 pp."
+}

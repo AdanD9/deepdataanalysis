@@ -1,0 +1,38 @@
+{
+  "files": {
+    "results.csv": {
+      "bytes": 1146,
+      "sha256": "6a5de5dff91767cb0de9cfbebf69e606ac4214621d8b8aaa2f7aa507885897a8"
+    },
+    "summary.json": {
+      "bytes": 5609,
+      "sha256": "8dbbc664b9b5dd225256dc09e57ecda3ecddfee9e0effa7f8fad04b263b9c36a"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 8659566,
+      "file": "lahman-batting.csv",
+      "sha256": "a4083e2d4bacf411c352686fd7c0696eaa4bc8719b718db5e9c45ac90fd95b35",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Batting.csv"
+    },
+    {
+      "bytes": 3594200,
+      "file": "lahman-people.csv",
+      "sha256": "33aacfdea45b8e19166e4d725191ac6b874b334260584d2999107b42cc746a81",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/People.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "baseball-aging-curves",
+  "run_id": "83cdbf9d8f26ba2a",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1462,
+      "sha256": "698a9eb9a735a195a7d0aef8f3cac24de430370b4835d041581c2b4941c2d32b"
+    },
+    "model.json": {
+      "bytes": 291,
+      "sha256": "598c2b1f7b0b737aa5a245328293aedd53516e09edc9bcd71091dc92b1671fdd"
+    },
+    "results.csv": {
+      "bytes": 238,
+      "sha256": "f2caad0483790994223f5ee44161f15404f06d0896f01227939aedcc6a56b95e"
+    },
+    "sample-input.csv": {
+      "bytes": 67,
+      "sha256": "ec04dbad6d6134cecc6656547e1def038501d97572f8daf157a2ca915c37c48b"
+    },
+    "summary.json": {
+      "bytes": 4066,
+      "sha256": "4df8a62f7259676b2dbc204e3f1bc5af727966da86bf92efa14bea497d5a7d88"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 8998,
+      "file": "electricity-daily.csv",
+      "sha256": "55cdd6cf1debd5fa7ac08c6ccffedefc64c3a4da7b4a2bd8e3c98f1e166aecb9",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/fpp2/elecdaily.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "electricity-demand-and-heat",
+  "run_id": "874e68fc4e8a22c5",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

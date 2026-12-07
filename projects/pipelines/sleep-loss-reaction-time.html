@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How did reaction times change relative to each participant’s own first day?">
+  <title>Reaction Times Over a Sleep Restriction Study | Adan D9</title>
+  <link rel="stylesheet" href="../assets/gallery.css">
+  <script defer src="../../math/plots.js"></script>
+</head>
+<body class="gallery-page" data-study="published-release">
+  <nav class="portfolio-nav portfolio-frame" aria-label="Portfolio navigation">
+    <a class="portfolio-name" href="../../index.html">Adan D9</a>
+    <ol><li><a href="../../index.html#projects">All categories</a></li><li><a href="../health/">Health &amp; Medicine</a></li></ol>
+  </nav>
+  <main class="case-main portfolio-frame" style="--topic-accent:#26727a">
+    <header class="case-header">
+      <h1>Reaction Times Over a Sleep Restriction Study</h1>
+      <p>How did reaction times change relative to each participant’s own first day?</p>
+
+    </header>
+    <nav class="section-nav" aria-label="On this page"><ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#evidence">Results</a></li>
+      <li><a href="#math">Math</a></li>
+      <li><a href="#deployment">Run &amp; deploy</a></li>
+    </ul></nav>
+    <section class="case-block" id="pipeline">
+      <h2>Pipeline</h2>
+      <ol class="pipeline-stages" role="list">
+        <li><h3>Input</h3><p>lme4 Sleepstudy</p></li>
+        <li><h3>Prepare</h3><p>Build a participant-by-day panel from the recorded reaction times. Retain participants with every study day represented.</p></li>
+        <li><h3>Evaluate</h3><p>Compute change from day zero within each participant. Bootstrap whole participant trajectories so measurements from the same person stay together.</p></li>
+        <li><h3>Release</h3><p>Write the primary results CSV, the full evidence JSON, and a checksum manifest.</p></li>
+      </ol>
+    </section>
+    <section class="case-block" id="evidence">
+      <h2>Results</h2>
+      <p class="finding">Across 18 people with all measurements, mean reaction time rose by 94.2 ms from day 0 to day 9.</p><ul class="results-list"><li>Measurements <strong>180</strong></li><li>Participants <strong>18</strong></li></ul>
+      <div class="plot-panel" hidden>
+
+        <figure>
+          <canvas id="plot" role="img" aria-label="Reaction Times Over a Sleep Restriction Study chart" aria-describedby="plot-result"></canvas>
+          <ul id="plot-legend" class="legend" aria-label="Plot legend"></ul>
+        </figure>
+        <p class="result" id="plot-result" aria-live="polite"></p>
+        <details id="plot-table"><summary>View chart values</summary>
+          <div class="evidence-table" role="region" aria-label="Chart values" tabindex="0"><table></table></div>
+        </details>
+      </div>
+      <noscript><figure class="demo-preview"><img src="../assets/thumbnails/sleep-loss-reaction-time.webp" alt="Paired change" width="720" height="416"></figure></noscript>
+      <script id="case-charts" type="application/json">[{"bounds":null,"kind":"line","series":[{"name":"Mean paired change (ms)","values":[0.0,7.84395,8.71009,26.34021,31.99762,51.86665,55.52645,62.09878,79.9777,94.19942]},{"name":"95% low","values":[0.0,-1.75355,-4.35093,10.75767,14.86047,29.89592,29.58588,42.40658,54.62946,68.19979]},{"name":"95% high","values":[0.0,20.14415,25.12528,45.4771,51.80168,76.1206,86.33281,82.23763,106.38757,121.60304]}],"summary":"Across 18 people with all measurements, mean reaction time rose by 94.2 ms from day 0 to day 9.","unit":"","x":[0,1,2,3,4,5,6,7,8,9],"xLabel":"Study day","yLabel":"Increase from day zero (ms)"}]</script>
+      <p class="key-note">The average curve tracks change from each person’s reference point. The checkpoint table shows the variation behind that average.</p>
+      <details open><summary>Paired change and participant bootstrap</summary>
+<div class="evidence-table" role="region" aria-label="Paired change and participant bootstrap" tabindex="0">
+        <table><thead><tr><th scope="col">Day</th><th scope="col">Mean paired change (ms)</th><th scope="col">95% low</th><th scope="col">95% high</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>7.844</td><td>-1.754</td><td>20.144</td></tr>
+          <tr><td>2</td><td>8.71</td><td>-4.351</td><td>25.125</td></tr>
+          <tr><td>3</td><td>26.34</td><td>10.758</td><td>45.477</td></tr>
+          <tr><td>4</td><td>31.998</td><td>14.86</td><td>51.802</td></tr>
+          <tr><td>5</td><td>51.867</td><td>29.896</td><td>76.121</td></tr>
+          <tr><td>6</td><td>55.526</td><td>29.586</td><td>86.333</td></tr>
+          <tr><td>7</td><td>62.099</td><td>42.407</td><td>82.238</td></tr>
+          <tr><td>8</td><td>79.978</td><td>54.629</td><td>106.388</td></tr>
+          <tr><td>9</td><td>94.199</td><td>68.2</td><td>121.603</td></tr>
+        </tbody></table>
+      </div>
+      </details>
+      <details><summary>Selected participant checkpoints</summary>
+<div class="evidence-table" role="region" aria-label="Selected participant checkpoints" tabindex="0">
+        <table><thead><tr><th scope="col">Subject</th><th scope="col">Day 0 (ms)</th><th scope="col">Day 4 (ms)</th><th scope="col">Day 9 (ms)</th><th scope="col">Day 9 change (ms)</th></tr></thead>
+        <tbody>
+          <tr><td>308</td><td>249.56</td><td>356.852</td><td>466.353</td><td>216.793</td></tr>
+          <tr><td>309</td><td>222.734</td><td>207.716</td><td>237.314</td><td>14.58</td></tr>
+          <tr><td>310</td><td>199.054</td><td>229.307</td><td>247.515</td><td>48.461</td></tr>
+          <tr><td>330</td><td>321.543</td><td>285.797</td><td>354.049</td><td>32.506</td></tr>
+          <tr><td>331</td><td>287.608</td><td>316.277</td><td>371.581</td><td>83.973</td></tr>
+          <tr><td>332</td><td>234.861</td><td>317.463</td><td>253.864</td><td>19.004</td></tr>
+          <tr><td>333</td><td>283.842</td><td>297.171</td><td>362.043</td><td>78.2</td></tr>
+          <tr><td>334</td><td>265.473</td><td>279.024</td><td>377.299</td><td>111.826</td></tr>
+          <tr><td>335</td><td>241.608</td><td>251.452</td><td>237.247</td><td>-4.362</td></tr>
+          <tr><td>337</td><td>312.367</td><td>365.732</td><td>458.917</td><td>146.55</td></tr>
+          <tr><td>349</td><td>236.103</td><td>250.71</td><td>351.645</td><td>115.542</td></tr>
+          <tr><td>350</td><td>256.297</td><td>268.916</td><td>389.053</td><td>132.756</td></tr>
+          <tr><td>351</td><td>250.526</td><td>271.827</td><td>347.565</td><td>97.039</td></tr>
+          <tr><td>352</td><td>221.677</td><td>348.74</td><td>388.542</td><td>166.865</td></tr>
+          <tr><td>369</td><td>271.923</td><td>314.822</td><td>366.513</td><td>94.59</td></tr>
+        </tbody></table>
+      </div><p class="key-note"><a href="../releases/sleep-loss-reaction-time/summary.json">Download all 18 rows as JSON</a></p>
+      </details>
+    </section>
+    <section class="case-block" id="math">
+      <h2>Mean paired change</h2>
+      <div class="formula" tabindex="0" role="region" aria-label="Equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mrow><mi>&#x00394;</mi></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\overline{\Delta}=\frac{1}{n}\sum_i(y_{i,\mathrm{later}}-y_{i,\mathrm{earlier}})</annotation></semantics></math></div>
+      <p>Subtract within each person, animal, or player first. Then summarize those changes across the group.</p>
+    </section>
+    <section class="case-block" id="deployment">
+      <h2>Run &amp; deploy</h2>
+      <p>Run from <a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">the research-source folder</a>. Use the emitted directory in place of <code>RUN_DIR</code>.</p>
+      <pre tabindex="0" role="region" aria-label="Build and verify commands"><code>python -m portfolio_pipeline run sleep-loss-reaction-time --output ./runs
+python -m portfolio_pipeline verify "RUN_DIR"</code></pre>
+      <p>Serve a verified run. Open <code>/summary.json</code> for evidence, <code>/results.csv</code> for the primary table, or <code>/manifest.json</code> for checksums.</p>
+      <pre tabindex="0" role="region" aria-label="Serve results command"><code>python -m portfolio_pipeline serve "RUN_DIR" --port 8000</code></pre>
+      <div class="case-actions"><a class="primary-action" href="../releases/sleep-loss-reaction-time/release.zip" download>Download release bundle</a><a href="../releases/sleep-loss-reaction-time/summary.json">Evidence JSON</a><a href="../releases/sleep-loss-reaction-time/results.csv" download>Results CSV</a></div>
+
+    </section>
+    <section class="case-block" id="sources">
+      <h2>Sources &amp; release checks</h2>
+      <ul class="asset-links"><li><a href="https://vincentarelbundock.github.io/Rdatasets/doc/lme4/sleepstudy.html">lme4 Sleepstudy</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/portfolio_pipeline/health_environment.py">Project implementation</a></li>
+        <li><a href="https://github.com/AdanD9/deepdataanalysis/tree/main/research-source">Install and run instructions</a></li>
+        <li><a href="../releases/sleep-loss-reaction-time/manifest.json">Release manifest</a> <code>ec8a6199870df3b8</code></li>
+      </ul>
+      <details><summary>Verified data snapshot</summary>
+      <div class="evidence-table" role="region" aria-label="Input fingerprints" tabindex="0">
+        <table><thead><tr><th scope="col">Input</th><th scope="col">Size</th><th scope="col">SHA-256 prefix</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/lme4/sleepstudy.csv">sleep-study.csv</a></td><td>3,316 bytes</td><td><code>20922ddc87d538bf…</code></td></tr>
+        </tbody></table>
+      </div></details>
+    </section>
+  </main>
+</body>
+</html>

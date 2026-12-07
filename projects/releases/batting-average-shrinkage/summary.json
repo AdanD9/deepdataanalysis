@@ -1,0 +1,180 @@
+{
+  "charts": [
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "bars",
+        "series": [
+          {
+            "name": "Raw average",
+            "values": [
+              32.19934,
+              56.81025,
+              34.59816,
+              27.07009
+            ]
+          },
+          {
+            "name": "Shrunk average",
+            "values": [
+              26.14092,
+              31.5741,
+              28.37869,
+              24.25651
+            ]
+          }
+        ],
+        "summary": "Tuning selected 600 prior at-bats. Across 5,511 test-season pairs, MAE moved from 32.2 to 26.1 batting-average points.",
+        "unit": "",
+        "x": [
+          "All hitters",
+          "20–100 AB",
+          "101–299 AB",
+          "300+ AB"
+        ],
+        "xLabel": "At-bats in the first season",
+        "yLabel": "Next-season MAE (points)"
+      },
+      "title": "Error by first-season volume"
+    },
+    {
+      "spec": {
+        "bounds": null,
+        "kind": "line",
+        "series": [
+          {
+            "name": "Tuning years",
+            "values": [
+              32.40879,
+              29.71275,
+              27.4467,
+              26.11597,
+              25.2363,
+              25.06362,
+              25.47766,
+              26.07902
+            ]
+          },
+          {
+            "name": "Test years",
+            "values": [
+              32.19934,
+              29.74192,
+              27.8271,
+              26.75842,
+              26.11982,
+              26.14092,
+              26.72404,
+              27.39962
+            ]
+          }
+        ],
+        "summary": "The selected value, 600, minimizes tuning error before the test years are examined.",
+        "unit": "",
+        "x": [
+          "0",
+          "25",
+          "75",
+          "150",
+          "300",
+          "600",
+          "1200",
+          "2400"
+        ],
+        "xLabel": "Prior at-bats",
+        "yLabel": "MAE (points)"
+      },
+      "title": "Error by prior strength"
+    }
+  ],
+  "counts": {},
+  "model": null,
+  "tables": [
+    {
+      "columns": [
+        "First-season volume",
+        "Pairs",
+        "Raw MAE (points)",
+        "Shrunk MAE (points)"
+      ],
+      "rows": [
+        {
+          "First-season volume": "All hitters",
+          "Pairs": 5511,
+          "Raw MAE (points)": 32.1993434473,
+          "Shrunk MAE (points)": 26.1409225508
+        },
+        {
+          "First-season volume": "20–100 AB",
+          "Pairs": 568,
+          "Raw MAE (points)": 56.8102495431,
+          "Shrunk MAE (points)": 31.5741010041
+        },
+        {
+          "First-season volume": "101–299 AB",
+          "Pairs": 1511,
+          "Raw MAE (points)": 34.5981558936,
+          "Shrunk MAE (points)": 28.378685173
+        },
+        {
+          "First-season volume": "300+ AB",
+          "Pairs": 3432,
+          "Raw MAE (points)": 27.0700892897,
+          "Shrunk MAE (points)": 24.2565097641
+        }
+      ],
+      "title": "Performance by sample size"
+    },
+    {
+      "columns": [
+        "Prior at-bats",
+        "Tuning MAE",
+        "Test MAE"
+      ],
+      "rows": [
+        {
+          "Prior at-bats": 0,
+          "Test MAE": 32.1993434473,
+          "Tuning MAE": 32.4087939352
+        },
+        {
+          "Prior at-bats": 25,
+          "Test MAE": 29.7419165825,
+          "Tuning MAE": 29.7127514151
+        },
+        {
+          "Prior at-bats": 75,
+          "Test MAE": 27.8270990839,
+          "Tuning MAE": 27.4466968224
+        },
+        {
+          "Prior at-bats": 150,
+          "Test MAE": 26.7584183186,
+          "Tuning MAE": 26.1159728727
+        },
+        {
+          "Prior at-bats": 300,
+          "Test MAE": 26.1198177286,
+          "Tuning MAE": 25.2363010711
+        },
+        {
+          "Prior at-bats": 600,
+          "Test MAE": 26.1409225508,
+          "Tuning MAE": 25.0636191042
+        },
+        {
+          "Prior at-bats": 1200,
+          "Test MAE": 26.7240400582,
+          "Tuning MAE": 25.4776563431
+        },
+        {
+          "Prior at-bats": 2400,
+          "Test MAE": 27.3996161344,
+          "Tuning MAE": 26.0790204202
+        }
+      ],
+      "title": "Choice of prior strength"
+    }
+  ],
+  "takeaway": "Tuning selected 600 prior at-bats. Across 5,511 test-season pairs, MAE moved from 32.2 to 26.1 batting-average points."
+}

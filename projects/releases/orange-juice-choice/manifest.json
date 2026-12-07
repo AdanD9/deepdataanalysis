@@ -1,0 +1,44 @@
+{
+  "files": {
+    "model.joblib": {
+      "bytes": 1881,
+      "sha256": "7c64cf47e0edb0485f22d1bc23adcd1f9e296e266da5993cd3905a2f4f80f2c5"
+    },
+    "model.json": {
+      "bytes": 404,
+      "sha256": "28728daaeba65809ad9643084cc20d235f5808b93bee778c1acd504e89529fc5"
+    },
+    "results.csv": {
+      "bytes": 297,
+      "sha256": "f77479e10446fddf4bb289fe5bf192c0a6ca52f986f287cc42710fcea8130d63"
+    },
+    "sample-input.csv": {
+      "bytes": 67,
+      "sha256": "b8178d161ca8cd75c4ae2dc2fcc1b23459b9904b887b925ed673de9f010bd63c"
+    },
+    "summary.json": {
+      "bytes": 4400,
+      "sha256": "cd17473557506de5600afbab9fa85fe6370f9426e1cc95922bd16115553e39bd"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 77021,
+      "file": "orange-juice.csv",
+      "sha256": "f3229b1c5574f339bdbc95e517efcf8b5422c843597eb05649057afc095559c2",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/ISLR/OJ.csv"
+    }
+  ],
+  "kind": "batch",
+  "project": "orange-juice-choice",
+  "run_id": "f5dde0f4cba97a08",
+  "runtime": {
+    "joblib": "1.6.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

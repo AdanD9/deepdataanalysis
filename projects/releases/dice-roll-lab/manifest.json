@@ -1,0 +1,55 @@
+{
+  "files": {
+    "browser.zip": {
+      "bytes": 17558,
+      "sha256": "bcf3dbe4f825d99376f874263a30c1720bba686a6193b318d15cfab0447f1df6"
+    },
+    "summary.json": {
+      "bytes": 458,
+      "sha256": "07f0f1714b45dc34ab32d223078c8a4808e805978d3edfb11a1ed534c029088a"
+    }
+  },
+  "format": 1,
+  "inputs": [
+    {
+      "file": "mini-projects/dice-roll-lab/index.html",
+      "sha256": "716c232a10f49984b0c53aecc3fc89d034b897cbdc00226c2b19710bc53f5fd6"
+    },
+    {
+      "file": "math/math.css",
+      "sha256": "b27f91ef9937bd7ce5c0acf9450b39974bcda032ca15a16af97aa19b4ae9e221"
+    },
+    {
+      "file": "math/plots.js",
+      "sha256": "522b233cc0e3c5f367447dfe3a89bc62afb53e56617e69dd1460b5f1319caded"
+    },
+    {
+      "file": "mini-projects/dice-roll-lab/dice-math.js",
+      "sha256": "a9ca506ffb213063b004a721cc4a873596331c8dc8460a17e37381d5ddd441f2"
+    },
+    {
+      "file": "mini-projects/dice-roll-lab/dice-table.js",
+      "sha256": "172af58bcd92357ab014c7510561b9dd466a10a4b5563f2705d8df048507d69e"
+    },
+    {
+      "file": "mini-projects/dice-roll-lab/dice.js",
+      "sha256": "b7f66e7319ca590d39c68893f01f238caf2ae3e216f462011217517d9bb602cc"
+    },
+    {
+      "file": "mini-projects/dice-roll-lab/dice-table.css",
+      "sha256": "7a5b0848c8fe307c33d32332b6d3448b529c0b18a533e2bfa5f5c1a0b1b2ad77"
+    },
+    {
+      "file": "math/dice-roll-lab.html",
+      "sha256": "1032c1f71da854aaac72425cffbb58b5779108b60a9fb02c0c4ddc03c6ee883c"
+    },
+    {
+      "file": "mini-projects/assets/site.css",
+      "sha256": "9cf07ffaaba38cac06d384fb392efec67ae7d197330a1a54397eceb7b9b4d429"
+    }
+  ],
+  "kind": "browser",
+  "project": "dice-roll-lab",
+  "run_id": "18c331ffefef2b42",
+  "runtime": {}
+}
