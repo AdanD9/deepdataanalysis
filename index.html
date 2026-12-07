@@ -443,6 +443,50 @@
             margin-top: .55rem;
         }
 
+        .project-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-filter {
+            padding: .55rem .9rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            background: var(--bg-primary);
+            color: var(--primary);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .project-filter:hover {
+            border-color: var(--accent-dark);
+        }
+
+        .project-filter[aria-pressed="true"] {
+            border-color: var(--accent-dark);
+            background: var(--accent-dark);
+            color: white;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .project-filters[hidden],
+        .project-link[hidden] {
+            display: none;
+        }
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -465,6 +509,7 @@
             border-color: var(--accent);
         }
 
+        .project-filter:focus-visible,
         .project-link:focus-visible {
             outline: 3px solid var(--accent);
             outline-offset: 3px;
@@ -1056,40 +1101,46 @@
     <section id="projects">
         <div class="container">
             <h2>Projects</h2>
+            <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+                <button class="project-filter" type="button" data-project-filter="all" aria-controls="mini-projects" aria-pressed="true">All</button>
+                <button class="project-filter" type="button" data-project-filter="research" aria-controls="mini-projects" aria-pressed="false">Research projects</button>
+                <button class="project-filter" type="button" data-project-filter="demo" aria-controls="mini-projects" aria-pressed="false">Interactive demos</button>
+            </div>
+            <p class="sr-only" id="project-filter-status" role="status"></p>
             <div class="projects-grid" id="mini-projects">
-                <a class="project-link" href="#breastCancerModal" aria-haspopup="dialog">
+                <a class="project-link" data-project-type="research" href="#breastCancerModal" aria-haspopup="dialog">
                     <h3>Breast Cancer Classification <span aria-hidden="true">→</span></h3>
                     <p>A neural network benchmark on the Wisconsin Diagnostic Breast Cancer dataset, with analysis of classification errors.</p>
                 </a>
-                <a class="project-link" href="research/bike-demand-intervals.html">
+                <a class="project-link" data-project-type="research" href="research/bike-demand-intervals.html">
                     <h3>Bike Demand Under Seasonal Shift <span aria-hidden="true">→</span></h3>
                     <p>Evaluate hourly demand prediction and interval coverage across weather and commute conditions.</p>
                 </a>
-                <a class="project-link" href="research/bank-marketing-drift.html">
+                <a class="project-link" data-project-type="research" href="research/bank-marketing-drift.html">
                     <h3>Bank Marketing Under Distribution Shift <span aria-hidden="true">→</span></h3>
                     <p>Measure probability drift and how post-call data affects model scores.</p>
                 </a>
-                <a class="project-link" href="research/retail-segments.html">
+                <a class="project-link" data-project-type="research" href="research/retail-segments.html">
                     <h3>Do Retail Segments Predict Repeat Purchasing? <span aria-hidden="true">→</span></h3>
                     <p>Test customer cluster stability and compare ways to rank 90-day repeat purchases.</p>
                 </a>
-                <a class="project-link" href="research/email-network.html">
+                <a class="project-link" data-project-type="research" href="research/email-network.html">
                     <h3>What Can an Email Network Reveal? <span aria-hidden="true">→</span></h3>
                     <p>Compare graph communities with departments and test link recovery with harder examples.</p>
                 </a>
-                <a class="project-link" href="research/job-training-effects.html">
+                <a class="project-link" data-project-type="research" href="research/job-training-effects.html">
                     <h3>Can Survey Controls Recover a Training Effect? <span aria-hidden="true">→</span></h3>
                     <p>Compare observational adjustment with a randomized benchmark for earnings.</p>
                 </a>
-                <a class="project-link" href="mini-projects/csv-quicklook/index.html">
+                <a class="project-link" data-project-type="demo" href="mini-projects/csv-quicklook/index.html">
                     <h3>CSV Quicklook <span aria-hidden="true">→</span></h3>
                     <p>Inspect a CSV for missing cells and search or sort its rows.</p>
                 </a>
-                <a class="project-link" href="mini-projects/dice-roll-lab/index.html">
+                <a class="project-link" data-project-type="demo" href="mini-projects/dice-roll-lab/index.html">
                     <h3>Dice Roll Lab <span aria-hidden="true">→</span></h3>
                     <p>Compare simulated dice rolls with their exact probabilities.</p>
                 </a>
-                <a class="project-link" href="mini-projects/outlier-explorer/index.html">
+                <a class="project-link" data-project-type="demo" href="mini-projects/outlier-explorer/index.html">
                     <h3>Outlier Explorer <span aria-hidden="true">→</span></h3>
                     <p>Build a box plot and flag potential outliers using the IQR rule.</p>
                 </a>
@@ -1367,6 +1418,27 @@ accuracy = accuracy_score(y_test, y_pred)
             }
         });
         window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 100), { passive: true });
+
+        const filters = document.querySelector('.project-filters');
+        const filterButtons = filters.querySelectorAll('[data-project-filter]');
+        const projectCards = document.querySelectorAll('[data-project-type]');
+        const filterStatus = document.querySelector('#project-filter-status');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.dataset.projectFilter;
+                filterButtons.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+
+                let shown = 0;
+                for (const card of projectCards) {
+                    const matches = category === 'all' || card.dataset.projectType === category;
+                    card.hidden = !matches;
+                    if (matches) shown += 1;
+                }
+                filterStatus.textContent = `${shown} projects shown.`;
+            });
+        });
+        filters.hidden = false;
 
         studyLink.addEventListener('click', event => {
             event.preventDefault();
