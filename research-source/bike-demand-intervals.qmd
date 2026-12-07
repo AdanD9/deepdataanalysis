@@ -62,4 +62,4 @@ The fixed-radius interval had the lowest overall interval score. Calibrated quan
 
 - [Seoul Bike Sharing Demand dataset, UCI Machine Learning Repository](https://doi.org/10.24432/C5F62R)
 - [Romano, Patterson, and Candès, *Conformalized Quantile Regression*](https://arxiv.org/abs/1905.03222)
-- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

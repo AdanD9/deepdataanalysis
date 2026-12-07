@@ -71,4 +71,4 @@ Recency alone separates repeat rates, from 75.6% in the most recent quartile to 
 ## Sources and reproduction
 
 - [Chen, Online Retail dataset, UCI Machine Learning Repository](https://doi.org/10.24432/C5BW33)
-- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

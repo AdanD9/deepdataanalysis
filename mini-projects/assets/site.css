@@ -29,49 +29,9 @@ button, select { cursor: pointer; }
   text-wrap: balance;
 }
 .hero p { margin-top: 1rem; color: var(--muted); max-width: 52ch; font-size: clamp(1rem, 2vw, 1.2rem); }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; }
-.project-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  overflow: hidden;
-  text-decoration: none;
-  background: var(--white);
-  transition: border-color 150ms ease, transform 150ms ease;
-}
-.project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-.card-copy { padding: 1.1rem 1.25rem 1.3rem; }
-.card-copy h2 { display: flex; justify-content: space-between; gap: .8rem; font-size: 1.22rem; line-height: 1.25; }
-.card-copy p { margin-top: .42rem; color: var(--muted); }
-.project-card:focus-visible { outline-offset: 4px; }
-
 .csv { --wash: #dbe9eb; --accent: #234653; }
 .dice { --wash: #f0dfd5; --accent: #67371f; }
 .outliers { --wash: #e7e0ef; --accent: #4e3a69; }
-.card-art { height: 9rem; background: var(--wash); color: var(--accent); display: grid; place-content: center; }
-.csv-art { grid-template-columns: repeat(3, 2.95rem); gap: 3px; }
-.csv-art span { background: var(--white); height: 1.15rem; border-radius: .15rem; border: 1px solid #70909a; }
-.csv-art span:nth-child(-n+3) { background: var(--accent); border-color: var(--accent); height: .8rem; }
-.dice-art, .outlier-art { grid-auto-flow: column; gap: .4rem; }
-.dice-art span {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  font: 2.9rem/1 "Segoe UI Symbol", sans-serif;
-}
-.outlier-art span {
-  display: inline-block;
-  width: 6.8rem;
-  height: 2rem;
-  background: var(--white);
-  border: 2px solid var(--accent);
-  border-radius: .25rem;
-  position: relative;
-}
-.outlier-art span::after { content: ""; position: absolute; left: 46%; height: 100%; border-left: 3px solid var(--accent); }
-.outlier-art i { width: .55rem; height: .55rem; border-radius: 50%; align-self: center; margin-left: 1rem; background: var(--accent); }
 
 .tool-shell { width: min(100% - 2.5rem, 61rem); padding-top: clamp(1.3rem, 5vw, 3.2rem); }
 .back { display: inline-block; margin-bottom: 1.8rem; color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
@@ -155,9 +115,5 @@ th .sort-button {
 
 @media (max-width: 32rem) {
   .shell { width: calc(100% - 1.5rem); }
-  .stack, .project-grid { gap: .75rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-card { transition: none; }
-  .project-card:hover { transform: none; }
+  .stack { gap: .75rem; }
 }

@@ -65,4 +65,4 @@ Logistic regression led the eligible models on both ranking and probability loss
 ## Sources and reproduction
 
 - [Moro, Rita, and Cortez, Bank Marketing dataset](https://doi.org/10.24432/C5K306)
-- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

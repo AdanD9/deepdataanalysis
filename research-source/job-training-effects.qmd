@@ -68,4 +68,4 @@ Measured balance improved substantially. The observational result still relies o
 - Dehejia and Wahba (1999). *Causal Effects in Non-Experimental Studies: Reevaluating the Evaluation of Training Programs*. Journal of the American Statistical Association 94(448), 1053–1062.
 - Dehejia and Wahba (2002). *Propensity Score Matching Methods for Nonexperimental Causal Studies*. Review of Economics and Statistics 84(1), 151–161. [NBER working paper](https://doi.org/10.3386/w6829)
 - LaLonde (1986). *Evaluating the Econometric Evaluations of Training Programs*. American Economic Review 76(4), 604–620.
-- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

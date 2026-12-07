@@ -66,4 +66,4 @@ Adamic–Adar's average precision fell by 6.3 percentage points when the negativ
 
 - [Stanford Network Analysis Project, email-Eu-core](https://snap.stanford.edu/data/email-Eu-core.html)
 - [Blondel and colleagues, *Fast unfolding of communities in large networks*](https://arxiv.org/abs/0803.0476)
-- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)
+- [Analysis code, document source, and reproduction instructions](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

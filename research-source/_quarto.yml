@@ -3,7 +3,6 @@ project:
   output-dir: _site
   lib-dir: site_libs
   render:
-    - index.qmd
     - bike-demand-intervals.qmd
     - bank-marketing-drift.qmd
     - retail-segments.qmd

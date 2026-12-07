@@ -55,10 +55,6 @@ main figure figcaption { color: var(--publication-quiet); font-size: .9rem; }
 .research-table th, .research-table td { padding: .5rem .65rem; border-bottom: 1px solid var(--publication-border); text-align: left; }
 .research-table th { background: #eaf0ee; }
 .research-table th:first-child, .research-table td:first-child { min-width: 7rem; }
-.study-list { display: grid; gap: .75rem; margin-block: 1.3rem; }
-.study-entry { padding: 1.1rem 1.25rem; border: 1px solid var(--publication-border); border-radius: .65rem; background: white; }
-.study-list h2 { margin: 0 0 .3rem; border: 0; padding: 0; font-size: 1.25rem; }
-.study-list p { margin: 0; color: var(--publication-quiet); }
 pre { max-width: 100%; }
 
 @media (max-width: 575px) {
