@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare simulated and exact probabilities for dice rolls.">
+  <meta name="description" content="Roll interactive dice and compare simulated and exact probabilities.">
   <title>Dice Roll Lab</title>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="dice-table.css">
   <script defer src="dice-math.js"></script>
   <script defer src="dice.js"></script>
+  <script defer src="dice-table.js"></script>
 </head>
 <body class="dice">
   <main class="shell tool-shell">
@@ -17,7 +19,29 @@
       <p>With two dice, seven comes up more often than two. Try one, two, or three dice and see how your rolls compare with the exact odds.</p>
     </header>
     <a class="math-shortcut" href="../../math/dice-roll-lab.html">Math &amp; interactive plots</a>
-    <section class="panel stack" aria-label="Dice simulator">
+    <section class="panel stack dice-table" aria-labelledby="dice-table-heading">
+      <div class="row between">
+        <h2 id="dice-table-heading">Roll the dice</h2>
+        <label class="dice-count" for="table-count">Dice on the tray
+          <select id="table-count">
+            <option value="1">1 die</option>
+            <option value="2" selected>2 dice</option>
+            <option value="3">3 dice</option>
+          </select>
+        </label>
+      </div>
+      <div class="dice-tray" id="dice-tray" role="group" aria-label="Interactive dice"></div>
+      <div class="row between dice-table-actions">
+        <button class="button primary" id="roll-dice" type="button">Roll all dice</button>
+        <div class="dice-readout" role="status" aria-atomic="true">
+          <span id="table-faces" class="muted"></span>
+          <span class="dice-total">Total <strong id="table-total"></strong></span>
+        </div>
+      </div>
+      <p class="result-note">Select an individual die to reroll it.</p>
+    </section>
+    <section class="panel stack" aria-labelledby="simulation-heading">
+      <h2 id="simulation-heading">Probability simulation</h2>
       <form id="simulation" class="stack">
         <div class="form-grid">
           <label class="field">Dice per roll
