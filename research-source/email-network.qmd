@@ -1,0 +1,69 @@
+---
+title: "What Can an Email Network Reveal?"
+subtitle: "Community recovery and a hard-negative test for link prediction."
+author: "Adan D9"
+date: 2026-12-06
+jupyter: python3
+---
+
+## Abstract
+
+Using an anonymized email network from a research institution, I evaluate how well communities inferred from the graph match documented departments. At the highest Louvain resolution tested, median adjusted mutual information was 0.649, while permuted department labels produced values near zero. Adamic–Adar led the edge-recovery comparison, with mean average precision of 0.941 against uniform nonedges and 0.878 against two-hop nonedges.
+
+## Data and graph construction
+
+The Stanford Network Analysis Project dataset contains 1,005 people, 25,571 directed links, and 42 department labels. A directed link indicates that one individual sent another at least one email. I combine both directions into an undirected edge, remove self-links, and retain all labeled nodes. The result has 16,064 unique edges. This projection discards direction, communication volume, and time.
+
+```{python}
+from matplotlib import pyplot as plt
+from studies import network
+from studies.shared import table
+
+communities, links, runs, graph = network.analyze()
+```
+
+## Do graph communities match departments?
+
+I run Louvain at resolutions 0.5, 1, 1.5, and 2 with eight seeds per setting. Whole-graph modularity is recalculated at resolution 1 for every partition, providing a common scale. Adjusted mutual information (AMI) measures the agreement between the inferred clusters and the recorded departments with a chance adjustment. Permuting department labels preserves the department size distribution and gives a reference for chance alignment.
+
+```{python}
+#| output: asis
+table(communities, "Community diagnostics")
+```
+
+```{python}
+#| label: fig-email-communities
+#| fig-cap: "Department alignment by Louvain resolution. Ranges span the eight seeded fits."
+#| fig-alt: "Median agreement with departments increases from 0.30 to 0.65 across the resolution grid. Agreement with permuted labels stays close to zero."
+network.plot_communities(runs)
+plt.show()
+```
+
+Resolution 1 had the highest median common-scale modularity among the settings tested. Resolution 2 aligned more closely with the departments and yielded a median of 43 communities. A partition can explain the edges well while combining departments that exchange many emails.
+
+## Recovering withheld edges
+
+Six seeded experiments hide 20% of the undirected edges, or 3,212 links per run. The remaining edges supply every feature. Scores use common neighbors, Jaccard overlap, Adamic–Adar, or the product of node degrees. Each experiment pairs the same withheld edges with two alternative negative sets of equal size. One set samples uniformly from pairs with no observed edge. The other samples from nonedges that share a neighbor in the training graph, excluding all positives in the original graph.
+
+```{python}
+#| output: asis
+table(links, "Link prediction by negative sampling design")
+```
+
+```{python}
+#| label: fig-email-links
+#| fig-cap: "Edge-recovery performance under two negative sampling designs. Error bars show one standard deviation across splits."
+#| fig-alt: "Average precision decreases for all four methods with two-hop nonedges. Adamic–Adar leads both conditions."
+network.plot_links(links)
+plt.show()
+```
+
+## Interpretation
+
+Adamic–Adar's average precision fell by 6.3 percentage points when the negative examples shared a neighbor. Degree product fell by 12.2 points. The candidate set therefore changes how impressive the same score appears. These balanced tests measure recovery of already-observed links hidden from a static snapshot. Real network candidate pairs have a different base rate, and the data contain no timestamps for measuring future-link performance.
+
+## Sources and reproduction
+
+- [Stanford Network Analysis Project, email-Eu-core](https://snap.stanford.edu/data/email-Eu-core.html)
+- [Blondel and colleagues, *Fast unfolding of communities in large networks*](https://arxiv.org/abs/0803.0476)
+- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

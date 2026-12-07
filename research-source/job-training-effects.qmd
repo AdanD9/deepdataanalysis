@@ -1,0 +1,71 @@
+---
+title: "Can Survey Controls Recover a Training Effect?"
+subtitle: "A randomized benchmark for observational estimates of 1978 earnings."
+author: "Adan D9"
+date: 2026-12-06
+jupyter: python3
+---
+
+## Abstract
+
+The National Supported Work experiment provides a benchmark for estimating a job-training effect. Replacing the randomized controls with a survey comparison group changes the unadjusted earnings contrast from +$1,794 to −$635. Cross-fitted augmented weighting raises the observational estimate to +$1,100. Its uncertainty, remaining imbalance, and effective sample size make the result substantially less conclusive than the randomized comparison.
+
+## Data and target
+
+I use the Dehejia–Wahba subset with pre-program earnings measured in 1974 and 1975. It includes 185 treated men and 260 randomized controls. I hold the same treated participants fixed and construct an observational comparison with 429 controls from the CPS3 survey subset. The outcome is reported earnings in 1978 in the dataset's dollars. The observational target is the average effect among the treated participants, under conditional comparability and overlap.
+
+## Methods
+
+The experimental benchmark is the difference in mean earnings between the two randomized arms in this subset. For the observational comparison I start with the raw difference, then fit a model for untreated earnings, and finally use augmented weighting. Five stratified folds provide out-of-fold estimates from logistic regression for sample membership and ridge regression among survey controls for earnings. Both models use age, education, demographic fields, and pre-program earnings. Earnings inputs use a log-one-plus transform and indicators for zero earnings.
+
+Augmented weighting compares the mean untreated-model residual in the treated group with a weighted mean residual in the controls. Control weights use the odds of treated-sample membership, normalized to sum to one. I cap control propensities in a sensitivity analysis and report the effective control sample size (the squared sum of weights divided by the sum of squared weights). Standardized mean differences use the original pooled standard deviation before and after weighting.
+
+```{python}
+#| output: asis
+from matplotlib import pyplot as plt
+from studies import causal
+from studies.shared import table
+
+effects, sensitivity, balance, propensity, treatment = causal.analyze()
+table(effects, "Earnings estimates and intervals", digits=0)
+```
+
+The reported intervals use approximate normal standard errors. The observational augmented interval reflects residual variation with the fitted predictions and weights held fixed. The regression-only row presents a point estimate.
+
+## Overlap and balance
+
+```{python}
+#| label: fig-training-overlap
+#| fig-cap: "Out-of-fold propensity distributions for the observational comparison."
+#| fig-alt: "Survey controls concentrate at lower propensity scores than treated participants. Some scores overlap, with visibly different distributions."
+causal.plot_overlap(propensity, treatment)
+plt.show()
+```
+
+```{python}
+#| output: asis
+table(balance, "Covariate balance")
+table(sensitivity, "Weight capping sensitivity")
+```
+
+```{python}
+#| label: fig-training-balance
+#| fig-cap: "Covariate balance before and after augmented weighting. Shading marks absolute standardized differences up to 0.10."
+#| fig-alt: "Weighting sharply reduces the largest standardized differences. Age and 1975 earnings remain slightly above 0.10 in magnitude."
+causal.plot_balance(balance)
+plt.show()
+```
+
+## Interpretation
+
+The augmented estimate falls $694 below the randomized benchmark and has an approximate interval from −$612 to +$2,813. At the primary cap, 429 controls contribute the equivalent of roughly 70 evenly weighted controls. Capping more aggressively at 0.50 raised effective sample size to 145 and worsened the largest absolute imbalance from 0.105 to 0.337. Monitoring both quantities matters because a cap can reduce weight concentration while changing who the control group represents.
+
+Measured balance improved substantially. The observational result still relies on survey controls representing what would have happened to treated participants without the program, conditional on recorded covariates. Agreement on a single historical benchmark cannot establish that assumption in other samples or programs.
+
+## Sources and reproduction
+
+- [Dehejia, National Supported Work and comparison data with citation and license notes](https://users.nber.org/~rdehejia/nswdata2.html)
+- Dehejia and Wahba (1999). *Causal Effects in Non-Experimental Studies: Reevaluating the Evaluation of Training Programs*. Journal of the American Statistical Association 94(448), 1053–1062.
+- Dehejia and Wahba (2002). *Propensity Score Matching Methods for Nonexperimental Causal Studies*. Review of Economics and Statistics 84(1), 151–161. [NBER working paper](https://doi.org/10.3386/w6829)
+- LaLonde (1986). *Evaluating the Econometric Evaluations of Training Programs*. American Economic Review 76(4), 604–620.
+- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

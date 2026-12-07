@@ -46,20 +46,14 @@ button, select { cursor: pointer; }
 .card-copy p { margin-top: .42rem; color: var(--muted); }
 .project-card:focus-visible { outline-offset: 4px; }
 
-.contrast { --wash: #e5ead2; --accent: #384524; }
 .csv { --wash: #dbe9eb; --accent: #234653; }
 .dice { --wash: #f0dfd5; --accent: #67371f; }
 .outliers { --wash: #e7e0ef; --accent: #4e3a69; }
-.split { --wash: #f2e6bf; --accent: #5b471a; }
 .card-art { height: 9rem; background: var(--wash); color: var(--accent); display: grid; place-content: center; }
-.contrast-art { grid-auto-flow: column; }
-.contrast-art span { padding: .45rem 1rem; font: 2.75rem Georgia, serif; border: 1px solid var(--accent); }
-.contrast-art span:first-child { background: var(--accent); color: var(--wash); border-radius: .5rem 0 0 .5rem; }
-.contrast-art span:last-child { border-radius: 0 .5rem .5rem 0; }
 .csv-art { grid-template-columns: repeat(3, 2.95rem); gap: 3px; }
 .csv-art span { background: var(--white); height: 1.15rem; border-radius: .15rem; border: 1px solid #70909a; }
 .csv-art span:nth-child(-n+3) { background: var(--accent); border-color: var(--accent); height: .8rem; }
-.dice-art, .outlier-art, .split-art { grid-auto-flow: column; gap: .4rem; }
+.dice-art, .outlier-art { grid-auto-flow: column; gap: .4rem; }
 .dice-art span {
   display: grid;
   place-items: center;
@@ -78,17 +72,6 @@ button, select { cursor: pointer; }
 }
 .outlier-art span::after { content: ""; position: absolute; left: 46%; height: 100%; border-left: 3px solid var(--accent); }
 .outlier-art i { width: .55rem; height: .55rem; border-radius: 50%; align-self: center; margin-left: 1rem; background: var(--accent); }
-.split-art span:first-child { background: var(--accent); color: var(--white); }
-.split-art span {
-  display: grid;
-  place-items: center;
-  width: 2.45rem;
-  height: 3.15rem;
-  border: 1px solid #988245;
-  border-radius: .4rem;
-  background: var(--white);
-  font: 1.4rem Georgia, serif;
-}
 
 .tool-shell { width: min(100% - 2.5rem, 61rem); padding-top: clamp(1.3rem, 5vw, 3.2rem); }
 .back { display: inline-block; margin-bottom: 1.8rem; color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
@@ -150,13 +133,6 @@ th .sort-button {
 }
 .csv td { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 5rem; max-width: 25rem; }
 
-.color-field { display: grid; grid-template-columns: 3rem 1fr; gap: .45rem; }
-.color-field input[type="color"] { padding: .2rem; width: 100%; height: 100%; cursor: pointer; border: 1px solid #a5a196; border-radius: .45rem; background: var(--white); }
-.contrast-preview { display: grid; align-content: end; min-height: 12rem; gap: .35rem; border-radius: .6rem; padding: 1.4rem; border: 1px solid var(--line); }
-.contrast-preview strong { font: 500 clamp(2rem, 6vw, 3.5rem)/1 Georgia, serif; }
-.check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .6rem; }
-.check-grid p { background: var(--wash); border-radius: .5rem; padding: .5rem .75rem; font-size: .92rem; }
-.check-grid strong { display: block; font-size: 1.1rem; }
 
 .probability-table { table-layout: fixed; font-variant-numeric: tabular-nums; }
 .probability-table thead th:first-child { width: 3.4rem; }
@@ -176,9 +152,6 @@ th .sort-button {
 .outlier-values { overflow-wrap: anywhere; }
 .outliers .stats dd { overflow-wrap: anywhere; }
 .grow { flex: 1 1 14rem; }
-.split-summary { background: var(--wash); border-radius: .65rem; padding: 1rem; }
-.split-summary h2 { font-size: 1.15rem; }
-.split-summary p { margin-top: .42rem; font-size: 1.2rem; }
 
 @media (max-width: 32rem) {
   .shell { width: calc(100% - 1.5rem); }

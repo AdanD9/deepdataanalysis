@@ -1,0 +1,65 @@
+---
+title: "Bike Demand Under Seasonal Shift"
+subtitle: "A chronological evaluation of prediction intervals for Seoul's bike-sharing system."
+author: "Adan D9"
+date: 2026-12-06
+jupyter: python3
+---
+
+## Abstract
+
+This study asks how accurately a model can estimate hourly bike rentals and quantify its uncertainty as the season changes. On 1,937 operating hours in the autumn holdout, a boosted median model reduced mean absolute error from 573 to 240 rentals per hour. A fixed-radius interval covered 92.2% of observations overall and 69.4% during weekday commute hours. Aggregate coverage would have concealed that difference.
+
+## Data and evaluation
+
+The UCI dataset includes 8,760 hourly observations from December 2017 through November 2018. I excluded scheduled or recorded non-operating hours and kept the remaining observations in chronological order. The predictors use calendar fields and contemporaneous weather. This evaluates demand conditional on weather measured for the same hour. A day-ahead implementation would need archived forecasts to measure the effect of weather forecast errors.
+
+```{python}
+#| output: asis
+from matplotlib import pyplot as plt
+from studies import bikes
+from studies.shared import table
+
+periods, errors, diagnostics, test, point, intervals = bikes.analyze()
+table(periods, "Chronological splits")
+```
+
+## Methods
+
+The baseline predicts the historical median for each weekday and hour. Histogram gradient boosting estimates the median, fifth percentile, and 95th percentile using only the fit period. For the fixed-radius interval I use the finite-sample 90th percentile of absolute median errors on the calibration period. For calibrated quantiles I expand the raw bands using the same rank on their quantile residuals, with a minimum expansion of zero. Predictions and interval endpoints respect the nonnegative outcome.
+
+Coverage is the fraction of actual counts inside a band. Mean width measures how much uncertainty the band presents, and the interval score adds a penalty for misses, scaled by how far the count lies outside the band. Lower width at equal coverage and lower interval score are preferable. The nominal 90% level is a target. Autumn weather and serial dependence make exchangeability between the calibration and evaluation hours doubtful.
+
+## Results
+
+```{python}
+#| output: asis
+table(errors, "Point prediction errors", digits=1)
+table(diagnostics, "Interval diagnostics", digits=1)
+```
+
+```{python}
+#| label: fig-bike-week
+#| fig-cap: "A calendar week from the autumn holdout. The shaded band is the calibrated quantile interval. Gaps denote non-operating hours."
+#| fig-alt: "Hourly demand and boosted median are plotted over October 1 through 7. Several high weekday demand spikes extend above the shaded interval."
+bikes.plot_week(test, point, intervals)
+plt.show()
+```
+
+```{python}
+#| label: fig-bike-coverage
+#| fig-cap: "Coverage varies across weather and commute conditions. Weekday rush hours are 7–9 a.m. and 4–7 p.m."
+#| fig-alt: "Across all interval methods coverage is lowest at weekday rush hours. The fixed-radius interval reaches 92 percent overall and 69 percent at rush hours."
+bikes.plot_coverage(diagnostics)
+plt.show()
+```
+
+## Interpretation
+
+The fixed-radius interval had the lowest overall interval score. Calibrated quantiles were narrower and scored better in precipitation, a subset of 136 operating hours. Both calibrated methods undercovered commute hours, with the quantile band covering only 55.9% despite being wider on average within that subset. An operational evaluation should dedicate calibration and monitoring to commute periods and use multiple seasons and station-level observations. Rentals also measure fulfilled rides and can understate demand when bikes are unavailable.
+
+## Sources and reproduction
+
+- [Seoul Bike Sharing Demand dataset, UCI Machine Learning Repository](https://doi.org/10.24432/C5F62R)
+- [Romano, Patterson, and Candès, *Conformalized Quantile Regression*](https://arxiv.org/abs/1905.03222)
+- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

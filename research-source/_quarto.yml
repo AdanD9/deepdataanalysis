@@ -1,0 +1,31 @@
+project:
+  type: default
+  output-dir: _site
+  lib-dir: site_libs
+  render:
+    - index.qmd
+    - bike-demand-intervals.qmd
+    - bank-marketing-drift.qmd
+    - retail-segments.qmd
+    - email-network.qmd
+    - job-training-effects.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: publications.css
+    include-before-body: publication-nav.html
+    toc: true
+    toc-title: On this page
+    title-block-style: default
+    code-fold: true
+    code-summary: Show Python
+    code-copy: true
+    fig-format: png
+    fig-dpi: 135
+    link-external-icon: false
+
+execute:
+  echo: true
+  warning: false
+  error: false

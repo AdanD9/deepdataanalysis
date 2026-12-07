@@ -1,0 +1,74 @@
+---
+title: "Do Retail Segments Predict Repeat Purchasing?"
+subtitle: "Clustering stability and a 90-day test on UCI Online Retail transactions."
+author: "Adan D9"
+date: 2026-12-06
+jupyter: python3
+---
+
+## Abstract
+
+Clustering identified two reproducible groups among 3,317 retail customers. In the following 90 days, 80.8% of customers in the historically higher-spending segment returned, compared with 42.9% in the other segment. I compare that segmentation with rankings based on individual purchase history to see whether the gains in interpretability justify the loss of detail.
+
+## Data and evaluation
+
+The UCI Online Retail file contains 541,909 invoice lines from one UK non-store retailer. I retained positive-quantity, positive-price, non-cancellation lines with a customer ID and invoice date. The result was 397,884 lines across the archive. Monetary value in this study means gross purchases recorded on those lines. It excludes refunds and cannot be interpreted as net revenue or margin.
+
+The profile date is September 1, 2011. Each known customer is summarized using purchases strictly before that date. I then record whether each customer bought again in the next 90 days. Customers first seen in the evaluation period do not enter this comparison.
+
+```{python}
+from matplotlib import pyplot as plt
+from studies import retail
+from studies.shared import table
+
+comparison, segments, recency, rankings, profiles, k, retained, lines = retail.analyze()
+```
+
+## Methods
+
+Profiles use recency in days, the number of distinct invoices, and gross spend. I apply log-one-plus and robust scaling, then compare K-means solutions from two to six clusters. The selected solution maximizes silhouette on a fixed random sample of historical profiles. Only pre-cutoff purchases enter that choice.
+
+To test stability, I rerun the full scaling and clustering pipeline on ten 75% subsamples. Each fitted pipeline labels all profiles, and I compare its assignment against the full-data fit using the adjusted Rand index. This measures sensitivity to fitting on a subset of the observed customers at this retailer.
+
+## Segmentation results
+
+```{python}
+#| output: asis
+table(comparison, "Cluster quality and stability")
+table(segments, "Customer segments", digits=1)
+```
+
+```{python}
+#| label: fig-retail-profile
+#| fig-cap: "Historical customer profiles, projected onto recency and gross spend. The clustering also uses invoice frequency."
+#| fig-alt: "A scatter plot shows lower-spending customers spread over longer recency and higher-spending customers concentrated closer to the profile date."
+retail.plot_profiles(profiles)
+plt.show()
+```
+
+The two-cluster solution had the best silhouette, 0.449, and a median adjusted Rand index of 0.982. The higher-spending segment recorded a median of five historical invoices and a last purchase 23 days before the cutoff. In the other segment the medians were one invoice and 114 days.
+
+## Follow-up behavior
+
+```{python}
+#| output: asis
+table(recency, "Repeat purchasing by recency", digits=1)
+table(rankings, "Follow-up ranking comparison")
+```
+
+```{python}
+#| label: fig-retail-repeat
+#| fig-cap: "Observed 90-day repeat rates. Wilson intervals treat customers within each assigned segment as independent."
+#| fig-alt: "The repeat rate is approximately 43 percent for segment one and 81 percent for segment two, with a portfolio-wide rate between them."
+retail.plot_repeat(segments, profiles["Repeat"].mean())
+plt.show()
+```
+
+## Interpretation
+
+Recency alone separates repeat rates, from 75.6% in the most recent quartile to 34.1% in the least recent. Historical invoice count gives the best ranking, with average precision of 0.762 compared with 0.686 for segment membership. Clustering is useful for describing the customer base. For ranking customers by repeat-purchase likelihood in this holdout, invoice count retains more information. Establishing whether outreach changes purchase behavior would require an experiment.
+
+## Sources and reproduction
+
+- [Chen, Online Retail dataset, UCI Machine Learning Repository](https://doi.org/10.24432/C5BW33)
+- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)

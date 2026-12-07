@@ -1,0 +1,68 @@
+---
+title: "Bank Marketing Under Distribution Shift"
+subtitle: "A date-ordered benchmark for pre-call ranking, probability calibration, and leakage."
+author: "Adan D9"
+date: 2026-12-06
+jupyter: python3
+---
+
+## Abstract
+
+I compare two models for ranking bank marketing records before a phone call. In the last quarter of 41,188 date-ordered records, the subscription rate reached 25.8%, compared with 4.7% during training. Logistic regression achieved 0.370 average precision and 38.0% precision in the top fifth of the test records. Adding the completed call's duration to boosting raised average precision to 0.491, an improvement that would be unavailable at the pre-call decision.
+
+## Data and evaluation
+
+The UCI Bank Marketing archive provides a date-ordered file of historical phone contacts in Portugal. I preserve that order and split the first 55% for fitting, the next 20% for probability calibration, and the last 25% for evaluation. The file omits exact timestamps and customer identifiers. The split tests performance on later records, with possible repeat contacts from the same customer.
+
+```{python}
+#| output: asis
+from matplotlib import pyplot as plt
+from studies import bank
+from studies.shared import table
+
+periods, metrics, y, predictions, slope = bank.analyze()
+table(periods, "Contact windows and subscription rates", digits=2)
+```
+
+## Methods
+
+Each main model excludes call duration, subtracts the current contact from the campaign count, and separates the previous-contact sentinel into its own indicator. Contact scheduling and economic fields are treated as known before calling. Exact field release times and revision histories are unavailable in this extract.
+
+I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. An intercept-only update shifts boosted log-odds until the mean probability matches the middle window's prevalence. A second boosted fit includes duration solely to measure the effect of access to a post-call field.
+
+Average precision and top-20% precision measure ranking. Brier score and log loss measure probability errors. The constant model's top-20% precision is the expected rate from a random selection. For other methods, ties in the ranked list use original record order.
+
+## Results
+
+```{python}
+#| output: asis
+table(metrics, "Ranking and probability scores")
+print(f"Unconstrained sigmoid calibration slope on the middle window: {slope:.3f}")
+```
+
+```{python}
+#| label: fig-bank-calibration
+#| fig-cap: "Reliability curves use equal-count bins, with repeated score thresholds combined."
+#| fig-alt: "The probability curves differ materially from the identity line. The intercept update raises boosted scores but still underestimates the held-out subscription rate on average."
+bank.plot_calibration(y, predictions)
+plt.show()
+```
+
+```{python}
+#| label: fig-bank-capture
+#| fig-cap: "The dashed diagonal represents random ranking. The vertical marker shows the 20% outreach budget."
+#| fig-alt: "The duration ablation captures more subscribers than the pre-call models early in the ranking. Logistic regression leads the eligible boosting model."
+bank.plot_capture(y, predictions)
+plt.show()
+```
+
+## Interpretation
+
+The intercept update improved boosting's Brier score from 0.235 to 0.216 while preserving ranks. Its average probability reached 10.3% on test, far below the actual 25.8%. The negative slope in an unconstrained calibration fit exposed a ranking reversal on the middle window. I kept that fit as a diagnostic and used the order-preserving intercept update in the comparison.
+
+Logistic regression led the eligible models on both ranking and probability loss in this holdout. Its average score of 38.7% still overestimated subscription prevalence, so threshold decisions would need fresh labeled data. These results compare historical prediction strategies. Incremental subscriptions from making a call would require an experiment with an uncontacted group.
+
+## Sources and reproduction
+
+- [Moro, Rita, and Cortez, Bank Marketing dataset](https://doi.org/10.24432/C5K306)
+- [Download the Quarto source and view the analysis code](https://github.com/AdanD9/deepdataanalysis/tree/main/research-source)
