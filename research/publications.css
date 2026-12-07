@@ -29,6 +29,14 @@ body {
 
 .publication-nav a, main a { color: var(--publication-accent); text-underline-offset: .18em; }
 .publication-nav a { font-weight: 650; }
+.math-shortcut {
+  display: inline-block;
+  border: 1px solid #90ada7;
+  border-radius: .45rem;
+  padding: .5rem .75rem;
+  font-weight: 650;
+}
+.math-shortcut:hover { background: #edf4f1; }
 a:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid #276cc0; outline-offset: 3px; }
 
 #title-block-header { margin-bottom: 1.5rem; }

@@ -91,11 +91,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#can-you-see-the-departments-in-the-graph" id="toc-can-you-see-the-departments-in-the-graph" class="nav-link active" data-scroll-target="#can-you-see-the-departments-in-the-graph">Can you see the departments in the graph?</a></li>
   <li><a href="#data-and-graph-construction" id="toc-data-and-graph-construction" class="nav-link" data-scroll-target="#data-and-graph-construction">Data and graph construction</a></li>
   <li><a href="#do-graph-communities-match-departments" id="toc-do-graph-communities-match-departments" class="nav-link" data-scroll-target="#do-graph-communities-match-departments">Do graph communities match departments?</a></li>
   <li><a href="#recovering-withheld-edges" id="toc-recovering-withheld-edges" class="nav-link" data-scroll-target="#recovering-withheld-edges">Recovering withheld edges</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  <li><a href="#the-harder-comparison" id="toc-the-harder-comparison" class="nav-link" data-scroll-target="#the-harder-comparison">The harder comparison</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
 </nav>
@@ -139,14 +139,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="abstract" class="level2">
-<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
-<p>Using an anonymized email network from a research institution, I evaluate how well communities inferred from the graph match documented departments. At the highest Louvain resolution tested, median adjusted mutual information was 0.649, while permuted department labels produced values near zero. Adamic–Adar led the edge-recovery comparison, with mean average precision of 0.941 against uniform nonedges and 0.878 against two-hop nonedges.</p>
+<p><a href="../math/email-network.html" class="math-shortcut">Math &amp; interactive plots</a></p>
+<section id="can-you-see-the-departments-in-the-graph" class="level2">
+<h2 class="anchored" data-anchor-id="can-you-see-the-departments-in-the-graph">Can you see the departments in the graph?</h2>
+<p>I grouped people using their email connections, then checked the groups against the actual departments. At the finest setting I tested, agreement reached 0.649 on the adjusted mutual information scale. Shuffling the department labels brought it close to zero.</p>
 </section>
 <section id="data-and-graph-construction" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-graph-construction">Data and graph construction</h2>
 <p>The Stanford Network Analysis Project dataset contains 1,005 people, 25,571 directed links, and 42 department labels. A directed link indicates that one individual sent another at least one email. I combine both directions into an undirected edge, remove self-links, and retain all labeled nodes. The result has 16,064 unique edges. This projection discards direction, communication volume, and time.</p>
-<div id="e3030bf0" class="cell" data-execution_count="1">
+<div id="9a5f9c84" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show Python</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -330,9 +331,9 @@ Figure&nbsp;2: Edge-recovery performance under two negative sampling designs. Er
 </div>
 </div>
 </section>
-<section id="interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
-<p>Adamic–Adar’s average precision fell by 6.3 percentage points when the negative examples shared a neighbor. Degree product fell by 12.2 points. The candidate set therefore changes how impressive the same score appears. These balanced tests measure recovery of already-observed links hidden from a static snapshot. Real network candidate pairs have a different base rate, and the data contain no timestamps for measuring future-link performance.</p>
+<section id="the-harder-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="the-harder-comparison">The harder comparison</h2>
+<p>Adamic–Adar led both tests, but its average precision fell from 0.941 to 0.878 when the comparison pairs shared a neighbor. Degree product lost 12.2 percentage points. The two-hop pairs made it harder to tell a hidden edge from an unconnected pair.</p>
 </section>
 <section id="sources-and-reproduction" class="level2">
 <h2 class="anchored" data-anchor-id="sources-and-reproduction">Sources and reproduction</h2>

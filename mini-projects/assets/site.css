@@ -35,6 +35,8 @@ button, select { cursor: pointer; }
 
 .tool-shell { width: min(100% - 2.5rem, 61rem); padding-top: clamp(1.3rem, 5vw, 3.2rem); }
 .back { display: inline-block; margin-bottom: 1.8rem; color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
+.math-shortcut { display: inline-block; margin-bottom: 1rem; padding: .48rem .7rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--accent); font-weight: 650; }
+.math-shortcut:hover { background: var(--wash); }
 .tool-header { margin-bottom: 1.55rem; }
 .tool-header h1 { font-size: clamp(2.8rem, 8vw, 5rem); }
 .panel { padding: clamp(1rem, 2.8vw, 1.75rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--white); }

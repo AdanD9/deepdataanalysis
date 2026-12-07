@@ -6,9 +6,11 @@ date: 2026-12-06
 jupyter: python3
 ---
 
-## Abstract
+[Math & interactive plots](../math/job-training-effects.html){.math-shortcut}
 
-The National Supported Work experiment provides a benchmark for estimating a job-training effect. Replacing the randomized controls with a survey comparison group changes the unadjusted earnings contrast from +$1,794 to −$635. Cross-fitted augmented weighting raises the observational estimate to +$1,100. Its uncertainty, remaining imbalance, and effective sample size make the result substantially less conclusive than the randomized comparison.
+## The comparison group flipped the sign
+
+The randomized groups differed by +$1,794 in 1978 earnings. Using survey controls in place of the randomized controls changed the raw difference to −$635. After adjusting for who was in each group, I recovered part of the gap and got +$1,100.
 
 ## Data and target
 
@@ -56,11 +58,9 @@ causal.plot_balance(balance)
 plt.show()
 ```
 
-## Interpretation
+## How much did the weights change the comparison?
 
-The augmented estimate falls $694 below the randomized benchmark and has an approximate interval from −$612 to +$2,813. At the primary cap, 429 controls contribute the equivalent of roughly 70 evenly weighted controls. Capping more aggressively at 0.50 raised effective sample size to 145 and worsened the largest absolute imbalance from 0.105 to 0.337. Monitoring both quantities matters because a cap can reduce weight concentration while changing who the control group represents.
-
-Measured balance improved substantially. The observational result still relies on survey controls representing what would have happened to treated participants without the program, conditional on recorded covariates. Agreement on a single historical benchmark cannot establish that assumption in other samples or programs.
+With the main set of weights, 429 survey controls contributed about as much information as 70 evenly weighted controls. Capping propensities at 0.50 brought that effective count up to 145, while the largest balance gap grew from 0.105 to 0.337. Spreading out the weights bought a larger effective group at the cost of a poorer match on the recorded characteristics.
 
 ## Sources and reproduction
 

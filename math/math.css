@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  font: 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+  background: #fbfaf7;
+  color: #1b293a;
+  --quiet: #46596d;
+  --line: #d8e0e6;
+  --blue: #244b7d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+nav, main { width: min(100% - 2rem, 56rem); margin-inline: auto; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+a { color: var(--blue); font-weight: 650; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #276cc0; outline-offset: 3px; }
+main { padding-block: clamp(1.4rem, 4vw, 2.8rem) 3rem; }
+header { max-width: 46rem; margin-bottom: 1.45rem; }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font: 500 clamp(2.2rem, 6vw, 4.2rem)/1.04 Georgia, serif; letter-spacing: -.043em; text-wrap: balance; }
+header p { margin-top: .85rem; font-size: clamp(1rem, 2.3vw, 1.22rem); color: var(--quiet); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+.plot-panel { padding: clamp(.85rem, 2.5vw, 1.4rem); border: 1px solid var(--line); border-radius: .8rem; background: #fff; }
+.plot-controls { display: flex; flex-wrap: wrap; gap: .85rem 1rem; margin: .8rem 0 1rem; }
+.plot-controls > * { flex: 1 1 14rem; min-width: 0; }
+.plot-controls label { font-weight: 650; }
+select, input { display: block; width: 100%; font: inherit; color: inherit; }
+select { margin-top: .3rem; min-height: 2.5rem; padding: .35rem .55rem; border: 1px solid #8395a8; border-radius: .35rem; background: white; }
+input[type="range"] { margin: .6rem 0 .2rem; accent-color: var(--blue); cursor: pointer; min-height: 1.7rem; }
+output { color: var(--blue); font-variant-numeric: tabular-nums; margin-left: .35rem; }
+canvas { display: block; width: 100%; height: clamp(235px, 48vw, 345px); border: 1px solid var(--line); border-radius: .45rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .6rem 0 .25rem; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: .38rem; font-size: .9rem; }
+.swatch { width: .85rem; height: .65rem; border-radius: .12rem; background: var(--series-color); }
+.swatch.reference { height: 0; border-top: 2px dashed var(--series-color); background: transparent; }
+figcaption { color: var(--quiet); font-size: .91rem; }
+.result { margin-block: .7rem; padding: .55rem .7rem; background: #ecf2f7; border-radius: .4rem; font-weight: 650; }
+summary { cursor: pointer; font-weight: 650; }
+.table-scroll { overflow: auto; max-height: 18rem; margin-top: .5rem; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
+th, td { padding: .38rem .55rem; border-bottom: 1px solid var(--line); text-align: left; }
+th { background: #ecf2f7; }
+thead th { position: sticky; top: 0; }
+.methods { margin-top: 1.8rem; }
+.method { margin-top: .75rem; }
+.method p { margin-top: .3rem; }
+.formula {
+  font: 1rem/1.8 ui-monospace, Consolas, monospace;
+  padding: .48rem .7rem;
+  border-left: 3px solid #8ba9c3;
+  background: #eff3f5;
+  overflow-wrap: anywhere;
+}

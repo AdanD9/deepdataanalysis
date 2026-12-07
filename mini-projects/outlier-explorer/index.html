@@ -6,6 +6,7 @@
   <meta name="description" content="Build a box plot and check for potential outliers.">
   <title>Outlier Explorer</title>
   <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="outlier-math.js"></script>
   <script defer src="outliers.js"></script>
 </head>
 <body class="outliers">
@@ -13,8 +14,9 @@
     <a class="back" href="../../index.html#projects">← All projects</a>
     <header class="hero tool-header">
       <h1>Outlier Explorer</h1>
-      <p>See how quartiles describe a dataset and which values the 1.5× IQR rule flags.</p>
+      <p>Paste a list of numbers to see where the middle half falls and which values sit beyond the 1.5× IQR fences.</p>
     </header>
+    <a class="math-shortcut" href="../../math/outlier-explorer.html">Math &amp; interactive plots</a>
     <section class="panel stack" aria-label="Outlier calculator">
       <form id="analysis" class="stack">
         <label class="field">Values

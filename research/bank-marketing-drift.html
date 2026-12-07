@@ -91,11 +91,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#which-calls-would-i-make-first" id="toc-which-calls-would-i-make-first" class="nav-link active" data-scroll-target="#which-calls-would-i-make-first">Which calls would I make first?</a></li>
   <li><a href="#data-and-evaluation" id="toc-data-and-evaluation" class="nav-link" data-scroll-target="#data-and-evaluation">Data and evaluation</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  <li><a href="#ranking-and-calibration-told-different-stories" id="toc-ranking-and-calibration-told-different-stories" class="nav-link" data-scroll-target="#ranking-and-calibration-told-different-stories">Ranking and calibration told different stories</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
 </nav>
@@ -139,13 +139,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="abstract" class="level2">
-<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
-<p>I compare two models for ranking bank marketing records before a phone call. In the last quarter of 41,188 date-ordered records, the subscription rate reached 25.8%, compared with 4.7% during training. Logistic regression achieved 0.370 average precision and 38.0% precision in the top fifth of the test records. Adding the completed call’s duration to boosting raised average precision to 0.491, an improvement that would be unavailable at the pre-call decision.</p>
+<p><a href="../math/bank-marketing-drift.html" class="math-shortcut">Math &amp; interactive plots</a></p>
+<section id="which-calls-would-i-make-first" class="level2">
+<h2 class="anchored" data-anchor-id="which-calls-would-i-make-first">Which calls would I make first?</h2>
+<p>The subscription rate rose from 4.7% in training to 25.8% in the last quarter of 41,188 records. Logistic regression handled that jump better than boosting. In its top fifth of the test records, 38.0% subscribed. Call duration improved the boosted model’s score, but it only becomes known after the call.</p>
 </section>
 <section id="data-and-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-evaluation">Data and evaluation</h2>
-<p>The UCI Bank Marketing archive provides a date-ordered file of historical phone contacts in Portugal. I preserve that order and split the first 55% for fitting, the next 20% for probability calibration, and the last 25% for evaluation. The file omits exact timestamps and customer identifiers. The split tests performance on later records, with possible repeat contacts from the same customer.</p>
+<p>I kept the Portuguese bank’s contact records in their original order. The first 55% fit the models, the next 20% updated the probabilities, and the final 25% served as the test set.</p>
 <details class="code-fold">
 <summary>Show Python</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -188,7 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p>Each main model excludes call duration, subtracts the current contact from the campaign count, and separates the previous-contact sentinel into its own indicator. Contact scheduling and economic fields are treated as known before calling. Exact field release times and revision histories are unavailable in this extract.</p>
+<p>For the pre-call models, I dropped duration, counted only prior contacts in the current campaign, and marked whether a previous campaign had reached the customer. I treated scheduling and economic variables as pre-call inputs for this comparison.</p>
 <p>I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. An intercept-only update shifts boosted log-odds until the mean probability matches the middle window’s prevalence. A second boosted fit includes duration solely to measure the effect of access to a post-call field.</p>
 <p>Average precision and top-20% precision measure ranking. Brier score and log loss measure probability errors. The constant model’s top-20% precision is the expected rate from a random selection. For other methods, ties in the ranked list use original record order.</p>
 </section>
@@ -303,10 +304,9 @@ Figure&nbsp;2: The dashed diagonal represents random ranking. The vertical marke
 </div>
 </div>
 </section>
-<section id="interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
-<p>The intercept update improved boosting’s Brier score from 0.235 to 0.216 while preserving ranks. Its average probability reached 10.3% on test, far below the actual 25.8%. The negative slope in an unconstrained calibration fit exposed a ranking reversal on the middle window. I kept that fit as a diagnostic and used the order-preserving intercept update in the comparison.</p>
-<p>Logistic regression led the eligible models on both ranking and probability loss in this holdout. Its average score of 38.7% still overestimated subscription prevalence, so threshold decisions would need fresh labeled data. These results compare historical prediction strategies. Incremental subscriptions from making a call would require an experiment with an uncontacted group.</p>
+<section id="ranking-and-calibration-told-different-stories" class="level2">
+<h2 class="anchored" data-anchor-id="ranking-and-calibration-told-different-stories">Ranking and calibration told different stories</h2>
+<p>Updating the intercept dropped boosting’s Brier score from 0.235 to 0.216 without changing the call order. Its average prediction still came in at 10.3% against a 25.8% subscription rate. Logistic regression ranked customers best among the pre-call models, but its probabilities leaned the other way. It predicted 38.7% on average.</p>
 </section>
 <section id="sources-and-reproduction" class="level2">
 <h2 class="anchored" data-anchor-id="sources-and-reproduction">Sources and reproduction</h2>

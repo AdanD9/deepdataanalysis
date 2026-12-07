@@ -528,30 +528,6 @@
             margin: 0;
         }
 
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .tag {
-            padding: 0.375rem 0.75rem;
-            background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-lg);
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--text-primary);
-            transition: all var(--transition-fast);
-        }
-
-        .tag:hover {
-            background: linear-gradient(135deg, var(--accent-light), var(--accent));
-            color: white;
-            transform: translateY(-1px);
-        }
-
         /* Enhanced Modal Styles */
         .modal {
             display: none;
@@ -718,32 +694,20 @@
             line-height: 1.8;
         }
 
-        .code-block {
-            background: var(--bg-dark);
-            color: #e2e8f0;
+        .modal-body .math-shortcut {
+            display: inline-block;
+            margin-bottom: 1.4rem;
+            padding: .48rem .75rem;
             border: 1px solid var(--border-medium);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            overflow-x: auto;
-            position: relative;
-            box-shadow: var(--shadow-md);
+            border-radius: var(--radius-md);
+            color: var(--accent-dark);
+            font-weight: 650;
         }
 
-        .code-block::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 0.25rem;
-            background: linear-gradient(90deg, var(--accent), var(--accent-light));
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        .modal-body .math-shortcut:hover {
+            background-color: var(--bg-secondary);
         }
-        
+
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -793,72 +757,6 @@
             color: var(--text-secondary);
             font-size: 1rem;
             font-weight: 500;
-        }
-
-        .highlight {
-            background: linear-gradient(135deg, #fef3c7, #fde68a);
-            border: 1px solid #f59e0b;
-            padding: 1.5rem;
-            border-radius: var(--radius-lg);
-            margin: 2rem 0;
-            position: relative;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .highlight::before {
-            content: '💡';
-            position: absolute;
-            top: -0.5rem;
-            left: 1.5rem;
-            background: #f59e0b;
-            color: white;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-        }
-
-        .feature-list {
-            list-style: none;
-            padding: 0;
-            margin: 1.5rem 0;
-        }
-
-        .feature-list li {
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border-light);
-            position: relative;
-            padding-left: 2rem;
-            transition: all var(--transition-fast);
-        }
-
-        .feature-list li:hover {
-            background: var(--bg-secondary);
-            padding-left: 2.5rem;
-        }
-
-        .feature-list li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            top: 1rem;
-            color: var(--success);
-            font-weight: bold;
-            font-size: 1.1rem;
-            width: 1.5rem;
-            height: 1.5rem;
-            background: rgba(16, 185, 129, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .feature-list li:last-child {
-            border-bottom: none;
         }
 
         /* Contact Section */
@@ -1023,11 +921,6 @@
                 padding: 1.5rem 1rem;
             }
 
-            .code-block {
-                padding: 1rem;
-                font-size: 0.8rem;
-            }
-
             .metrics-grid {
                 grid-template-columns: 1fr;
             }
@@ -1154,216 +1047,26 @@
             <div class="modal-header">
                 <button type="button" class="close" aria-label="Close case study" autofocus>&times;</button>
                 <h2 id="breast-cancer-title">Breast Cancer Classification Using Neural Networks</h2>
-                <p>A comprehensive machine learning approach to medical diagnosis</p>
+                <p>A neural-network benchmark and a closer look at its two test errors.</p>
             </div>
             <div class="modal-body">
-                <h3>Project Overview</h3>
-                <p>This project demonstrates the application of neural networks for medical diagnosis, specifically classifying breast cancer tumors as malignant or benign. Using the Wisconsin Breast Cancer Dataset, I developed a robust classification model that achieved exceptional performance with minimal false negatives - a critical requirement in medical applications.</p>
+                <p>I trained a small neural network on the Wisconsin Diagnostic Breast Cancer dataset and set aside 114 cases for a final check. It classified 112 correctly. Both errors were malignant cases the model scored as benign.</p>
+                <a class="math-shortcut" href="math/breast-cancer-classification.html">Math &amp; interactive plots</a>
 
-                <div class="highlight">
-                    <strong>Key Achievement:</strong> Developed a neural network model with 98.2% accuracy and only 2 false negative cases out of 114 test samples, demonstrating excellent reliability for medical diagnosis applications.
-                </div>
+                <h3>How I ran the benchmark</h3>
+                <p>I used a stratified 80/20 split and standardized the 30 input measurements inside a pipeline. The network had two hidden layers with 100 and 50 units. I ran five-fold stratified cross-validation on the training set, fitting the scaler again inside each fold.</p>
 
-                <h3>Dataset Description</h3>
-                <p>The Wisconsin Breast Cancer Dataset contains 569 samples with 30 numerical features computed from digitized images of breast mass cell nuclei. Each sample represents measurements of cell characteristics including:</p>
-                <ul class="feature-list">
-                    <li><strong>Radius:</strong> Mean distance from center to perimeter points</li>
-                    <li><strong>Texture:</strong> Standard deviation of gray-scale values</li>
-                    <li><strong>Perimeter:</strong> Tumor boundary length</li>
-                    <li><strong>Area:</strong> Tumor area measurement</li>
-                    <li><strong>Smoothness:</strong> Local variation in radius lengths</li>
-                    <li><strong>Compactness:</strong> Perimeter² / area - 1.0</li>
-                    <li><strong>Concavity:</strong> Severity of concave portions</li>
-                    <li><strong>Concave Points:</strong> Number of concave boundary portions</li>
-                    <li><strong>Symmetry:</strong> Tumor symmetry measurement</li>
-                    <li><strong>Fractal Dimension:</strong> "Coastline approximation" - 1</li>
-                </ul>
-                <p>Each feature includes mean, standard error, and "worst" (largest) values, resulting in 30 total features per sample.</p>
-
-                <h3>Data Preprocessing</h3>
-                <h4>Data Cleaning</h4>
-                <div class="code-block">
-# Remove unnecessary columns
-cancer_df.drop('Unnamed: 32', axis=1, inplace=True)  # Empty column
-cancer_df.drop('id', axis=1, inplace=True)           # Patient ID (not predictive)
-
-# Check for missing values
-print(cancer_df.isnull().sum())  # Result: No missing values found
-                </div>
-
-                <h4>Feature Scaling</h4>
-                <p>Applied StandardScaler to normalize all features, which is essential for neural network performance:</p>
-                <div class="code-block">
-from sklearn.preprocessing import StandardScaler
-
-# Prepare features and target
-X = cancer_df.drop(['diagnosis'], axis=1)
-y = cancer_df['diagnosis'].map({'M': 1, 'B': 0})  # Malignant=1, Benign=0
-
-# Scale features for neural network
-scaler = StandardScaler()
-X_train_scaled = scaler.fit_transform(X_train)
-X_test_scaled = scaler.transform(X_test)
-                </div>
-
-                <h3>Model Architecture</h3>
-                <p>Implemented a Multi-Layer Perceptron (MLP) with the following architecture:</p>
-                <ul class="feature-list">
-                    <li><strong>Input Layer:</strong> 30 features (all tumor characteristics)</li>
-                    <li><strong>Hidden Layer 1:</strong> 100 neurons with ReLU activation</li>
-                    <li><strong>Hidden Layer 2:</strong> 50 neurons with ReLU activation</li>
-                    <li><strong>Output Layer:</strong> 1 neuron with sigmoid activation (binary classification)</li>
-                    <li><strong>Optimizer:</strong> Adam optimizer with adaptive learning rate</li>
-                    <li><strong>Max Iterations:</strong> 1000 (with early stopping)</li>
-                </ul>
-
-                <div class="code-block">
-from sklearn.neural_network import MLPClassifier
-
-# Neural Network Configuration
-nn_model = MLPClassifier(
-    hidden_layer_sizes=(100, 50),  # Two hidden layers
-    random_state=42,               # Reproducible results
-    max_iter=1000                  # Maximum training iterations
-)
-                </div>
-
-                <h3>Model Validation</h3>
-                <h4>Cross-Validation Strategy</h4>
-                <p>Used 5-fold Stratified Cross-Validation to ensure robust performance evaluation while maintaining class distribution:</p>
-                <div class="code-block">
-from sklearn.model_selection import StratifiedKFold, cross_val_score
-
-# 5-fold stratified cross-validation
-cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-cv_scores = cross_val_score(nn_model, X_train_scaled, y_train,
-                           cv=cv, scoring='accuracy')
-                </div>
-
-                <h3>Results & Performance Metrics</h3>
                 <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-value">98.2%</div>
-                        <div class="metric-label">Test Accuracy</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">97.8%</div>
-                        <div class="metric-label">CV Accuracy</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">2</div>
-                        <div class="metric-label">False Negatives</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">0</div>
-                        <div class="metric-label">False Positives</div>
-                    </div>
+                    <div class="metric-card"><div class="metric-value">98.2%</div><div class="metric-label">Test accuracy</div></div>
+                    <div class="metric-card"><div class="metric-value">98.0%</div><div class="metric-label">Mean CV accuracy</div></div>
+                    <div class="metric-card"><div class="metric-value">40 / 42</div><div class="metric-label">Malignant cases detected</div></div>
+                    <div class="metric-card"><div class="metric-value">72 / 72</div><div class="metric-label">Benign cases classified correctly</div></div>
                 </div>
 
-                <h4>Confusion Matrix Analysis</h4>
-                <p>The model achieved exceptional performance with the following confusion matrix results:</p>
-                <div class="code-block">
-Confusion Matrix:
-                Predicted
-Actual    Benign  Malignant
-Benign      71        0      (Perfect benign classification)
-Malignant    2       41      (Only 2 false negatives)
+                <h3>What the cutoff changed</h3>
+                <p>Those counts use a 0.50 cutoff. The threshold chart shows the trade-off directly. Lowering the cutoff flags more cases, which can catch malignant cases the higher cutoff missed while also flagging benign cases.</p>
 
-Classification Report:
-              precision    recall  f1-score   support
-Benign           0.97      1.00      0.99        71
-Malignant        1.00      0.95      0.98        43
-                </div>
-
-                <h3>False Negative Analysis</h3>
-                <p>Conducted detailed analysis of the 2 false negative cases to understand model limitations:</p>
-                <div class="highlight">
-                    <strong>Critical Finding:</strong> Both false negative cases showed borderline characteristics with prediction confidence close to the decision boundary (0.52 and 0.48 malignant probability), suggesting these were genuinely difficult cases to classify.
-                </div>
-
-                <h4>Case Analysis Details</h4>
-                <div class="code-block">
-False Negative Case 1:
-- Actual: Malignant, Predicted: Benign
-- Confidence: 52% Benign, 48% Malignant
-- Key measurements: Radius=11.08, Texture=18.83, Area=361.6
-- Analysis: Smaller tumor size with moderate texture variation
-
-False Negative Case 2:
-- Actual: Malignant, Predicted: Benign
-- Confidence: 51% Benign, 49% Malignant
-- Key measurements: Radius=12.34, Texture=26.86, Area=477.4
-- Analysis: Moderate size with high texture variation
-                </div>
-
-                <h3>Technical Implementation</h3>
-                <h4>Complete Model Pipeline</h4>
-                <div class="code-block">
-# Complete implementation pipeline
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.neural_network import MLPClassifier
-from sklearn.metrics import classification_report, confusion_matrix
-
-# 1. Data splitting (80/20 train/test)
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42, stratify=y
-)
-
-# 2. Feature scaling
-scaler = StandardScaler()
-X_train_scaled = scaler.fit_transform(X_train)
-X_test_scaled = scaler.transform(X_test)
-
-# 3. Model training
-nn_model.fit(X_train_scaled, y_train)
-
-# 4. Predictions and evaluation
-y_pred = nn_model.predict(X_test_scaled)
-accuracy = accuracy_score(y_test, y_pred)
-                </div>
-
-                <h3>Key Findings & Insights</h3>
-                <ul class="feature-list">
-                    <li><strong>Excellent Sensitivity:</strong> 95.3% recall for malignant cases (critical for medical diagnosis)</li>
-                    <li><strong>Perfect Specificity:</strong> 100% recall for benign cases (no unnecessary anxiety)</li>
-                    <li><strong>Robust Performance:</strong> Consistent results across cross-validation folds</li>
-                    <li><strong>Feature Importance:</strong> Texture, area, and concavity measurements most influential</li>
-                    <li><strong>Model Reliability:</strong> Low variance in predictions indicates stable model</li>
-                </ul>
-
-                <h3>Clinical Significance</h3>
-                <p>This model demonstrates the potential for AI-assisted medical diagnosis with several important implications:</p>
-                <div class="highlight">
-                    <strong>Medical Impact:</strong> The model's high sensitivity (95.3%) means it correctly identifies 95.3% of malignant cases, while the perfect specificity ensures no benign cases are misclassified as malignant, reducing unnecessary patient anxiety and procedures.
-                </div>
-
-                <h3>Future Improvements</h3>
-                <ul class="feature-list">
-                    <li><strong>Ensemble Methods:</strong> Combine multiple models to reduce false negatives further</li>
-                    <li><strong>Feature Engineering:</strong> Create interaction terms between highly correlated features</li>
-                    <li><strong>Hyperparameter Tuning:</strong> Optimize network architecture and learning parameters</li>
-                    <li><strong>External Validation:</strong> Test on additional datasets from different medical centers</li>
-                    <li><strong>Interpretability:</strong> Implement SHAP values for better feature importance understanding</li>
-                </ul>
-
-                <h3>Technologies Used</h3>
-                <div class="project-tags" style="justify-content: flex-start; margin-top: 20px;">
-                    <span class="tag">Python 3.8+</span>
-                    <span class="tag">scikit-learn</span>
-                    <span class="tag">pandas</span>
-                    <span class="tag">numpy</span>
-                    <span class="tag">matplotlib</span>
-                    <span class="tag">seaborn</span>
-                    <span class="tag">Jupyter Notebook</span>
-                </div>
-
-                <h3>Conclusion</h3>
-                <p>This project successfully demonstrates the application of neural networks to medical diagnosis, achieving exceptional performance with 98.2% accuracy and minimal false negatives. The comprehensive analysis of misclassified cases provides valuable insights for model improvement and clinical application. The robust cross-validation results indicate the model's reliability and potential for real-world deployment in medical settings.</p>
-
-                <div class="highlight">
-                    <strong>Project Impact:</strong> This work showcases the potential of machine learning in healthcare, providing a foundation for AI-assisted diagnosis tools that could help medical professionals make more accurate and timely decisions in breast cancer screening and diagnosis.
-                </div>
+                <p><a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">Dataset</a> · <a href="https://github.com/AdanD9/deepdataanalysis/blob/main/research-source/studies/breast.py">Benchmark code</a></p>
             </div>
         </div>
     </dialog>
@@ -1440,10 +1143,15 @@ accuracy = accuracy_score(y_test, y_pred)
         });
         filters.hidden = false;
 
-        studyLink.addEventListener('click', event => {
-            event.preventDefault();
+        function openStudy() {
+            if (study.open) return;
             study.showModal();
             document.body.style.overflow = 'hidden';
+        }
+
+        studyLink.addEventListener('click', event => {
+            event.preventDefault();
+            openStudy();
         });
         study.querySelector('.close').addEventListener('click', () => study.close());
         study.addEventListener('click', event => {
@@ -1451,8 +1159,12 @@ accuracy = accuracy_score(y_test, y_pred)
         });
         study.addEventListener('close', () => {
             document.body.style.overflow = '';
+            if (window.location.hash === '#breastCancerModal') {
+                history.replaceState(null, '', '#projects');
+            }
             studyLink.focus({ preventScroll: true });
         });
+        if (window.location.hash === '#breastCancerModal') openStudy();
     </script>
 </body>
 </html>

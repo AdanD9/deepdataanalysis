@@ -6,9 +6,11 @@ date: 2026-12-06
 jupyter: python3
 ---
 
-## Abstract
+[Math & interactive plots](../math/email-network.html){.math-shortcut}
 
-Using an anonymized email network from a research institution, I evaluate how well communities inferred from the graph match documented departments. At the highest Louvain resolution tested, median adjusted mutual information was 0.649, while permuted department labels produced values near zero. Adamic–Adar led the edge-recovery comparison, with mean average precision of 0.941 against uniform nonedges and 0.878 against two-hop nonedges.
+## Can you see the departments in the graph?
+
+I grouped people using their email connections, then checked the groups against the actual departments. At the finest setting I tested, agreement reached 0.649 on the adjusted mutual information scale. Shuffling the department labels brought it close to zero.
 
 ## Data and graph construction
 
@@ -58,9 +60,9 @@ network.plot_links(links)
 plt.show()
 ```
 
-## Interpretation
+## The harder comparison
 
-Adamic–Adar's average precision fell by 6.3 percentage points when the negative examples shared a neighbor. Degree product fell by 12.2 points. The candidate set therefore changes how impressive the same score appears. These balanced tests measure recovery of already-observed links hidden from a static snapshot. Real network candidate pairs have a different base rate, and the data contain no timestamps for measuring future-link performance.
+Adamic–Adar led both tests, but its average precision fell from 0.941 to 0.878 when the comparison pairs shared a neighbor. Degree product lost 12.2 percentage points. The two-hop pairs made it harder to tell a hidden edge from an unconnected pair.
 
 ## Sources and reproduction
 

@@ -91,12 +91,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#two-groups-very-different-return-rates" id="toc-two-groups-very-different-return-rates" class="nav-link active" data-scroll-target="#two-groups-very-different-return-rates">Two groups, very different return rates</a></li>
   <li><a href="#data-and-evaluation" id="toc-data-and-evaluation" class="nav-link" data-scroll-target="#data-and-evaluation">Data and evaluation</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#segmentation-results" id="toc-segmentation-results" class="nav-link" data-scroll-target="#segmentation-results">Segmentation results</a></li>
   <li><a href="#follow-up-behavior" id="toc-follow-up-behavior" class="nav-link" data-scroll-target="#follow-up-behavior">Follow-up behavior</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  <li><a href="#a-simple-count-ranked-customers-better" id="toc-a-simple-count-ranked-customers-better" class="nav-link" data-scroll-target="#a-simple-count-ranked-customers-better">A simple count ranked customers better</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
 </nav>
@@ -140,15 +140,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="abstract" class="level2">
-<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
-<p>Clustering identified two reproducible groups among 3,317 retail customers. In the following 90 days, 80.8% of customers in the historically higher-spending segment returned, compared with 42.9% in the other segment. I compare that segmentation with rankings based on individual purchase history to see whether the gains in interpretability justify the loss of detail.</p>
+<p><a href="../math/retail-segments.html" class="math-shortcut">Math &amp; interactive plots</a></p>
+<section id="two-groups-very-different-return-rates" class="level2">
+<h2 class="anchored" data-anchor-id="two-groups-very-different-return-rates">Two groups, very different return rates</h2>
+<p>Of the 3,317 customers I profiled, 80.8% of the higher-spending group bought again within 90 days. In the other group, 42.9% came back. I wanted to see whether those two groups also helped rank individual customers.</p>
 </section>
 <section id="data-and-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-evaluation">Data and evaluation</h2>
-<p>The UCI Online Retail file contains 541,909 invoice lines from one UK non-store retailer. I retained positive-quantity, positive-price, non-cancellation lines with a customer ID and invoice date. The result was 397,884 lines across the archive. Monetary value in this study means gross purchases recorded on those lines. It excludes refunds and cannot be interpreted as net revenue or margin.</p>
+<p>I kept 397,884 of the retailer’s 541,909 invoice lines. Each retained line had a customer ID, a date, a positive price and quantity, and no cancellation. Spending below is the gross amount on those lines.</p>
 <p>The profile date is September 1, 2011. Each known customer is summarized using purchases strictly before that date. I then record whether each customer bought again in the next 90 days. Customers first seen in the evaluation period do not enter this comparison.</p>
-<div id="797816c4" class="cell" data-execution_count="1">
+<div id="de0b910f" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show Python</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -378,9 +379,9 @@ Figure&nbsp;2: Observed 90-day repeat rates. Wilson intervals treat customers wi
 </div>
 </div>
 </section>
-<section id="interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
-<p>Recency alone separates repeat rates, from 75.6% in the most recent quartile to 34.1% in the least recent. Historical invoice count gives the best ranking, with average precision of 0.762 compared with 0.686 for segment membership. Clustering is useful for describing the customer base. For ranking customers by repeat-purchase likelihood in this holdout, invoice count retains more information. Establishing whether outreach changes purchase behavior would require an experiment.</p>
+<section id="a-simple-count-ranked-customers-better" class="level2">
+<h2 class="anchored" data-anchor-id="a-simple-count-ranked-customers-better">A simple count ranked customers better</h2>
+<p>Recency separated repeat rates too, from 75.6% in the most recent quartile to 34.1% in the oldest. Invoice count gave the best ranking, with average precision of 0.762 versus 0.686 for segment membership. I’d use the groups to describe the customers and invoice count to rank them.</p>
 </section>
 <section id="sources-and-reproduction" class="level2">
 <h2 class="anchored" data-anchor-id="sources-and-reproduction">Sources and reproduction</h2>

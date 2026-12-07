@@ -91,11 +91,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#rush-hour-changed-the-result" id="toc-rush-hour-changed-the-result" class="nav-link active" data-scroll-target="#rush-hour-changed-the-result">Rush hour changed the result</a></li>
   <li><a href="#data-and-evaluation" id="toc-data-and-evaluation" class="nav-link" data-scroll-target="#data-and-evaluation">Data and evaluation</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  <li><a href="#where-each-band-worked-best" id="toc-where-each-band-worked-best" class="nav-link" data-scroll-target="#where-each-band-worked-best">Where each band worked best</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
 </nav>
@@ -139,13 +139,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="abstract" class="level2">
-<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
-<p>This study asks how accurately a model can estimate hourly bike rentals and quantify its uncertainty as the season changes. On 1,937 operating hours in the autumn holdout, a boosted median model reduced mean absolute error from 573 to 240 rentals per hour. A fixed-radius interval covered 92.2% of observations overall and 69.4% during weekday commute hours. Aggregate coverage would have concealed that difference.</p>
+<p><a href="../math/bike-demand-intervals.html" class="math-shortcut">Math &amp; interactive plots</a></p>
+<section id="rush-hour-changed-the-result" class="level2">
+<h2 class="anchored" data-anchor-id="rush-hour-changed-the-result">Rush hour changed the result</h2>
+<p>On 1,937 autumn operating hours, the boosted model cut average error from 573 to 240 rentals per hour. The fixed-radius band covered 92.2% overall. When I pulled out weekday commute hours, that fell to 69.4%.</p>
 </section>
 <section id="data-and-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-evaluation">Data and evaluation</h2>
-<p>The UCI dataset includes 8,760 hourly observations from December 2017 through November 2018. I excluded scheduled or recorded non-operating hours and kept the remaining observations in chronological order. The predictors use calendar fields and contemporaneous weather. This evaluates demand conditional on weather measured for the same hour. A day-ahead implementation would need archived forecasts to measure the effect of weather forecast errors.</p>
+<p>The Seoul dataset records 8,760 hours from December 2017 through November 2018. I kept operating hours in date order and modeled rentals using the calendar and the weather recorded in the same hour.</p>
 <details class="code-fold">
 <summary>Show Python</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -193,7 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
 <p>The baseline predicts the historical median for each weekday and hour. Histogram gradient boosting estimates the median, fifth percentile, and 95th percentile using only the fit period. For the fixed-radius interval I use the finite-sample 90th percentile of absolute median errors on the calibration period. For calibrated quantiles I expand the raw bands using the same rank on their quantile residuals, with a minimum expansion of zero. Predictions and interval endpoints respect the nonnegative outcome.</p>
-<p>Coverage is the fraction of actual counts inside a band. Mean width measures how much uncertainty the band presents, and the interval score adds a penalty for misses, scaled by how far the count lies outside the band. Lower width at equal coverage and lower interval score are preferable. The nominal 90% level is a target. Autumn weather and serial dependence make exchangeability between the calibration and evaluation hours doubtful.</p>
+<p>I checked how often each band covered the actual count and how wide it had to be to get there. The interval score adds a penalty for misses, so a band pays for covering too much ground and for being too far from the count when it misses.</p>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
@@ -404,9 +405,9 @@ Figure&nbsp;2: Coverage varies across weather and commute conditions. Weekday ru
 </div>
 </div>
 </section>
-<section id="interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
-<p>The fixed-radius interval had the lowest overall interval score. Calibrated quantiles were narrower and scored better in precipitation, a subset of 136 operating hours. Both calibrated methods undercovered commute hours, with the quantile band covering only 55.9% despite being wider on average within that subset. An operational evaluation should dedicate calibration and monitoring to commute periods and use multiple seasons and station-level observations. Rentals also measure fulfilled rides and can understate demand when bikes are unavailable.</p>
+<section id="where-each-band-worked-best" class="level2">
+<h2 class="anchored" data-anchor-id="where-each-band-worked-best">Where each band worked best</h2>
+<p>The fixed-radius band had the lowest interval score overall. The calibrated quantile band was narrower in the 136 hours with precipitation and scored better there. During rush hour, its band was wider than the fixed-radius band and still captured only 55.9% of counts.</p>
 </section>
 <section id="sources-and-reproduction" class="level2">
 <h2 class="anchored" data-anchor-id="sources-and-reproduction">Sources and reproduction</h2>

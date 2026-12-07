@@ -91,11 +91,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#the-comparison-group-flipped-the-sign" id="toc-the-comparison-group-flipped-the-sign" class="nav-link active" data-scroll-target="#the-comparison-group-flipped-the-sign">The comparison group flipped the sign</a></li>
   <li><a href="#data-and-target" id="toc-data-and-target" class="nav-link" data-scroll-target="#data-and-target">Data and target</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#overlap-and-balance" id="toc-overlap-and-balance" class="nav-link" data-scroll-target="#overlap-and-balance">Overlap and balance</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  <li><a href="#how-much-did-the-weights-change-the-comparison" id="toc-how-much-did-the-weights-change-the-comparison" class="nav-link" data-scroll-target="#how-much-did-the-weights-change-the-comparison">How much did the weights change the comparison?</a></li>
   <li><a href="#sources-and-reproduction" id="toc-sources-and-reproduction" class="nav-link" data-scroll-target="#sources-and-reproduction">Sources and reproduction</a></li>
   </ul>
 </nav>
@@ -139,9 +139,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="abstract" class="level2">
-<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
-<p>The National Supported Work experiment provides a benchmark for estimating a job-training effect. Replacing the randomized controls with a survey comparison group changes the unadjusted earnings contrast from +$1,794 to −$635. Cross-fitted augmented weighting raises the observational estimate to +$1,100. Its uncertainty, remaining imbalance, and effective sample size make the result substantially less conclusive than the randomized comparison.</p>
+<p><a href="../math/job-training-effects.html" class="math-shortcut">Math &amp; interactive plots</a></p>
+<section id="the-comparison-group-flipped-the-sign" class="level2">
+<h2 class="anchored" data-anchor-id="the-comparison-group-flipped-the-sign">The comparison group flipped the sign</h2>
+<p>The randomized groups differed by +$1,794 in 1978 earnings. Using survey controls in place of the randomized controls changed the raw difference to −$635. After adjusting for who was in each group, I recovered part of the gap and got +$1,100.</p>
 </section>
 <section id="data-and-target" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-target">Data and target</h2>
@@ -348,10 +349,9 @@ Figure&nbsp;2: Covariate balance before and after augmented weighting. Shading m
 </div>
 </div>
 </section>
-<section id="interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
-<p>The augmented estimate falls $694 below the randomized benchmark and has an approximate interval from −$612 to +$2,813. At the primary cap, 429 controls contribute the equivalent of roughly 70 evenly weighted controls. Capping more aggressively at 0.50 raised effective sample size to 145 and worsened the largest absolute imbalance from 0.105 to 0.337. Monitoring both quantities matters because a cap can reduce weight concentration while changing who the control group represents.</p>
-<p>Measured balance improved substantially. The observational result still relies on survey controls representing what would have happened to treated participants without the program, conditional on recorded covariates. Agreement on a single historical benchmark cannot establish that assumption in other samples or programs.</p>
+<section id="how-much-did-the-weights-change-the-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="how-much-did-the-weights-change-the-comparison">How much did the weights change the comparison?</h2>
+<p>With the main set of weights, 429 survey controls contributed about as much information as 70 evenly weighted controls. Capping propensities at 0.50 brought that effective count up to 145, while the largest balance gap grew from 0.105 to 0.337. Spreading out the weights bought a larger effective group at the cost of a poorer match on the recorded characteristics.</p>
 </section>
 <section id="sources-and-reproduction" class="level2">
 <h2 class="anchored" data-anchor-id="sources-and-reproduction">Sources and reproduction</h2>

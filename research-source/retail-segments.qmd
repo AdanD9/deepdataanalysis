@@ -6,13 +6,15 @@ date: 2026-12-06
 jupyter: python3
 ---
 
-## Abstract
+[Math & interactive plots](../math/retail-segments.html){.math-shortcut}
 
-Clustering identified two reproducible groups among 3,317 retail customers. In the following 90 days, 80.8% of customers in the historically higher-spending segment returned, compared with 42.9% in the other segment. I compare that segmentation with rankings based on individual purchase history to see whether the gains in interpretability justify the loss of detail.
+## Two groups, very different return rates
+
+Of the 3,317 customers I profiled, 80.8% of the higher-spending group bought again within 90 days. In the other group, 42.9% came back. I wanted to see whether those two groups also helped rank individual customers.
 
 ## Data and evaluation
 
-The UCI Online Retail file contains 541,909 invoice lines from one UK non-store retailer. I retained positive-quantity, positive-price, non-cancellation lines with a customer ID and invoice date. The result was 397,884 lines across the archive. Monetary value in this study means gross purchases recorded on those lines. It excludes refunds and cannot be interpreted as net revenue or margin.
+I kept 397,884 of the retailer's 541,909 invoice lines. Each retained line had a customer ID, a date, a positive price and quantity, and no cancellation. Spending below is the gross amount on those lines.
 
 The profile date is September 1, 2011. Each known customer is summarized using purchases strictly before that date. I then record whether each customer bought again in the next 90 days. Customers first seen in the evaluation period do not enter this comparison.
 
@@ -64,9 +66,9 @@ retail.plot_repeat(segments, profiles["Repeat"].mean())
 plt.show()
 ```
 
-## Interpretation
+## A simple count ranked customers better
 
-Recency alone separates repeat rates, from 75.6% in the most recent quartile to 34.1% in the least recent. Historical invoice count gives the best ranking, with average precision of 0.762 compared with 0.686 for segment membership. Clustering is useful for describing the customer base. For ranking customers by repeat-purchase likelihood in this holdout, invoice count retains more information. Establishing whether outreach changes purchase behavior would require an experiment.
+Recency separated repeat rates too, from 75.6% in the most recent quartile to 34.1% in the oldest. Invoice count gave the best ranking, with average precision of 0.762 versus 0.686 for segment membership. I'd use the groups to describe the customers and invoice count to rank them.
 
 ## Sources and reproduction
 
