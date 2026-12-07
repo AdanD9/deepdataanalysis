@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="data-and-evaluation">Data and evaluation</h2>
 <p>I kept 397,884 of the retailer’s 541,909 invoice lines. Each retained line had a customer ID, a date, a positive price and quantity, and no cancellation. Spending below is the gross amount on those lines.</p>
 <p>The profile date is September 1, 2011. Each known customer is summarized using purchases strictly before that date. I then record whether each customer bought again in the next 90 days. Customers first seen in the evaluation period do not enter this comparison.</p>
-<div id="de0b910f" class="cell" data-execution_count="1">
+<div id="1c13f997" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show Python</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -162,7 +162,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p>Profiles use recency in days, the number of distinct invoices, and gross spend. I apply log-one-plus and robust scaling, then compare K-means solutions from two to six clusters. The selected solution maximizes silhouette on a fixed random sample of historical profiles. Only pre-cutoff purchases enter that choice.</p>
+<p>Profiles use recency in days, the number of distinct invoices, and gross spend. I apply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1+x)</annotation></semantics></math> and robust scaling, then compare K-means solutions from two to six clusters. The selected solution maximizes silhouette on a fixed random sample of historical profiles. Only pre-cutoff purchases enter that choice.</p>
 <p>To test stability, I rerun the full scaling and clustering pipeline on ten 75% subsamples. Each fitted pipeline labels all profiles, and I compare its assignment against the full-data fit using the adjusted Rand index. This measures sensitivity to fitting on a subset of the observed customers at this retailer.</p>
 </section>
 <section id="segmentation-results" class="level2">

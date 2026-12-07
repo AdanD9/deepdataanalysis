@@ -38,9 +38,16 @@
     <section class="methods" aria-labelledby="methods-heading">
       <h2 id="methods-heading">The math behind it</h2>
       <section class="method"><h3>From a score to a decision</h3>
-        <p class="formula">ŷ = 1 when p ≥ t</p><p>The network produces a score p for malignant. The threshold t converts it to a predicted class. Training stays the same as you move the slider.</p></section>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mi>p</mi><mo>&#x02265;</mo><mi>t</mi><mo stretchy="false">&#x0007D;</mo></mrow><annotation encoding="application/x-tex">\hat y=\mathbf{1}\{p\ge t\}</annotation></semantics></math>
+        </div>
+        <p>The network produces a score <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> for malignant. The threshold <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> converts it to a predicted class. Training stays the same as you move the slider.</p></section>
       <section class="method"><h3>Two denominators</h3>
-        <p class="formula">Recall = TP / (TP + FN) &nbsp; · &nbsp; Specificity = TN / (TN + FP)</p><p>Recall is measured among the 42 malignant cases. Specificity is measured among the 72 benign cases. At a 0.50 cutoff, the model recalled 40 and correctly classified all 72 benign cases.</p></section>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}</annotation></semantics></math>
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{Specificity}=\frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}}</annotation></semantics></math>
+        </div>
+        <p>Recall is measured among the 42 malignant cases. Specificity is measured among the 72 benign cases. At a 0.50 cutoff, the model recalled 40 and correctly classified all 72 benign cases.</p></section>
     </section>
   </main>
 </body>

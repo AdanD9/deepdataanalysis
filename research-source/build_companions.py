@@ -3,12 +3,16 @@
 from html import escape
 import json
 from pathlib import Path
+import re
 import sys
+
+from latex2mathml.converter import convert
 
 from studies.companion_data import build
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "math"
+INLINE_MATH = re.compile(r"\\\((.*?)\\\)")
 
 # Each entry pairs a project with the controls and math used on its companion.
 PAGES = [
@@ -20,9 +24,12 @@ PAGES = [
         "slider": ("Malignant score threshold", 1, 99, 1, 50),
         "back": "../index.html#breastCancerModal",
         "notes": [
-            ("From a score to a decision", "ŷ = 1 when p ≥ t",
-             "The network produces a score p for malignant. The threshold t converts it to a predicted class. Training stays the same as you move the slider."),
-            ("Two denominators", "Recall = TP / (TP + FN) &nbsp; · &nbsp; Specificity = TN / (TN + FP)",
+            ("From a score to a decision", (r"\hat y=\mathbf{1}\{p\ge t\}",),
+             r"The network produces a score \(p\) for malignant. The threshold \(t\) converts it to a predicted class. Training stays the same as you move the slider."),
+            ("Two denominators", (
+                r"\mathrm{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}",
+                r"\mathrm{Specificity}=\frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}}",
+            ),
              "Recall is measured among the 42 malignant cases. Specificity is measured among the 72 benign cases. At a 0.50 cutoff, the model recalled 40 and correctly classified all 72 benign cases."),
         ],
     },
@@ -33,10 +40,10 @@ PAGES = [
         "description": "Compare the same three 90% bands on the autumn operating hours. Wet hours include rain or snow.",
         "select": ("Measure", [("coverage", "Coverage"), ("width", "Mean width"), ("score", "Interval score")]),
         "notes": [
-            ("Calibrate on a separate period", "k = ceil((n + 1) × 0.90)",
-             "Sort the n calibration errors and take the kth. For a fixed-radius band this becomes the distance on either side of the prediction. The quantile band starts with two separate estimates and expands both ends."),
-            ("Price a miss", "Score = (U − L) + 20 × max(L − y, 0) + 20 × max(y − U, 0)",
-             "The first term charges for width. The other two charge for missing below or above the band. This is why a higher coverage bar does not always mean a better score."),
+            ("Calibrate on a separate period", (r"k=\left\lceil 0.90(n+1)\right\rceil",),
+             r"Sort the \(n\) calibration errors and take the \(k\)-th. For a fixed-radius band this becomes the distance on either side of the prediction. The quantile band starts with two separate estimates and expands both ends."),
+            ("Price a miss", (r"S=U-L+20\bigl[(L-y)_+ +(y-U)_+\bigr]",),
+             r"The first term charges for width. The other two charge for missing below or above the band, with \(a_+=\max(a,0)\). This is why a higher coverage bar does not always mean a better score."),
         ],
     },
     {
@@ -47,10 +54,12 @@ PAGES = [
         "select": ("Ranking", [("logistic", "Pre-call logistic"), ("boosting", "Pre-call boosting"), ("post", "Post-call duration comparison")]),
         "slider": ("Share of test records selected", 1, 100, 1, 10),
         "notes": [
-            ("Rank first, then set the budget", "k = ceil(budget × N)",
-             "Sort the test records from highest to lowest score and take the first k. A 20% budget puts 2,060 of the 10,297 records on the list."),
-            ("Two ways to score the same list", "Precision = subscribers picked / k &nbsp; · &nbsp; Capture = subscribers picked / all subscribers",
-             "Precision tells you how productive the selected calls would have been in the historical test set. Capture shows how much of the subscriber pool that list reaches."),
+            ("Rank first, then set the budget", (r"k=\left\lceil bN\right\rceil",),
+             r"Sort the \(N\) test records from highest to lowest score and take the first \(k\), where \(b\) is the share selected. A 20% budget puts 2,060 of the 10,297 records on the list."),
+            ("Two ways to score the same list", (
+                r"\mathrm{Precision}=\frac{R}{k}", r"\mathrm{Capture}=\frac{R}{T}",
+            ),
+             r"Here \(R\) is the number of subscribers selected and \(T\) is the total number of subscribers in the test set. Precision measures how productive the selected calls would have been. Capture measures how much of the subscriber pool the list reaches."),
         ],
     },
     {
@@ -60,9 +69,11 @@ PAGES = [
         "description": "All three views use the same 90-day follow-up for the 3,317 profiled customers.",
         "select": ("Compare by", [("segments", "Customer segment"), ("recency", "Recency quartile"), ("ranking", "Ranking performance")]),
         "notes": [
-            ("Find a center for each group", "K-means loss = Σᵢ ‖xᵢ − μ[group(i)]‖²",
-             "xᵢ contains scaled values for recency, invoice count, and spending. The fit finds centers μ that minimize the summed squared distances in the historical profile data."),
-            ("Check the groups against later purchases", "Repeat rate = returning customers / customers in the group",
+            ("Find a center for each group", (r"\mathcal{L}=\sum_i\left\lVert x_i-\mu_{g(i)}\right\rVert_2^2",),
+             r"The vector \(x_i\) contains scaled values for recency, invoice count, and spending. The fit finds the centers \(\mu\) to minimize the squared distances, with \(g(i)\) denoting each customer's group."),
+            ("Check the groups against later purchases", (
+                r"\mathrm{Repeat\ rate}=\frac{\text{returning customers}}{\text{customers in the group}}",
+            ),
              "A single group label gives everyone in that group the same score. Invoice count can distinguish customers within the group, which helps explain its stronger ranking."),
         ],
     },
@@ -73,10 +84,14 @@ PAGES = [
         "description": "The community view uses eight seeded fits per resolution. The link views use six edge splits.",
         "select": ("Comparison", [("groups", "Community agreement"), ("uniform", "Random unconnected pairs"), ("hard", "Unconnected pairs two hops apart")]),
         "notes": [
-            ("Account for chance agreement", "AMI = (MI − E[MI]) / (mean entropy − E[MI])",
-             "MI measures how much knowing one grouping tells you about the other. Adjusted mutual information subtracts the expected overlap from shuffled labels."),
-            ("Give rare common neighbors more weight", "Adamic–Adar(u, v) = Σ<wbr><sub>w in shared neighbors</sub> 1 / ln(degree(w))",
-             "A shared neighbor connected to only a few people adds more to the score than a hub. A two-hop unconnected pair already shares a neighbor, making it a tougher comparison for this rule."),
+            ("Account for chance agreement", (
+                r"\mathrm{AMI}=\frac{I-\mathbb{E}[I]}{\overline{H}-\mathbb{E}[I]}",
+            ),
+             r"Mutual information \(I\) measures how much knowing one grouping tells you about the other. The adjustment subtracts the overlap expected by chance and scales it by the average entropy \(\overline{H}\)."),
+            ("Give rare common neighbors more weight", (
+                r"\mathrm{AA}(u,v)=\sum_{w\in\Gamma(u)\cap\Gamma(v)}\frac{1}{\ln(\deg(w))}",
+            ),
+             r"The set \(\Gamma(u)\) contains the neighbors of \(u\). A shared neighbor connected to only a few people adds more to the score than a hub. A two-hop unconnected pair already shares a neighbor, making it a tougher comparison for this rule."),
         ],
     },
     {
@@ -86,9 +101,13 @@ PAGES = [
         "description": "The horizontal axis shows the four caps evaluated in the study.",
         "select": ("Measure", [("earnings", "Earnings contrast"), ("effective", "Effective control count"), ("balance", "Largest balance gap")]),
         "notes": [
-            ("Turn membership probabilities into weights", "p′ᵢ = min(pᵢ, cap) &nbsp; · &nbsp; wᵢ = p′ᵢ / (1 − p′ᵢ)",
-             "A survey control that resembles the treated group more closely receives more weight. Capping probabilities limits how much the largest weights can grow."),
-            ("Count equally weighted equivalents", "Effective n = (Σᵢ wᵢ)² / Σᵢ wᵢ²",
+            ("Turn membership probabilities into weights", (
+                r"p_i'=\min(p_i,c)", r"w_i=\frac{p_i'}{1-p_i'}",
+            ),
+             r"A survey control that resembles the treated group more closely receives more weight. The probability cap \(c\) limits how much the largest weights can grow."),
+            ("Count equally weighted equivalents", (
+                r"n_{\mathrm{eff}}=\frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}",
+            ),
              "If all weights are equal, this equals the number of controls. When a few observations carry most of the weight, the effective count falls. Check it alongside the largest balance gap."),
         ],
     },
@@ -100,10 +119,10 @@ PAGES = [
         "select": ("Sample column", [("2", "Riders"), ("3", "On time (%)")]),
         "slider": ("Number of bins", 2, 10, 1, 5),
         "notes": [
-            ("Set the bin width", "Width = (maximum − minimum) / number of bins",
-             "Each bin includes its left endpoint. The last bin includes the maximum as well, so every numeric value is counted once."),
-            ("Keep missing values separate", "Count in bin j = Σᵢ 1(valueᵢ falls in bin j)",
-             "The on-time column has two blank cells. Leaving them out of the histogram avoids creating two zero-percent observations that were never measured."),
+            ("Set the bin width", (r"w=\frac{x_{\max}-x_{\min}}{B}",),
+             r"The histogram splits the range into \(B\) bins. Each bin includes its left endpoint. The last bin includes the maximum as well, so every numeric value is counted once."),
+            ("Keep missing values separate", (r"n_j=\sum_i\mathbf{1}\{x_i\in I_j\}",),
+             r"The count \(n_j\) includes numeric values in interval \(I_j\). The on-time column has two blank cells. Leaving them out avoids creating two zero-percent observations that were never measured."),
         ],
     },
     {
@@ -114,10 +133,10 @@ PAGES = [
         "select": ("Dice per roll", [("2", "2 dice"), ("1", "1 die"), ("3", "3 dice")]),
         "slider": ("Simulated rolls", 0, 9, 1, 4),
         "notes": [
-            ("Count sums one die at a time", "C<sub>d</sub>(s) = Σ<sub>f=1…6</sub> C<sub>d−1</sub>(s − f)",
-             "Start with one way to total zero using zero dice. Divide the final counts by 6 raised to the number of dice. For two dice, six of the 36 equally likely outcomes sum to seven."),
-            ("Estimate the amount of sampling noise", "SE(p̂) = √(p × (1 − p) / n)",
-             "For an outcome with exact probability p, this is the standard error of its observed share over n independent rolls. Quadrupling n halves that standard error."),
+            ("Count sums one die at a time", (r"C_d(s)=\sum_{f=1}^{6}C_{d-1}(s-f)",),
+             r"Start with one way to total zero using zero dice. Divide the final counts by \(6^d\), where \(d\) is the number of dice. For two dice, six of the 36 equally likely outcomes sum to seven."),
+            ("Estimate the amount of sampling noise", (r"\mathrm{SE}(\hat p)=\sqrt{\frac{p(1-p)}{n}}",),
+             r"For an outcome with exact probability \(p\), this is the standard error of its observed share over \(n\) independent rolls. Quadrupling \(n\) halves that standard error."),
         ],
     },
     {
@@ -128,10 +147,12 @@ PAGES = [
         "select": ("Sample", [("delivery", "Delivery times"), ("tails", "Values with two tails")]),
         "slider": ("IQR multiplier", 0.5, 3, 0.1, 1.5),
         "notes": [
-            ("Find the middle half", "IQR = Q₃ − Q₁",
-             "Q₁ and Q₃ are the 25th and 75th percentiles. For a percentile between two sorted observations, the calculator interpolates between them."),
-            ("Set the two fences", "Lower = Q₁ − k × IQR &nbsp; · &nbsp; Upper = Q₃ + k × IQR",
-             "A value is flagged only when it sits strictly outside a fence. Increasing k moves both fences away from the center and generally flags fewer observations."),
+            ("Find the middle half", (r"\mathrm{IQR}=Q_3-Q_1",),
+             r"\(Q_1\) and \(Q_3\) are the 25th and 75th percentiles. For a percentile between two sorted observations, the calculator interpolates between them."),
+            ("Set the two fences", (
+                r"L=Q_1-k\cdot\mathrm{IQR}", r"U=Q_3+k\cdot\mathrm{IQR}",
+            ),
+             r"A value is flagged only when it sits strictly outside a fence. Increasing \(k\) moves both fences away from the center and generally flags fewer observations."),
         ],
     },
 ]
@@ -153,15 +174,34 @@ def controls(page):
     return "\n        ".join(fields)
 
 
+def math_html(latex, display="inline"):
+    root, _, elements = convert(latex, display=display).partition(">")
+    return (
+        f"{root}><semantics>{elements.removesuffix('</math>')}"
+        f'<annotation encoding="application/x-tex">{escape(latex)}</annotation></semantics></math>'
+    )
+
+
+def prose_html(prose):
+    return "".join(
+        math_html(part) if index % 2 else escape(part)
+        for index, part in enumerate(INLINE_MATH.split(prose))
+    )
+
+
 def render(page):
     slug = page["slug"]
     back = page.get("back", f"../mini-projects/{slug}/index.html" if page.get("demo") else f"../research/{slug}.html")
     loader = f'  <script defer src="../mini-projects/{slug}/{page["script"]}"></script>' if "script" in page else '  <script defer src="data.js"></script>'
-    notes = "\n".join(
-        f'      <section class="method"><h3>{escape(heading)}</h3>\n'
-        f'        <p class="formula">{formula}</p><p>{escape(detail)}</p></section>'
-        for heading, formula, detail in page["notes"]
-    )
+    notes = []
+    for heading, formulas, detail in page["notes"]:
+        math = "\n          ".join(math_html(formula, display="block") for formula in formulas)
+        notes.append(
+            f'      <section class="method"><h3>{escape(heading)}</h3>\n'
+            f'        <div class="formula">\n          {math}\n        </div>\n'
+            f'        <p>{prose_html(detail)}</p></section>'
+        )
+    notes = "\n".join(notes)
     return f"""<!doctype html>
 <html lang="en">
 <head>

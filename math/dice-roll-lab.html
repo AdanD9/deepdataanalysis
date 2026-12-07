@@ -41,9 +41,15 @@
     <section class="methods" aria-labelledby="methods-heading">
       <h2 id="methods-heading">The math behind it</h2>
       <section class="method"><h3>Count sums one die at a time</h3>
-        <p class="formula">C<sub>d</sub>(s) = Σ<sub>f=1…6</sub> C<sub>d−1</sub>(s − f)</p><p>Start with one way to total zero using zero dice. Divide the final counts by 6 raised to the number of dice. For two dice, six of the 36 equally likely outcomes sum to seven.</p></section>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>f</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>6</mn></mrow></munderover><msub><mi>C</mi><mrow><mi>d</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">C_d(s)=\sum_{f=1}^{6}C_{d-1}(s-f)</annotation></semantics></math>
+        </div>
+        <p>Start with one way to total zero using zero dice. Divide the final counts by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mn>6</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">6^d</annotation></semantics></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> is the number of dice. For two dice, six of the 36 equally likely outcomes sum to seven.</p></section>
       <section class="method"><h3>Estimate the amount of sampling noise</h3>
-        <p class="formula">SE(p̂) = √(p × (1 − p) / n)</p><p>For an outcome with exact probability p, this is the standard error of its observed share over n independent rolls. Quadrupling n halves that standard error.</p></section>
+        <div class="formula">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">\mathrm{SE}(\hat p)=\sqrt{\frac{p(1-p)}{n}}</annotation></semantics></math>
+        </div>
+        <p>For an outcome with exact probability <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math>, this is the standard error of its observed share over <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> independent rolls. Quadrupling <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> halves that standard error.</p></section>
     </section>
   </main>
 </body>

@@ -45,7 +45,7 @@ Resolution 1 had the highest median common-scale modularity among the settings t
 
 ## Recovering withheld edges
 
-Six seeded experiments hide 20% of the undirected edges, or 3,212 links per run. The remaining edges supply every feature. Scores use common neighbors, Jaccard overlap, Adamic–Adar, or the product of node degrees. Each experiment pairs the same withheld edges with two alternative negative sets of equal size. One set samples uniformly from pairs with no observed edge. The other samples from nonedges that share a neighbor in the training graph, excluding all positives in the original graph.
+Six seeded experiments hide 20% of the undirected edges, or 3,212 links per run. The remaining edges supply every feature. Scores use common neighbors, Jaccard overlap, Adamic–Adar, or the degree product $\deg(u)\deg(v)$ for nodes $u$ and $v$. Each experiment pairs the same withheld edges with two alternative negative sets of equal size. One set samples uniformly from pairs with no observed edge. The other samples from nonedges that share a neighbor in the training graph, excluding all positives in the original graph.
 
 ```{python}
 #| output: asis

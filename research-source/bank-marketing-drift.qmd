@@ -30,7 +30,13 @@ table(periods, "Contact windows and subscription rates", digits=2)
 
 For the pre-call models, I dropped duration, counted only prior contacts in the current campaign, and marked whether a previous campaign had reached the customer. I treated scheduling and economic variables as pre-call inputs for this comparison.
 
-I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. An intercept-only update shifts boosted log-odds until the mean probability matches the middle window's prevalence. A second boosted fit includes duration solely to measure the effect of access to a post-call field.
+I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. The intercept-only update adds a constant $b$ to the boosted log-odds until the mean probability matches the middle window's prevalence.
+
+$$
+\operatorname{logit}(\tilde p)=\operatorname{logit}(\hat p)+b.
+$$
+
+A second boosted fit includes duration solely to measure the effect of access to a post-call field.
 
 Average precision and top-20% precision measure ranking. Brier score and log loss measure probability errors. The constant model's top-20% precision is the expected rate from a random selection. For other methods, ties in the ranked list use original record order.
 

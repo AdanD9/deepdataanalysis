@@ -190,7 +190,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
 <p>For the pre-call models, I dropped duration, counted only prior contacts in the current campaign, and marked whether a previous campaign had reached the customer. I treated scheduling and economic variables as pre-call inputs for this comparison.</p>
-<p>I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. An intercept-only update shifts boosted log-odds until the mean probability matches the middle window’s prevalence. A second boosted fit includes duration solely to measure the effect of access to a post-call field.</p>
+<p>I compare a constant training prevalence, regularized logistic regression, and histogram gradient boosting. All feature transformations are fit on the first window. The intercept-only update adds a constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> to the boosted log-odds until the mean probability matches the middle window’s prevalence.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{logit}(\tilde p)=\operatorname{logit}(\hat p)+b.
+</annotation></semantics></math></p>
+<p>A second boosted fit includes duration solely to measure the effect of access to a post-call field.</p>
 <p>Average precision and top-20% precision measure ranking. Brier score and log loss measure probability errors. The constant model’s top-20% precision is the expected rate from a random selection. For other methods, ties in the ranked list use original record order.</p>
 </section>
 <section id="results" class="level2">

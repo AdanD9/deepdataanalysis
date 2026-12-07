@@ -53,9 +53,11 @@ thead th { position: sticky; top: 0; }
 .method { margin-top: .75rem; }
 .method p { margin-top: .3rem; }
 .formula {
-  font: 1rem/1.8 ui-monospace, Consolas, monospace;
+  margin-top: .35rem;
+  font-size: clamp(1rem, 2.6vw, 1.16rem);
   padding: .48rem .7rem;
   border-left: 3px solid #8ba9c3;
   background: #eff3f5;
-  overflow-wrap: anywhere;
+  overflow-x: auto;
 }
+.formula math + math { margin-top: .45rem; }

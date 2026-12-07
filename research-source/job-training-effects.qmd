@@ -20,7 +20,13 @@ I use the Dehejia–Wahba subset with pre-program earnings measured in 1974 and 
 
 The experimental benchmark is the difference in mean earnings between the two randomized arms in this subset. For the observational comparison I start with the raw difference, then fit a model for untreated earnings, and finally use augmented weighting. Five stratified folds provide out-of-fold estimates from logistic regression for sample membership and ridge regression among survey controls for earnings. Both models use age, education, demographic fields, and pre-program earnings. Earnings inputs use a log-one-plus transform and indicators for zero earnings.
 
-Augmented weighting compares the mean untreated-model residual in the treated group with a weighted mean residual in the controls. Control weights use the odds of treated-sample membership, normalized to sum to one. I cap control propensities in a sensitivity analysis and report the effective control sample size (the squared sum of weights divided by the sum of squared weights). Standardized mean differences use the original pooled standard deviation before and after weighting.
+Augmented weighting compares the mean untreated-model residual in the treated group with a weighted mean residual in the controls. Control weights use the odds of treated-sample membership, normalized to sum to one. I cap control propensities in a sensitivity analysis and report the effective control sample size.
+
+$$
+n_{\mathrm{eff}}=\frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}.
+$$
+
+Standardized mean differences use the original pooled standard deviation before and after weighting.
 
 ```{python}
 #| output: asis

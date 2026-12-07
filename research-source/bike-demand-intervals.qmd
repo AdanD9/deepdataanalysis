@@ -28,9 +28,15 @@ table(periods, "Chronological splits")
 
 ## Methods
 
-The baseline predicts the historical median for each weekday and hour. Histogram gradient boosting estimates the median, fifth percentile, and 95th percentile using only the fit period. For the fixed-radius interval I use the finite-sample 90th percentile of absolute median errors on the calibration period. For calibrated quantiles I expand the raw bands using the same rank on their quantile residuals, with a minimum expansion of zero. Predictions and interval endpoints respect the nonnegative outcome.
+The baseline predicts the historical median for each weekday and hour. Histogram gradient boosting estimates the median, fifth percentile, and 95th percentile using only the fit period. For the fixed-radius interval I sort the $n$ absolute median errors in the calibration period and take the error at rank $k=\lceil 0.90(n+1)\rceil$. For calibrated quantiles I expand the raw bands using the same rank on their quantile residuals, with a minimum expansion of zero. Predictions and interval endpoints respect the nonnegative outcome.
 
-I checked how often each band covered the actual count and how wide it had to be to get there. The interval score adds a penalty for misses, so a band pays for covering too much ground and for being too far from the count when it misses.
+I checked how often each band covered the actual count and how wide it had to be to get there. The interval score charges for width and for the distance from the count when the band misses.
+
+$$
+S=U-L+20\bigl[(L-y)_+ +(y-U)_+\bigr].
+$$
+
+Here $a_+=\max(a,0)$.
 
 ## Results
 

@@ -20,6 +20,7 @@ format:
     code-fold: true
     code-summary: Show Python
     code-copy: true
+    html-math-method: mathml
     fig-format: png
     fig-dpi: 135
     link-external-icon: false
