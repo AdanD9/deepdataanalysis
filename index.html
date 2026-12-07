@@ -593,6 +593,56 @@
             color: white;
             transform: translateY(-1px);
         }
+
+        .mini-projects {
+            margin-top: 3rem;
+            scroll-margin-top: 6rem;
+        }
+
+        .mini-projects > h3 {
+            color: var(--primary);
+            font-size: 1.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .mini-project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+            gap: 1rem;
+        }
+
+        .mini-project-card {
+            display: block;
+            padding: 1.25rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .mini-project-card:hover {
+            border-color: var(--accent);
+        }
+
+        .mini-project-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .mini-project-card h4 {
+            display: flex;
+            justify-content: space-between;
+            gap: .75rem;
+            margin-bottom: .4rem;
+            color: var(--primary);
+            font-size: 1.08rem;
+        }
+
+        .mini-project-card p {
+            margin: 0;
+        }
         
         /* Enhanced Modal Styles */
         .modal {
@@ -1307,6 +1357,31 @@
                             View Project
                         </a>
                     </div>
+                </div>
+            </div>
+            <div class="mini-projects" id="mini-projects" role="region" aria-labelledby="mini-projects-heading">
+                <h3 id="mini-projects-heading">Interactive Mini Projects</h3>
+                <div class="mini-project-grid">
+                    <a class="mini-project-card" href="mini-projects/csv-quicklook/index.html">
+                        <h4>CSV Quicklook <span aria-hidden="true">→</span></h4>
+                        <p>Inspect a CSV for missing cells and search or sort its rows.</p>
+                    </a>
+                    <a class="mini-project-card" href="mini-projects/dice-roll-lab/index.html">
+                        <h4>Dice Roll Lab <span aria-hidden="true">→</span></h4>
+                        <p>Compare simulated dice rolls with their exact probabilities.</p>
+                    </a>
+                    <a class="mini-project-card" href="mini-projects/outlier-explorer/index.html">
+                        <h4>Outlier Explorer <span aria-hidden="true">→</span></h4>
+                        <p>Build a box plot and flag potential outliers using the IQR rule.</p>
+                    </a>
+                    <a class="mini-project-card" href="mini-projects/color-contrast/index.html">
+                        <h4>Color Contrast <span aria-hidden="true">→</span></h4>
+                        <p>Preview a color pair and check its contrast against WCAG thresholds.</p>
+                    </a>
+                    <a class="mini-project-card" href="mini-projects/bill-splitter/index.html">
+                        <h4>Bill Splitter <span aria-hidden="true">→</span></h4>
+                        <p>Calculate a tip and split the bill down to the cent.</p>
+                    </a>
                 </div>
             </div>
         </div>

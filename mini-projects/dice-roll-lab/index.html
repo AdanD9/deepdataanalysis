@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare simulated and exact probabilities for dice rolls.">
+  <title>Dice Roll Lab</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="dice.js"></script>
+</head>
+<body class="dice">
+  <main class="shell tool-shell">
+    <a class="back" href="../index.html">← All mini projects</a>
+    <header class="hero tool-header">
+      <h1>Dice Roll Lab</h1>
+      <p>Roll up to three fair six-sided dice and compare the simulated sums with their exact probabilities.</p>
+    </header>
+    <section class="panel stack" aria-label="Dice simulator">
+      <form id="simulation" class="stack">
+        <div class="form-grid">
+          <label class="field">Dice per roll
+            <select id="dice">
+              <option value="1">1 die</option>
+              <option value="2" selected>2 dice</option>
+              <option value="3">3 dice</option>
+            </select>
+          </label>
+          <label class="field">Number of rolls
+            <select id="trials">
+              <option value="100">100</option>
+              <option value="1000" selected>1,000</option>
+              <option value="10000">10,000</option>
+            </select>
+          </label>
+          <label class="field">Random seed
+            <input type="number" id="seed" min="0" max="4294967295" step="1" value="2026" required aria-describedby="seed-help">
+          </label>
+        </div>
+        <div class="row">
+          <button class="button primary" type="submit">Run simulation</button>
+          <button class="button" id="new-seed" type="button">Use a new seed</button>
+        </div>
+        <p class="result-note" id="seed-help">Use the same seed and settings to reproduce a run.</p>
+      </form>
+      <h2>Sum distribution</h2>
+      <p class="muted small" id="run-summary" role="status"></p>
+      <dl class="stats">
+        <div><dt>Simulated mean</dt><dd id="observed-mean"></dd></div>
+        <div><dt>Exact mean</dt><dd id="exact-mean"></dd></div>
+        <div><dt>Largest difference</dt><dd id="max-error"></dd></div>
+      </dl>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Dice probability data">
+        <table class="probability-table">
+          <caption class="sr-only">Observed frequency and exact probability for each sum. Bar lengths use the same scale.</caption>
+          <thead><tr><th scope="col">Sum</th><th scope="col">Simulated</th><th scope="col">Exact</th></tr></thead>
+          <tbody id="distribution"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

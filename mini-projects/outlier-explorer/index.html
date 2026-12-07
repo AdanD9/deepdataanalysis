@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a box plot and check for potential outliers.">
+  <title>Outlier Explorer</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="outliers.js"></script>
+</head>
+<body class="outliers">
+  <main class="shell tool-shell">
+    <a class="back" href="../index.html">← All mini projects</a>
+    <header class="hero tool-header">
+      <h1>Outlier Explorer</h1>
+      <p>See how quartiles describe a dataset and which values the 1.5× IQR rule flags.</p>
+    </header>
+    <section class="panel stack" aria-label="Outlier calculator">
+      <form id="analysis" class="stack">
+        <label class="field">Values
+          <textarea id="values" rows="3" maxlength="5000" aria-describedby="values-help values-error" spellcheck="false"></textarea>
+        </label>
+        <p class="result-note" id="values-help">Enter 4 to 200 numbers separated by commas, spaces, or line breaks. Use a period for decimals.</p>
+        <div class="row">
+          <button class="button primary" type="submit">Analyze values</button>
+          <button class="button" id="sample" type="button">Load sample</button>
+        </div>
+      </form>
+      <p id="values-error" class="error" role="status"></p>
+      <div id="analysis-results" class="stack" aria-live="polite">
+        <dl class="stats">
+          <div><dt>First quartile</dt><dd id="q1"></dd></div>
+          <div><dt>Median</dt><dd id="median"></dd></div>
+          <div><dt>Third quartile</dt><dd id="q3"></dd></div>
+          <div><dt>Interquartile range</dt><dd id="iqr"></dd></div>
+        </dl>
+        <figure class="box-chart">
+          <figcaption><strong>Box plot</strong></figcaption>
+          <div class="plot" id="plot" aria-hidden="true"></div>
+          <div class="row between small">
+            <span id="minimum"></span>
+            <span id="maximum"></span>
+          </div>
+          <p class="small" id="whisker-range"></p>
+        </figure>
+        <h2 id="outlier-count"></h2>
+        <p class="outlier-values" id="outlier-values"></p>
+        <p class="result-note" id="fences"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

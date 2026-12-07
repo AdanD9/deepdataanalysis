@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a CSV file in your browser.">
+  <title>CSV Quicklook</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="csv.js"></script>
+</head>
+<body class="csv">
+  <main class="shell tool-shell">
+    <a class="back" href="../index.html">← All mini projects</a>
+    <header class="hero tool-header">
+      <h1>CSV Quicklook</h1>
+      <p>Preview a CSV, find missing cells, and search or sort its rows. Files stay in your browser.</p>
+    </header>
+    <section class="panel stack" aria-label="CSV explorer">
+      <div class="row">
+        <label class="field grow">Choose a CSV file
+          <input id="file" type="file" accept=".csv,text/csv" aria-describedby="file-help">
+        </label>
+        <button class="button" id="sample" type="button">Load sample</button>
+      </div>
+      <p id="file-help" class="result-note">Use a comma-separated file up to 2 MB with column names in the first row.</p>
+      <p id="csv-error" class="error" role="status"></p>
+      <h2 id="source"></h2>
+      <dl class="stats">
+        <div><dt>Data rows</dt><dd id="row-count"></dd></div>
+        <div><dt>Columns</dt><dd id="column-count"></dd></div>
+        <div><dt>Missing cells</dt><dd id="missing-count"></dd></div>
+      </dl>
+      <label class="field">Search all columns
+        <input id="query" type="search" placeholder="Filter rows">
+      </label>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CSV data table">
+        <table>
+          <caption class="sr-only">Click a column header to change the sort order.</caption>
+          <thead><tr id="headers"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="row between">
+        <p id="range" class="small muted" role="status"></p>
+        <div class="row" role="group" aria-label="Page controls">
+          <button class="button" id="previous" type="button">Previous</button>
+          <button class="button" id="next" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
